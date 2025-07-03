@@ -12,6 +12,19 @@
   border: 1px solid rgba(255, 255, 255, 0.05) !important;
 }
 
+/* Menubar styling */
+.menubar {
+  top: 0;
+  right: 0;
+  height: 4em;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 1000;
+  width: auto;
+  padding-right: 2em;
+}
+
 .logo {
   height: 6em;
   padding: 1.5em;

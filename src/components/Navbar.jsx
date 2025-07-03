@@ -1,16 +1,41 @@
-import { Link } from "react-router-dom";
-import { Button } from "primereact/button";
+import GooeyNav from '../blocks/Components/GooeyNav/GooeyNav.jsx';
+import { useLocation, useNavigate } from "react-router-dom";
 
 function Navbar() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const items = [
+    { label: "Home", href: "/" },
+    { label: "Skills", href: "/skills" },
+    { label: "Projects", href: "/projects" },
+    { label: "Contact", href: "/contact" },
+  ];
+
+  // Find the active index based on current path
+  const activeIndex = items.findIndex(item => item.href === location.pathname);
+
+  const handleNav = (href, event) => {
+    event.preventDefault(); // Prevent default anchor behavior
+    navigate(href);
+  };
+
   return (
-    <nav className="fixed top-0 left-0 flex justify-between items-center px-8 py-4 w-full bg-glass text-white z-50">
-      <div className="text-xl font-bold text-[#00bcd4]">My Portfolio</div>
-      <div className="flex gap-6">
-        <Link to="/" className="hover:text-[#00bcd4] transition-colors">Home</Link>
-        <Link to="/skills" className="hover:text-[#00bcd4] transition-colors">Skills</Link>
-        <Link to="/projects" className="hover:text-[#00bcd4] transition-colors">Projects</Link>
-      </div>
-    </nav>
+    <div className="fixed menubar top-0 right-0 z-50 p-4">
+      <GooeyNav
+        items={items.map((item, idx) => ({
+          ...item,
+          onClick: (event) => handleNav(item.href, event)
+        }))}
+        particleCount={15}
+        particleDistances={[90, 10]}
+        particleR={100}
+        initialActiveIndex={activeIndex === -1 ? 0 : activeIndex}
+        animationTime={600}
+        timeVariance={300}
+        colors={[1, 2, 3, 1, 2, 3, 1, 4]}
+      />
+    </div>
   );
 }
 
