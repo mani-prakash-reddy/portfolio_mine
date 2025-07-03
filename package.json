@@ -12,7 +12,7 @@
   "dependencies": {
     "@react-three/drei": "^10.4.2",
     "@react-three/fiber": "^9.1.4",
-    "framer-motion": "^12.20.5",
+    "framer-motion": "^12.23.0",
     "gsap": "^3.13.0",
     "postprocessing": "^6.37.4",
     "primeicons": "^7.0.0",
