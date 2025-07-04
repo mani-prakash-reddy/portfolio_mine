@@ -4,6 +4,7 @@ import { FadeIn, SlideIn, Particles } from '../components/AnimationComponents';
 import TiltedCard from "../blocks/Components/TiltedCard/TiltedCard";
 import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
+import ScrambledText from "../blocks/TextAnimations/ScrambledText/ScrambledText";
 
 function Home() {
   // Optional: handle animation complete for BlurText
@@ -37,7 +38,7 @@ function Home() {
         {/* Right: 2/3 width */}
         <div className="flex-[3] flex items-center justify-center" style={{fontSize: "8rem"}}>
           <BlurText
-            text="ManI"
+            text="----"
             delay={150}
             animateBy="letters"
             direction="top"
@@ -46,8 +47,20 @@ function Home() {
           />
         </div>
       </div>
-      {/* Bottom half: empty for now */}
-      <div className="flex-1"></div>
+      {/* Bottom half: ScrambledText UI component */}
+      <div className="flex-1 flex items-start justify-start">
+        <ScrambledText
+          className="scrambled-text text-start"
+          radius={100}
+          duration={1.2}
+          speed={0.5}
+          scrambleChars={'-/\\|_~!@#$%^&*()+=[]{};:\'",.<>?`'}
+        >
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. 
+          Similique pariatur dignissimos porro eius quam doloremque 
+          et enim velit nobis maxime.
+        </ScrambledText>
+      </div>
     </div>
   );
 }
