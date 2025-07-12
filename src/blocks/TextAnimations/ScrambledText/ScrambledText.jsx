@@ -1,11 +1,13 @@
 /*
-	Installed from https://reactbits.dev/tailwind/
+	Installed from https://reactbits.dev/default/
 */
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
+
+import "./ScrambledText.css";
 
 gsap.registerPlugin(SplitText, ScrambleTextPlugin);
 
@@ -19,23 +21,26 @@ const ScrambledText = ({
   children,
 }) => {
   const rootRef = useRef(null);
+  const charsRef = useRef([]);
 
   useEffect(() => {
     if (!rootRef.current) return;
 
     const split = SplitText.create(rootRef.current.querySelector("p"), {
       type: "chars",
-      charsClass: "inline-block will-change-transform",
+      charsClass: "char",
     });
+    charsRef.current = split.chars;
 
-    split.chars.forEach((el) => {
-      const c = el;
-      gsap.set(c, { attr: { "data-content": c.innerHTML } });
+    charsRef.current.forEach((c) => {
+      gsap.set(c, {
+        display: 'inline-block',
+        attr: { 'data-content': c.innerHTML },
+      });
     });
 
     const handleMove = (e) => {
-      split.chars.forEach((el) => {
-        const c = el;
+      charsRef.current.forEach((c) => {
         const { left, top, width, height } = c.getBoundingClientRect();
         const dx = e.clientX - (left + width / 2);
         const dy = e.clientY - (top + height / 2);
@@ -66,11 +71,7 @@ const ScrambledText = ({
   }, [radius, duration, speed, scrambleChars]);
 
   return (
-    <div
-      ref={rootRef}
-      className={`m-[7vw] max-w-[800px] font-mono text-[clamp(14px,4vw,32px)] text-white ${className}`}
-      style={style}
-    >
+    <div ref={rootRef} className={`text-block ${className}`} style={style}>
       <p>{children}</p>
     </div>
   );

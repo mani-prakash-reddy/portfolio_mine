@@ -1,8 +1,9 @@
 /*
-	Installed from https://reactbits.dev/tailwind/
+	Installed from https://reactbits.dev/default/
 */
 
 import { useEffect, useRef } from "react";
+import './PixelCard.css';
 
 class Pixel {
   constructor(canvas, context, x, y, color, speed, delay) {
@@ -256,7 +257,7 @@ export default function PixelCard({
   return (
     <div
       ref={containerRef}
-      className={`h-[400px] w-[300px] relative overflow-hidden grid place-items-center aspect-[4/5] border border-[#27272a] rounded-[25px] isolate transition-colors duration-200 ease-[cubic-bezier(0.5,1,0.89,1)] select-none ${className}`}
+      className={`pixel-card ${className}`}
 
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
@@ -266,7 +267,7 @@ export default function PixelCard({
       tabIndex={finalNoFocus ? -1 : 0}
     >
       <canvas
-        className="w-full h-full block"
+        className="pixel-canvas"
         ref={canvasRef}
       />
       {children}

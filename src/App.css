@@ -1,7 +1,7 @@
 #root {
-  width: 100%;
-  min-height: 100vh;
-  text-align: center;
+	width: 100%;
+	min-height: 100vh;
+	text-align: center;
 }
 
 /* Glass effect for components */
@@ -14,29 +14,71 @@
 
 /* Menubar styling */
 .menubar {
-  top: 0;
-  right: 0;
-  height: 4em;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  z-index: 1000;
-  width: auto;
-  padding-right: 2em;
+	top: 0;
+	right: 0;
+	height: 4em;
+	align-items: end;
+	justify-content: flex-end;
+	z-index: 1000;
+	padding-right: 0;
+	padding-bottom: 0.5em;
+	position: sticky;
+	display: flex;
+	width: auto;
+	max-width: 100%;
+	box-sizing: border-box;
+	border-radius: 0 0 1em 1em;
 }
 
-.myname-text{
-  font-size: 8rem;
-  font-weight: bold;
-  color: #fff;
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+/* media queries for responsiveness for .menubar width < 450, < 400, < 350, < 300 */
+@media (max-width: 450px) {
+	.menubar {
+		padding-right: 0;
+		height: auto;
+		width: 90vw;
+		max-width: 100vw;
+		box-sizing: border-box;
+	}
+}
+@media (max-width: 400px) {
+	.menubar {
+		padding-right: 0;
+		height: auto;
+		width: 90vw;
+		max-width: 100vw;
+		box-sizing: border-box;
+	}
+}
+@media (max-width: 350px) {
+	.menubar {
+		padding-right: 0;
+		height: auto;
+		width: 90vw;
+		max-width: 100vw;
+		box-sizing: border-box;
+	}
+}
+@media (max-width: 300px) {
+	.menubar {
+		padding-right: 0;
+		height: 2em;
+		width: 90vw;
+		max-width: 100vw;
+		box-sizing: border-box;
+	}
+}
+
+.myname-text {
+	font-size: 8rem;
+	font-weight: bold;
+	color: #fff;
+	text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 .scrambled-text {
-  font-size: 1rem;
-  color: #fff;
-  text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
-  
+	font-size: 1rem;
+	color: #fff;
+	text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
 /* .logo {
@@ -53,21 +95,33 @@
 } */
 
 @keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+	a:nth-of-type(2) .logo {
+		animation: logo-spin infinite 20s linear;
+	}
 }
 
-
 .read-the-docs {
-  color: #888;
+	color: #888;
+}
+
+.text-block {
+	margin: 7vw;
+	max-width: 800px;
+	font-family: monospace;
+	font-size: clamp(14px, 4vw, 32px);
+	color: #fff;
+}
+
+.char {
+	will-change: transform;
+	display: inline-block;
 }

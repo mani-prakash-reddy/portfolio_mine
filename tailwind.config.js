@@ -12,7 +12,16 @@ export default {
         glass: 'rgba(44, 44, 44, 0.25)',
       },
       backdropFilter: {
-        'glass': 'blur(16px)',
+        glass: 'blur(16px)',
+      },
+      keyframes: {
+        shine: {
+          '0%': { 'background-position': '100%' },
+          '100%': { 'background-position': '-100%' },
+        },
+      },
+      animation: {
+        shine: 'shine 5s linear infinite',
       },
     },
   },

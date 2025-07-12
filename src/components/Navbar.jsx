@@ -21,7 +21,7 @@ function Navbar() {
   };
 
   return (
-    <div className="fixed menubar top-0 right-0 z-50 p-4">
+    <div className="menubar top-0 right-0 z-50">
       <GooeyNav
         items={items.map((item, idx) => ({
           ...item,
