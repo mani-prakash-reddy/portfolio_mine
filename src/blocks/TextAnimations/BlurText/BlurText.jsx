@@ -1,5 +1,5 @@
 /*
-	Installed from https://reactbits.dev/default/
+	Installed from https://reactbits.dev/tailwind/
 */
 
 import { motion } from 'framer-motion';
@@ -84,8 +84,7 @@ const BlurText = ({
   return (
     <p
       ref={ref}
-      className={className}
-      style={{ display: 'flex', flexWrap: 'wrap' }}
+      className={`blur-text ${className} flex flex-wrap`}
     >
       {elements.map((segment, index) => {
         const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
