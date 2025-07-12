@@ -125,3 +125,27 @@
 	will-change: transform;
 	display: inline-block;
 }
+
+.person-name {
+	font-size: 10rem;
+	font-weight: bold;
+	grid-column: span 2;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	padding-left: 4rem;
+	overflow: hidden;
+
+}
+
+.sub-title {
+	font-size: 1.5rem;
+	font-weight: 500;
+	/* grid-column: span 2; */
+	display: flex;
+	align-items: flex-end;
+	justify-content: flex-start;
+	padding-left: 1rem;
+	overflow: hidden;
+	padding-top: 6rem;
+}
