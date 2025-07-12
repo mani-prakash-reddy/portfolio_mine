@@ -34,7 +34,7 @@ function App() {
 					{/* <PrimeReactProvider> */}
 						<Router>
 							<Navbar />
-							<div className="pt-24">
+							<div className=" ">
 								{" "}
 								{/* Increased padding to account for floating navbar */}
 								<Routes>

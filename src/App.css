@@ -1,3 +1,5 @@
+@import "tailwindcss";
+
 #root {
 	width: 100%;
 	min-height: 100vh;
@@ -127,7 +129,7 @@
 	display: inline-block;
 }
 
-.person-name {
+/* .person-name {
 	font-size: 10rem;
 	font-weight: bold;
 	grid-column: span 2;
@@ -137,20 +139,20 @@
 	padding-left: 4rem;
 	overflow: hidden;
 
-}
+} */
 
-.sub-title {
+/* .sub-title {
 	font-size: 1.5rem;
 	font-weight: 500;
-	/* grid-column: span 2; */
+	grid-column: span 2;
 	display: flex;
 	align-items: flex-end;
 	justify-content: flex-start;
 	padding-left: 1rem;
 	overflow: hidden;
 	padding-top: 6rem;
-}
-
+} */
+/* 
 .about-me-text {
 	display: flex;
 	align-items: flex-start;
@@ -159,4 +161,10 @@
 	padding: 1rem;
 	height: 100%;
 	width: 100%;
-}
+} */
+
+/* .skill-titles {
+	font-size: 1.5rem;
+	font-weight: 500;
+	color: #fff;
+} */
