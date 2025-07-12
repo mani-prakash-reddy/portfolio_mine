@@ -114,11 +114,12 @@
 }
 
 .text-block {
-	margin: 7vw;
-	max-width: 800px;
+	/* margin: 7vw;
+	max-width: 800px; */
 	font-family: monospace;
 	font-size: clamp(14px, 4vw, 32px);
 	color: #fff;
+	
 }
 
 .char {
@@ -148,4 +149,14 @@
 	padding-left: 1rem;
 	overflow: hidden;
 	padding-top: 6rem;
+}
+
+.about-me-text {
+	display: flex;
+	align-items: flex-start;
+	justify-content: flex-start;
+	text-align: left;
+	padding: 1rem;
+	height: 100%;
+	width: 100%;
 }
