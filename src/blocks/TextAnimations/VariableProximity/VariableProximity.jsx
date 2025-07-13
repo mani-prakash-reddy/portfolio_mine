@@ -1,9 +1,10 @@
 /*
-	Installed from https://reactbits.dev/tailwind/
+	Installed from https://reactbits.dev/default/
 */
 
 import { forwardRef, useMemo, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
+import "./VariableProximity.css";
 
 function useAnimationFrame(callback) {
   useEffect(() => {
@@ -102,13 +103,12 @@ const VariableProximity = forwardRef((props, ref) => {
 
   useAnimationFrame(() => {
     if (!containerRef?.current) return;
+    const containerRect = containerRef.current.getBoundingClientRect();
     const { x, y } = mousePositionRef.current;
     if (lastPositionRef.current.x === x && lastPositionRef.current.y === y) {
       return;
     }
     lastPositionRef.current = { x, y };
-
-    const containerRect = containerRef.current.getBoundingClientRect();
 
     letterRefs.current.forEach((letterRef, index) => {
       if (!letterRef) return;
@@ -148,19 +148,15 @@ const VariableProximity = forwardRef((props, ref) => {
   return (
     <span
       ref={ref}
+      className={`${className} variable-proximity`}
       onClick={onClick}
-      style={{
-        display: "inline",
-        fontFamily: '"Roboto Flex", sans-serif',
-        ...style,
-      }}
-      className={className}
+      style={{ display: "inline", ...style }}
       {...restProps}
     >
       {words.map((word, wordIndex) => (
         <span
           key={wordIndex}
-          className="inline-block whitespace-nowrap"
+          style={{ display: "inline-block", whiteSpace: "nowrap" }}
         >
           {word.split("").map((letter) => {
             const currentLetterIndex = letterIndex++;
@@ -180,7 +176,7 @@ const VariableProximity = forwardRef((props, ref) => {
             );
           })}
           {wordIndex < words.length - 1 && (
-            <span className="inline-block">&nbsp;</span>
+            <span style={{ display: "inline-block" }}>&nbsp;</span>
           )}
         </span>
       ))}

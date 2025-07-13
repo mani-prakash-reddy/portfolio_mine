@@ -45,7 +45,7 @@ function App() {
 										path="/contact"
 										element={
 											<div className="min-h-screen flex items-center justify-center">
-												<h1 className="text-4xl">Contact Page</h1>
+												<h1 className="text-4xl"> </h1>
 											</div>
 										}
 									/>

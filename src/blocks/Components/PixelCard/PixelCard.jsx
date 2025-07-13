@@ -258,10 +258,7 @@ export default function PixelCard({
 	useEffect(() => {
 		const timer = setTimeout(() => {
 			initPixels();
-			// Trigger initial animation
-			if (pixelsRef.current.length > 0) {
-				handleAnimation("appear");
-			}
+			// Remove the initial animation trigger - only animate on hover
 		}, 100); // Small delay to ensure container is rendered
 
 		const observer = new ResizeObserver(() => {

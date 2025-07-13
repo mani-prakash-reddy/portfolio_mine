@@ -13,11 +13,10 @@
 	min-width: 250px;
 	height: 400px;
 	width: 100%;
-	max-width: 400px;
-	position: relative;
-	overflow: hidden;
+  overflow-wrap: break-word;
+  
 	display: grid;
-	place-items: center;
+	place-items: top;
 	aspect-ratio: 4 / 5;
 	border: 1px solid rgba(39, 39, 42, 0.6);
 	border-radius: 25px;

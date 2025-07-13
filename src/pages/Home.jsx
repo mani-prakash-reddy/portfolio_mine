@@ -3,6 +3,7 @@ import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import ScrambledText from "../blocks/TextAnimations/ScrambledText/ScrambledText";
 import ProjectCard from "../components/ProjectCard.jsx";
+import StarBorder from "../blocks/Animations/StarBorder/StarBorder";
 import avatar from "../assets/avatar.jpg";
 
 const skills = [
@@ -41,6 +42,18 @@ const skills = [
 	{
 		title: "Web Technologies",
 		items: ["FastAPI", "REST APIs", "Flask", "HTML/CSS"],
+	},
+];
+
+const workExperience = [
+	{
+		title: "AI/ML Engineer",
+		company: "CDN Software Solutions",
+		duration: "2022 - Present",
+		description:
+			"Developed and deployed NLP models and AI agents, improving model performance and automating business processes. Involved in all phases of the development cycle from proof of concept to production scaling.",
+		techStack: "Python, PyTorch, TensorFlow, AWS, Docker",
+		link: "https://cdnsol.com",
 	},
 ];
 
@@ -134,6 +147,33 @@ function Home() {
 					</ScrambledText>
 				</div>
 
+				<div className="flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center justify-between">
+					{/* Work Experience Container */}
+					<div className="text-left font-semibold text-xl sm:text-2xl lg:text-4xl m-4">
+						Work Experience
+					</div>
+					<div className="flex flex-col sm:flex-row gap-2 sm:gap-4 text-left">
+						{workExperience.map((experience, index) => (
+							<StarBorder
+								key={index}
+								className="custom-class"
+								color="cyan"
+								speed="5s">
+								<h4 className="text-sm sm:text-base lg:text-lg font-medium">
+									{experience.title} at{" "}
+									<a
+										href={experience.link}
+										target="_blank"
+										rel="noopener noreferrer"
+										className="text-blue-500 hover:underline">
+										{experience.company}
+									</a>
+								</h4>
+							</StarBorder>
+						))}
+					</div>
+				</div>
+
 				<div className="mt-0 px-2 sm:px-0 lg:mx-6">
 					{/* Skills Container */}
 					<div className="text-left font-semibold text-xl sm:text-2xl lg:text-4xl mb-3 ">
@@ -167,7 +207,6 @@ function Home() {
 							<ProjectCard key={index} project={project} />
 						))}
 					</div>
-
 				</div>
 				<div className="mt-4">container #6</div>
 			</div>
