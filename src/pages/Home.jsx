@@ -2,7 +2,71 @@ import ProfileCard from "../blocks/Components/ProfileCard/ProfileCard";
 import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import ScrambledText from "../blocks/TextAnimations/ScrambledText/ScrambledText";
+import ProjectCard from "../components/ProjectCard.jsx";
 import avatar from "../assets/avatar.jpg";
+
+const skills = [
+	{
+		title: "AI/ML Technologies",
+		items: [
+			"PyTorch",
+			"TensorFlow",
+			"LangChain",
+			"Hugging Face",
+			"Transformers",
+			"LLM",
+			"ONNX",
+			"NLTK",
+			"Keras",
+			"JAX",
+			"YOLO",
+		],
+	},
+	{
+		title: "Programming Languages",
+		items: ["Python", "SQL", "JavaScript", "Shell Scripting"],
+	},
+	{
+		title: "Cloud & DevOps",
+		items: ["AWS", "Docker", "Kubernetes", "CI/CD"],
+	},
+	{
+		title: "Databases",
+		items: ["ChromaDB", "Weaviate", "PostgreSQL", "MongoDB"],
+	},
+	{
+		title: "Data & Analytics",
+		items: ["PySpark", "Kafka", "Pandas", "NumPy", "Matplotlib", "Plotly"],
+	},
+	{
+		title: "Web Technologies",
+		items: ["FastAPI", "REST APIs", "Flask", "HTML/CSS"],
+	},
+];
+
+const projects = [
+	{
+		title: "Machine Learning Pipeline",
+		description: "Developed end-to-end ML pipeline with automated model deployment",
+		link: "https://example.com/ml-pipeline",
+	},
+	{
+		title: "AI-Powered Chatbot",
+		description:
+			"Created a chatbot using NLP techniques and integrated it with messaging platforms",
+		link: "https://example.com/chatbot",
+	},
+	{
+		title: "Image Classification App",
+		description: "Built an image classification app using deep learning models",
+		link: "https://example.com/image-classification",
+	},
+	{
+		title: "Data Visualization Dashboard",
+		description: "Developed an interactive dashboard for visualizing data insights",
+		link: "https://example.com/data-visualization",
+	},
+];
 
 function Home() {
 	return (
@@ -65,81 +129,42 @@ function Home() {
 						AI solutions.
 					</ScrambledText>
 				</div>
+
 				<div className="mt-0 px-2 sm:px-0 lg:mx-6">
 					{/* Skills Container */}
 					<div className="text-left font-semibold text-xl sm:text-2xl lg:text-4xl mb-3 ">
 						Skills
 					</div>
 					<div className="flex flex-col gap-2 sm:gap-3 text-left">
-						<div className="font-medium text-base sm:text-lg lg:text-2xl skill-titles">
-							AI/ML Technologies
-						</div>
-						<div className="px-2 sm:px-4">
-							<ShinyText
-								text="PyTorch, TensorFlow, LangChain, Hugging Face, Transformers, LLM, ONNX, NLTK, Keras, JAX, YOLO"
-								disabled={false}
-								speed={3}
-								className="text-sm sm:text-base lg:text-lg text-gray-600"
-							/>
-						</div>
-						<div className="font-medium text-base sm:text-lg mt-2 sm:mt-3 lg:text-2xl skill-titles">
-							Programming Languages
-						</div>
-						<div className="px-2 sm:px-4">
-							<ShinyText
-								text="Python, SQL, JavaScript, Shell Scripting"
-								disabled={false}
-								speed={3}
-								className="text-sm sm:text-base lg:text-lg text-gray-600"
-							/>
-						</div>
-						<div className="font-medium text-base sm:text-lg mt-2 sm:mt-3 lg:text-2xl skill-titles">
-							Cloud & DevOps
-						</div>
-						<div className="px-2 sm:px-4">
-							<ShinyText
-								text="AWS, Docker, Kubernetes, CI/CD"
-								disabled={false}
-								speed={3}
-								className="text-sm sm:text-base lg:text-lg text-gray-600"
-							/>
-						</div>
-						<div className="font-medium text-base sm:text-lg mt-2 sm:mt-3 lg:text-2xl skill-titles">
-							Databases
-						</div>
-						<div className="px-2 sm:px-4">
-							<ShinyText
-								text="ChromaDB, Weaviate, PostgreSQL, MongoDB"
-								disabled={false}
-								speed={3}
-								className="text-sm sm:text-base lg:text-lg text-gray-600"
-							/>
-						</div>
-						<div className="font-medium text-base sm:text-lg mt-2 sm:mt-3 lg:text-2xl skill-titles">
-							Data & Analytics
-						</div>
-						<div className="px-2 sm:px-4">
-							<ShinyText
-								text="PySpark, Kafka, Pandas, NumPy, Matplotlib, Plotly"
-								disabled={false}
-								speed={3}
-								className="text-sm sm:text-base lg:text-lg text-gray-600"
-							/>
-						</div>
-						<div className="font-medium text-base sm:text-lg mt-2 sm:mt-3 lg:text-2xl skill-titles">
-							Web Technologies
-						</div>
-						<div className="px-2 sm:px-4">
-							<ShinyText
-								text="FastAPI, REST APIs, Flask, HTML/CSS"
-								disabled={false}
-								speed={3}
-								className="text-sm sm:text-base lg:text-lg text-gray-600"
-							/>
-						</div>
+						{skills.map((skill, index) => (
+							<div key={index} className="skill-container">
+								<div className="font-medium text-base sm:text-lg lg:text-2xl skill-titles">
+									{skill.title}
+								</div>
+								<div className="px-2 sm:px-4">
+									<ShinyText
+										text={skill.items.join(", ")}
+										disabled={false}
+										speed={3}
+										className="text-sm sm:text-base lg:text-lg text-gray-600"
+									/>
+								</div>
+							</div>
+						))}
 					</div>
 				</div>
-				<div className="mt-4">container #5</div>
+
+				<div className="mt-4 px-2 sm:px-0 lg:mx-6">
+					<div className="text-left font-semibold text-xl sm:text-2xl lg:text-4xl mb-3 ">
+						Projects
+					</div>
+					<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+						{projects.map((project, index) => (
+							<ProjectCard key={index} project={project} />
+						))}
+					</div>
+					
+				</div>
 				<div className="mt-4">container #6</div>
 			</div>
 		</>
