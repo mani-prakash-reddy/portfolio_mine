@@ -48,22 +48,26 @@ const projects = [
 	{
 		title: "Machine Learning Pipeline",
 		description: "Developed end-to-end ML pipeline with automated model deployment",
+		techStack: "Python, AWS, Docker ",
 		link: "https://example.com/ml-pipeline",
 	},
 	{
 		title: "AI-Powered Chatbot",
 		description:
 			"Created a chatbot using NLP techniques and integrated it with messaging platforms",
+		techStack: "Python, Rasa, Docker",
 		link: "https://example.com/chatbot",
 	},
 	{
 		title: "Image Classification App",
 		description: "Built an image classification app using deep learning models",
+		techStack: "Python, TensorFlow, Flask",
 		link: "https://example.com/image-classification",
 	},
 	{
 		title: "Data Visualization Dashboard",
 		description: "Developed an interactive dashboard for visualizing data insights",
+		techStack: "Python, Plotly, Dash",
 		link: "https://example.com/data-visualization",
 	},
 ];
@@ -81,7 +85,7 @@ function Home() {
 							handle="mani-prakash"
 							status="Open to work"
 							contactText="Contact Me"
-							// avatarUrl={avatar}
+							avatarUrl={avatar}
 							showUserInfo={true}
 							enableTilt={true}
 							onContactClick={() => console.log("Contact clicked")}
@@ -163,7 +167,7 @@ function Home() {
 							<ProjectCard key={index} project={project} />
 						))}
 					</div>
-					
+
 				</div>
 				<div className="mt-4">container #6</div>
 			</div>
