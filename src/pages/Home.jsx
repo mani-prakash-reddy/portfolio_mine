@@ -2,9 +2,18 @@ import ProfileCard from "../blocks/Components/ProfileCard/ProfileCard";
 import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import ScrambledText from "../blocks/TextAnimations/ScrambledText/ScrambledText";
+import GradientText from "../blocks/TextAnimations/GradientText/GradientText";
 import ProjectCard from "../components/ProjectCard.jsx";
 import StarBorder from "../blocks/Animations/StarBorder/StarBorder";
+import ScrollVelocity from "../blocks/TextAnimations/ScrollVelocity/ScrollVelocity";
 import avatar from "../assets/avatar.jpg";
+
+const name = "MANI";
+const title = "AI/ML Engineer";
+const handle = "mani-prakash";
+const status = "Open to work";
+const contactText = "Hire Me";
+const description = `I am currently an AI/ML Engineer with a year of experience at CDN Software Solutions, specializing in developing and deploying NLP models and AI agents. Proven ability to improve model performance and automate business processes. Proficient in Python, deep learning frameworks (PyTorch, TensorFlow), and cloud platforms (AWS). I am involved in all phases of the development cycle – from building proof of concept to delivering minimum viable products and scaling up production. Seeking a challenging Data Scientist/AI-ML Engineer role to leverage expertise in building and scaling AI solutions.`;
 
 const skills = [
 	{
@@ -49,7 +58,7 @@ const workExperience = [
 	{
 		title: "AI/ML Engineer",
 		company: "CDN Software Solutions",
-		duration: "2022 - Present",
+		duration: "JULY/2024 - Present",
 		description:
 			"Developed and deployed NLP models and AI agents, improving model performance and automating business processes. Involved in all phases of the development cycle from proof of concept to production scaling.",
 		techStack: "Python, PyTorch, TensorFlow, AWS, Docker",
@@ -85,6 +94,15 @@ const projects = [
 	},
 ];
 
+const education = [
+	{
+		institution: "XYZ University",
+		degree: "Bachelor of Technology in Computer Science",
+		duration: "2019 - 2023",
+		description: "Graduated with a focus on AI and Machine Learning.",
+	},
+];
+
 function Home() {
 	return (
 		<>
@@ -93,11 +111,11 @@ function Home() {
 					{/* Profile Card Container */}
 					<div className="flex justify-center flex-shrink-0 sm:mx-26">
 						<ProfileCard
-							name="MANI"
-							title="AI/ML Engineer"
-							handle="mani-prakash"
-							status="Open to work"
-							contactText="Contact Me"
+							name={name}
+							title={title}
+							handle={handle}
+							status={status}
+							contactText={contactText}
 							avatarUrl={avatar}
 							showUserInfo={true}
 							enableTilt={true}
@@ -109,7 +127,7 @@ function Home() {
 					<div className="flex flex-col lg:flex-row gap-3 lg:gap-6 text-left flex-grow min-w-0 items-center lg:items-end">
 						<div className="">
 							<BlurText
-								text="MANI"
+								text={name}
 								delay={150}
 								animateBy="letters"
 								direction="top"
@@ -119,7 +137,7 @@ function Home() {
 						</div>
 						<div className="sm:mb-12">
 							<ShinyText
-								text="An AI/ML Engineer"
+								text={`An ${title}`}
 								disabled={false}
 								speed={3}
 								className="text-xl sm:text-2xl lg:text-3xl text-gray-600 font-medium"
@@ -135,19 +153,11 @@ function Home() {
 						duration={1.2}
 						speed={0.5}
 						scrambleChars=".:">
-						I am currently an AI/ML Engineer with a year of experience at CDN Software
-						Solutions, specializing in developing and deploying NLP models and AI
-						agents. Proven ability to improve model performance and automate business
-						processes. Proficient in Python, deep learning frameworks (PyTorch,
-						TensorFlow), and cloud platforms (AWS). I am involved in all phases of the
-						development cycle – from building proof of concept to delivering minimum
-						viable products and scaling up production. Seeking a challenging Data
-						Scientist/AI-ML Engineer role to leverage expertise in building and scaling
-						AI solutions.
+						{description}
 					</ScrambledText>
 				</div>
 
-				<div className="flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center justify-between">
+				<div className="flex-col sm:flex-row gap-4 sm:gap-6 items-start sm:items-center justify-between max-w-full lg:max-w-[50vw]">
 					{/* Work Experience Container */}
 					<div className="text-left font-semibold text-xl sm:text-2xl lg:text-4xl m-4">
 						Work Experience
@@ -159,16 +169,38 @@ function Home() {
 								className="custom-class"
 								color="cyan"
 								speed="5s">
-								<h4 className="text-sm sm:text-base lg:text-lg font-medium">
-									{experience.title} at{" "}
-									<a
-										href={experience.link}
-										target="_blank"
-										rel="noopener noreferrer"
-										className="text-blue-500 hover:underline">
-										{experience.company}
-									</a>
-								</h4>
+								<div className="p-4 text-left">
+									<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-2">
+										<ShinyText
+											text={`${experience.title} at ${experience.company}`}
+											disabled={false}
+											speed={3}
+											className="text-sm sm:text-base lg:text-2xl font-bold"
+										/>
+										<p className="text-xs sm:text-sm font-bold mt-1 sm:mt-0">
+											{experience.duration}
+										</p>
+									</div>
+									<p className="text-xs sm:text-sm mb-2 leading-relaxed">
+										{experience.description}
+									</p>
+									<p className="text-xs inline sm:text-sm font-medium">
+										<span>Tech Stack: </span>
+										<GradientText
+											colors={[
+												"#3E5151",
+												"#DECBA4",
+												"#3E5151",
+												"#DECBA4",
+												"#3E5151",
+											]}
+											animationSpeed={3}
+											showBorder={false}
+											className="inline font-medium">
+											{experience.techStack}
+										</GradientText>
+									</p>
+								</div>
 							</StarBorder>
 						))}
 					</div>
@@ -208,7 +240,44 @@ function Home() {
 						))}
 					</div>
 				</div>
-				<div className="mt-4">container #6</div>
+				<div className="mt-4  px-2 sm:px-0 lg:mx-6">
+					<div className="text-left font-semibold text-xl sm:text-2xl lg:text-4xl mb-3 ">
+						Education
+					</div>
+					<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+						{education.map((edu, index) => (
+							<StarBorder
+								key={index}
+								className="custom-class"
+								color="cyan"
+								speed="5s">
+								<div className="p-4 text-left">
+									<div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-2">
+										<ShinyText
+											text={`${edu.degree} at ${edu.institution}`}
+											disabled={false}
+											speed={3}
+											className="text-sm sm:text-base lg:text-2xl font-bold"
+										/>
+										<p className="text-xs sm:text-sm font-bold mt-1 sm:mt-0">
+											{edu.duration}
+										</p>
+									</div>
+									<p className="text-xs sm:text-sm mb-2 leading-relaxed">
+										{edu.description}
+									</p>
+								</div>
+							</StarBorder>
+						))}
+					</div>
+				</div>
+				<div className="mt-4">
+					<ScrollVelocity
+						texts={["This site is built with React-Bits"]}
+						velocity={100}
+						className="text-xs"
+					/>
+				</div>
 			</div>
 		</>
 	);

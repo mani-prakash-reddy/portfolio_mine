@@ -33,7 +33,7 @@ function ProjectCard({ project }) {
 					{/* Tech Stack */}
 					<div className="text-left text-xl font-bold">Tech Stack</div>
 					<GradientText
-						colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
+						colors={["#3E5151", "#DECBA4", "#3E5151", "#DECBA4", "#3E5151"]}
 						animationSpeed={3}
 						showBorder={false}
 						className="items-start text-left text-xl font-medium">
