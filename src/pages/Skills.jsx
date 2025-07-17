@@ -56,7 +56,7 @@ const skills = [
 function Skills() {
 	return (
 		<div
-			className="w-full h-[400px] sm:h-[500px] md:h-[550px] lg:h-[600px] bg-transparent m-0 p-0 box-border"
+			className="w-full bg-transparent m-0 p-0 box-border"
 			style={{ margin: 0, padding: 0, width: "100%" }}>
 			<InfiniteMenu items={skills} />
 		</div>

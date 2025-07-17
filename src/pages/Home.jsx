@@ -7,10 +7,11 @@ import ProjectCard from "../components/ProjectCard.jsx";
 import StarBorder from "../blocks/Animations/StarBorder/StarBorder";
 import ScrollVelocity from "../blocks/TextAnimations/ScrollVelocity/ScrollVelocity";
 import avatar from "../assets/avatar.jpg";
+import { useNavigate } from "react-router-dom";
 
 const name = "MANI";
 const title = "AI/ML Engineer";
-const handle = "mani-prakash";
+const handle = "mani-prakash-reddy";
 const status = "Open to work";
 const contactText = "Hire Me";
 const description = `I am currently an AI/ML Engineer with a year of experience at CDN Software Solutions, specializing in developing and deploying NLP models and AI agents. Proven ability to improve model performance and automate business processes. Proficient in Python, deep learning frameworks (PyTorch, TensorFlow), and cloud platforms (AWS). I am involved in all phases of the development cycle – from building proof of concept to delivering minimum viable products and scaling up production. Seeking a challenging Data Scientist/AI-ML Engineer role to leverage expertise in building and scaling AI solutions.`;
@@ -38,7 +39,7 @@ const skills = [
 	},
 	{
 		title: "Cloud & DevOps",
-		items: ["AWS", "Docker", "Kubernetes", "CI/CD"],
+		items: ["AWS (SageMaker, Lambda)", "Docker", "Kubernetes", "GCP", "CI/CD"],
 	},
 	{
 		title: "Databases",
@@ -50,60 +51,97 @@ const skills = [
 	},
 	{
 		title: "Web Technologies",
-		items: ["FastAPI", "REST APIs", "Flask", "HTML/CSS"],
+		items: ["FastAPI", "RESTful APIs", "Flask", "HTML/CSS"],
+	},
+	{
+		title: "Tools & Others",
+		items: ["Git", "GitHub", "Linux", "VS Code", "Jira", "N8N"],
 	},
 ];
 
 const workExperience = [
 	{
 		title: "AI/ML Engineer",
-		company: "CDN Software Solutions",
-		duration: "JULY/2024 - Present",
+		company: "CDN Solutions Group",
+		duration: "July 2024 - Present",
 		description:
-			"Developed and deployed NLP models and AI agents, improving model performance and automating business processes. Involved in all phases of the development cycle from proof of concept to production scaling.",
-		techStack: "Python, PyTorch, TensorFlow, AWS, Docker",
-		link: "https://cdnsol.com",
+			"Led development and deployment of scalable AI/ML solutions, specializing in natural language processing and automated decision systems. Developed RAG-based chatbots using vector databases, improving query processing efficiency by 40%. Engineered AI-powered crypto trading bots with LLM integration for natural language trading strategy implementation.",
+		techStack: "Python, PyTorch, TensorFlow, LangChain, Vector Databases, AWS, Docker",
+		link: "https://www.cdnsol.com/",
 	},
 ];
 
 const projects = [
 	{
-		title: "Machine Learning Pipeline",
-		description: "Developed end-to-end ML pipeline with automated model deployment",
-		techStack: "Python, AWS, Docker ",
-		link: "https://example.com/ml-pipeline",
-	},
-	{
-		title: "AI-Powered Chatbot",
+		title: "Potiki Pet Insurance Chatbot",
 		description:
-			"Created a chatbot using NLP techniques and integrated it with messaging platforms",
-		techStack: "Python, Rasa, Docker",
-		link: "https://example.com/chatbot",
+			"RAG-based chatbot using vector databases and reranking, improving query processing efficiency for insurance policies by 40%",
+		techStack: "Python, LangChain, Vector Databases, NLP",
+		location: "CDN Software Solutions",
+		link: "https://potiki.com.au/",
 	},
 	{
-		title: "Image Classification App",
-		description: "Built an image classification app using deep learning models",
-		techStack: "Python, TensorFlow, Flask",
-		link: "https://example.com/image-classification",
+		title: "Cognitiv.ai Crypto Trading Platform",
+		description:
+			"AI-powered crypto trading bot enabling custom trading strategies through natural language interactions",
+		techStack: "Python, LLMs, Trading APIs, Natural Language Processing",
+		location: "CDN Software Solutions",
+		link: "https://app.mfo.is",
 	},
 	{
-		title: "Data Visualization Dashboard",
-		description: "Developed an interactive dashboard for visualizing data insights",
-		techStack: "Python, Plotly, Dash",
-		link: "https://example.com/data-visualization",
+		title: "Autonomous Vehicle with Deep RL",
+		description:
+			"Developed autonomous vehicle using AWS DeepRacer platform, achieving top 10% ranking in AWS DeepRacer Student League",
+		techStack: "DeepRacer, ROS, Reinforcement Learning, Python",
+		location: "Academic Research",
+		link: "https://github.com/mani-prakash-reddy",
+	},
+	{
+		title: "CyberSecurity Deep Learning System",
+		description:
+			"Unified deep learning model for intrusion detection achieving 97% accuracy in identifying network, file, and log-based attacks",
+		techStack: "PyTorch, LSTM, GRU, RNN, Nfstream",
+		location: "Academic Research",
+		link: "https://github.com/mani-prakash-reddy",
+	},
+	{
+		title: "Real-Time IoT Malware Detection",
+		description:
+			"Real-time detection system for malicious IoT devices using Spark Streaming and Kafka, processing 20K+ events per minute",
+		techStack: "PySpark, Kafka, Machine Learning, Real-time Analytics",
+		location: "Academic Research",
+		link: "https://github.com/mani-prakash-reddy/Detecting-Malware-with-Spark-ML",
+	},
+	{
+		title: "Natural Language to Code Generation",
+		description:
+			"Trained small language models for code generation from natural language using transfer learning with BART, GPT-2, and T5",
+		techStack: "PyTorch, Transformers, Hugging Face, BART, GPT-2, T5",
+		location: "Academic Research",
+		link: "https://github.com/mani-prakash-reddy",
 	},
 ];
 
 const education = [
 	{
-		institution: "XYZ University",
-		degree: "Bachelor of Technology in Computer Science",
-		duration: "2019 - 2023",
-		description: "Graduated with a focus on AI and Machine Learning.",
+		institution: "Amrita Vishwa Vidyapeetham Bangalore",
+		degree: "Bachelor of Technology in Computer Science and Artificial Intelligence",
+		duration: "Aug 2020 - June 2024",
+		description:
+			"Specialized in AI/ML with focus on deep learning, natural language processing, and computer vision.",
 	},
+	// {
+	// 	institution: "Sri Chaitanya Junior College",
+	// 	degree: "Higher Secondary Education (MPC)",
+	// 	duration: "Aug 2018 - July 2020",
+	// 	description:
+	// 		"Mathematics, Physics, Chemistry with strong foundation in analytical thinking.",
+	// },
 ];
 
 function Home() {
+	const navigate = useNavigate();
+
 	return (
 		<>
 			<div className="flex flex-col gap-2 p-2 sm:p-4 cursor-default">
@@ -119,7 +157,7 @@ function Home() {
 							avatarUrl={avatar}
 							showUserInfo={true}
 							enableTilt={true}
-							onContactClick={() => console.log("Contact clicked")}
+							onContactClick={() => navigate("/contact")}
 						/>
 					</div>
 
@@ -175,16 +213,17 @@ function Home() {
 											text={`${experience.title} at ${experience.company}`}
 											disabled={false}
 											speed={3}
-											className="text-sm sm:text-base lg:text-2xl font-bold"
+											className="text-sm sm:text-base lg:text-3xl font-bold"
 										/>
 										<p className="text-xs sm:text-sm font-bold mt-1 sm:mt-0">
 											{experience.duration}
 										</p>
 									</div>
-									<p className="text-xs sm:text-sm mb-2 leading-relaxed">
+									<p className="text-lg sm:text-lg mb-2 leading-relaxed">
 										{experience.description}
 									</p>
-									<p className="text-xs inline sm:text-sm font-medium">
+									<br />
+									<p className="text-lg inline sm:text-m font-medium">
 										<span>Tech Stack: </span>
 										<GradientText
 											colors={[
@@ -234,7 +273,7 @@ function Home() {
 					<div className="text-left font-semibold text-xl sm:text-2xl lg:text-4xl mb-3 ">
 						Projects
 					</div>
-					<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 						{projects.map((project, index) => (
 							<ProjectCard key={index} project={project} />
 						))}

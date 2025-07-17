@@ -39,6 +39,10 @@ function ProjectCard({ project }) {
 						className="items-start text-left text-xl font-medium">
 						{project.techStack}
 					</GradientText>
+					{/* Project Location */}
+					<div className="text-left text-xl font-bold">Project Location: {project.location}</div>
+
+					<br />
 					{/* Project Link */}
 					<ShinyText
 						text="View Project"

@@ -1019,12 +1019,12 @@ export default function InfiniteMenu({ items = [] }) {
 
 	return (
 		<div
-			className="relative w-full h-full scale-75 sm:scale-90 md:scale-95 lg:scale-100 m-0 p-0"
+			className="relative w-full scale-75 sm:scale-90 md:scale-95 lg:scale-100 m-0 p-0"
 			style={{ margin: 0, padding: 0 }}>
 			<canvas
 				id="infinite-grid-menu-canvas"
 				ref={canvasRef}
-				className="cursor-grab w-full h-full overflow-hidden relative outline-none active:cursor-grabbing m-0 p-0"
+				className="cursor-grab w-full overflow-hidden relative outline-none active:cursor-grabbing m-0 p-0"
 				style={{ margin: 0, padding: 0 }}
 			/>
 

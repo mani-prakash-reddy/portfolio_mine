@@ -235,7 +235,7 @@ function Contact() {
 							text={isSubmitting ? "Sending..." : "Send Message"}
 							asButton={true}
 							disabled={isSubmitting}
-							className="w-full py-3 px-6 text-center font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+							className="w-full py-3 px-6 text-center font-bold disabled:opacity-50 disabled:cursor-not-allowed"
 							onClick={handleSubmit}
 							speed={3}
 						/>
