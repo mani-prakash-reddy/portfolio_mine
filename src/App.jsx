@@ -1,14 +1,15 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Home from './pages/Home';
-import Skills from './pages/Skills';
-import Projects from './pages/Projects';
-import './App.css';
-import Beams from './blocks/Backgrounds/Beams/Beams.jsx';
-import ClickSpark from './blocks/Animations/ClickSpark/ClickSpark.jsx';
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Skills from "./pages/Skills";
+import Projects from "./pages/Projects";
+import Contact from "./pages/Contact";
+import "./App.css";
+import Beams from "./blocks/Backgrounds/Beams/Beams.jsx";
+import ClickSpark from "./blocks/Animations/ClickSpark/ClickSpark.jsx";
 
 function App() {
-  return (
+	return (
 		<>
 			{/* Beams background as fixed, full-screen, behind all content */}
 			<div style={{ position: "fixed", inset: 0, zIndex: 0, pointerEvents: "none" }}>
@@ -32,32 +33,24 @@ function App() {
 				duration={400}>
 				<div style={{ position: "sticky", zIndex: 1 }}>
 					{/* <PrimeReactProvider> */}
-						<Router>
-							<Navbar />
-							<div className=" ">
-								{" "}
-								{/* Increased padding to account for floating navbar */}
-								<Routes>
-									<Route path="/" element={<Home />} />
-									<Route path="/skills" element={<Skills />} />
-									<Route path="/projects" element={<Projects />} />
-									<Route
-										path="/contact"
-										element={
-											<div className="min-h-screen flex items-center justify-center">
-												<h1 className="text-4xl"> </h1>
-											</div>
-										}
-									/>
-									<Route path="*" element={<Navigate to="/" replace />} />
-								</Routes>
-							</div>
-						</Router>
-					{/* </PrimeReactProvider> */}
+					<Router>
+						<Navbar />
+						<div className=" ">
+							{" "}
+							{/* Increased padding to account for floating navbar */}
+							<Routes>
+								<Route path="/" element={<Home />} />
+								<Route path="/skills" element={<Skills />} />
+								<Route path="/projects" element={<Projects />} />
+								<Route path="/contact" element={<Contact />} />
+								<Route path="*" element={<Navigate to="/" replace />} />
+							</Routes>
+						</div>
+					</Router>
 				</div>
 			</ClickSpark>
 		</>
-  );
+	);
 }
 
 export default App;

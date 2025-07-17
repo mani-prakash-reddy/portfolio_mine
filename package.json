@@ -14,6 +14,7 @@
     "@react-three/fiber": "^9.2.0",
     "@tailwindcss/vite": "^4.1.11",
     "framer-motion": "^12.23.0",
+    "gl-matrix": "^3.4.3",
     "gsap": "^3.13.0",
     "postprocessing": "^6.37.4",
     "primeicons": "^7.0.0",

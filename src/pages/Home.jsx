@@ -272,11 +272,11 @@ function Home() {
 					</div>
 				</div>
 				<div className="mt-4">
-					<ScrollVelocity
+					{/* <ScrollVelocity
 						texts={["This site is built with React-Bits"]}
 						velocity={100}
 						className="text-xs"
-					/>
+					/> */}
 				</div>
 			</div>
 		</>
