@@ -232,7 +232,7 @@ function Contact() {
 											}>
 											<span className="text-2xl">{info.icon}</span>
 											<div>
-												<p className="text-sm text-gray-400">
+												<p className="text-sm text-gray-400 text-start">
 													{info.label}
 												</p>
 												<p className="text-white group-hover:text-blue-400 transition-colors duration-200">
