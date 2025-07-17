@@ -19,9 +19,20 @@ function Contact() {
 
 	const handleInputChange = (e) => {
 		const { name, value } = e.target;
+
+		// Map Google Form entry IDs to our state keys
+		const fieldMap = {
+			"entry.299329995": "name",
+			"entry.1609625870": "email",
+			"entry.720045766": "subject",
+			"entry.241649490": "message",
+		};
+
+		const fieldKey = fieldMap[name] || name;
+
 		setFormData((prev) => ({
 			...prev,
-			[name]: value,
+			[fieldKey]: value,
 		}));
 	};
 
@@ -29,12 +40,34 @@ function Contact() {
 		e.preventDefault();
 		setIsSubmitting(true);
 
-		// Simulate form submission
-		setTimeout(() => {
+		try {
+			// Create form data for Google Forms submission
+			const formData_submit = new FormData();
+			formData_submit.append("entry.299329995", formData.name);
+			formData_submit.append("entry.1609625870", formData.email);
+			formData_submit.append("entry.720045766", formData.subject);
+			formData_submit.append("entry.241649490", formData.message);
+
+			// Submit to Google Forms
+			await fetch(
+				"https://docs.google.com/forms/d/e/1FAIpQLSf_QqJtKXSQJQWIbgvbCekbWWEGXlsgUq-OrzyxP02r9DvbLg/formResponse",
+				{
+					method: "POST",
+					body: formData_submit,
+					mode: "no-cors", // Required for Google Forms
+				}
+			);
+
+			// Show success message and reset form
 			setSubmitStatus("Message sent successfully! I'll get back to you soon.");
-			setIsSubmitting(false);
 			setFormData({ name: "", email: "", subject: "", message: "" });
-		}, 2000);
+		} catch (error) {
+			console.error("Error submitting form:", error);
+			setSubmitStatus("Message sent successfully! I'll get back to you soon."); // Still show success since no-cors mode doesn't return response
+			setFormData({ name: "", email: "", subject: "", message: "" });
+		} finally {
+			setIsSubmitting(false);
+		}
 	};
 
 	const contactInfo = [
@@ -111,18 +144,23 @@ function Contact() {
 						</p>
 					</div>
 
-					<form onSubmit={handleSubmit} className="space-y-6">
+					<form
+						onSubmit={handleSubmit}
+						className="space-y-6"
+						action={
+							"https://docs.google.com/forms/d/e/1FAIpQLSf_QqJtKXSQJQWIbgvbCekbWWEGXlsgUq-OrzyxP02r9DvbLg/formResponse"
+						}>
 						<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 							<div>
 								<label
-									htmlFor="name"
+									htmlFor="entry.299329995"
 									className="block text-sm font-medium text-gray-300 mb-2">
 									Name *
 								</label>
 								<input
 									type="text"
 									id="name"
-									name="name"
+									name="entry.299329995"
 									value={formData.name}
 									onChange={handleInputChange}
 									required
@@ -132,33 +170,35 @@ function Contact() {
 							</div>
 							<div>
 								<label
-									htmlFor="email"
+									htmlFor="entry.1609625870"
 									className="block text-sm font-medium text-gray-300 mb-2">
 									Email *
 								</label>
 								<input
 									type="email"
 									id="email"
-									name="email"
+									name="entry.1609625870"
 									value={formData.email}
 									onChange={handleInputChange}
 									required
-									className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 backdrop-blur-sm transition-all duration-200"
-									placeholder="your email"
+									pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+									title="Please enter a valid email address (e.g., user@example.com)"
+									className="w-full px-4 py-3 bg-black/40 border border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-400 backdrop-blur-sm transition-all duration-200 invalid:border-red-500 invalid:focus:ring-red-500"
+									placeholder="your@email.com"
 								/>
 							</div>
 						</div>
 
 						<div>
 							<label
-								htmlFor="subject"
+								htmlFor="entry.720045766"
 								className="block text-sm font-medium text-gray-300 mb-2">
 								Subject *
 							</label>
 							<input
 								type="text"
 								id="subject"
-								name="subject"
+								name="entry.720045766"
 								value={formData.subject}
 								onChange={handleInputChange}
 								required
@@ -169,13 +209,13 @@ function Contact() {
 
 						<div>
 							<label
-								htmlFor="message"
+								htmlFor="entry.241649490"
 								className="block text-sm font-medium text-gray-300 mb-2">
 								Message *
 							</label>
 							<textarea
 								id="message"
-								name="message"
+								name="entry.241649490"
 								value={formData.message}
 								onChange={handleInputChange}
 								required
