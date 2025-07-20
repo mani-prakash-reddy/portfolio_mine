@@ -14,12 +14,16 @@ const GooeyNav = ({
 	timeVariance = 300,
 	colors = [1, 2, 3, 1, 2, 3, 1, 4],
 	initialActiveIndex = 0,
+	activeIndex: controlledActiveIndex,
+	onActiveIndexChange,
 }) => {
 	const containerRef = useRef(null);
 	const navRef = useRef(null);
 	const filterRef = useRef(null);
 	const textRef = useRef(null);
-	const [activeIndex, setActiveIndex] = useState(initialActiveIndex);
+	const [internalActiveIndex, setInternalActiveIndex] = useState(initialActiveIndex);
+	const activeIndex =
+		controlledActiveIndex !== undefined ? controlledActiveIndex : internalActiveIndex;
 
 	const noise = (n = 1) => n / 2 - Math.random() * n;
 
@@ -102,7 +106,11 @@ const GooeyNav = ({
 		const liEl = e.currentTarget;
 		if (activeIndex === index) return;
 
-		setActiveIndex(index);
+		if (onActiveIndexChange) {
+			onActiveIndexChange(index);
+		} else {
+			setInternalActiveIndex(index);
+		}
 		updateEffectPosition(liEl);
 
 		if (filterRef.current) {
@@ -112,7 +120,6 @@ const GooeyNav = ({
 
 		if (textRef.current) {
 			textRef.current.classList.remove("active");
-
 			void textRef.current.offsetWidth;
 			textRef.current.classList.add("active");
 		}

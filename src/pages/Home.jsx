@@ -6,6 +6,8 @@ import GradientText from "../blocks/TextAnimations/GradientText/GradientText";
 import ProjectCard from "../components/ProjectCard.jsx";
 import StarBorder from "../blocks/Animations/StarBorder/StarBorder";
 import ScrollVelocity from "../blocks/TextAnimations/ScrollVelocity/ScrollVelocity";
+import TrueFocus from "../blocks/TextAnimations/TrueFocus/TrueFocus.jsx";
+import Magnet from "../blocks/Animations/Magnet/Magnet.jsx";
 import avatar from "../assets/avatar.jpg";
 import { useNavigate } from "react-router-dom";
 
@@ -162,23 +164,40 @@ function Home() {
 					</div>
 
 					{/* Name and subtitle Container */}
-					<div className="flex flex-col lg:flex-row gap-3 lg:gap-6 text-left flex-grow min-w-0 items-center lg:items-end">
-						<div className="">
-							<BlurText
-								text={name}
-								delay={150}
-								animateBy="letters"
-								direction="top"
-								onAnimationComplete={() => console.log("Animation completed!")}
-								className="text-[6rem] sm:text-[9rem] lg:text-[10rem] font-bold person-name sm:ml-[6rem]"
-							/>
+					<div className=" ">
+						<div className="flex flex-col lg:flex-row gap-3 lg:gap-6 text-left flex-grow min-w-0 items-center lg:items-end">
+							<div className="">
+								<BlurText
+									text={name}
+									delay={150}
+									animateBy="letters"
+									direction="top"
+									onAnimationComplete={() => console.log("Animation completed!")}
+									className="text-[6rem] sm:text-[9rem] lg:text-[10rem] font-bold person-name sm:ml-[6rem]"
+								/>
+							</div>
+							<div className="sm:mb-12">
+								<ShinyText
+									text={`An ${title}`}
+									disabled={false}
+									speed={3}
+									className="text-xl sm:text-2xl lg:text-3xl text-gray-600 font-medium"
+								/>
+							</div>
 						</div>
-						<div className="sm:mb-12">
+						<div className="flex flex-col lg:flex-row gap-3 lg:gap-6 text-left flex-grow min-w-0 items-center lg:items-end">
 							<ShinyText
-								text={`An ${title}`}
+								text="Resume"
 								disabled={false}
 								speed={3}
-								className="text-xl sm:text-2xl lg:text-3xl text-gray-600 font-medium"
+								asButton={true}
+								className="text-blue-400 hover:text-blue-300 text-left mt-2 text-[6rem] sm:text-[9rem] lg:text-[10rem] font-bold sm:ml-[6rem]"
+								onClick={() =>
+									window.open(
+										"portfolio_mine/Mani_Prakash_AI_ML_Engineer.pdf",
+										"_blank"
+									)
+								}
 							/>
 						</div>
 					</div>
