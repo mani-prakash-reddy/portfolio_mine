@@ -194,7 +194,7 @@ function Home() {
 								className="text-blue-400 hover:text-blue-300 text-left mt-2 text-[6rem] sm:text-[9rem] lg:text-[10rem] font-bold sm:ml-[6rem]"
 								onClick={() =>
 									window.open(
-										"portfolio_mine/Mani_Prakash_AI_ML_Engineer.pdf",
+										"Mani_Prakash_AI_ML_Engineer.pdf",
 										"_blank"
 									)
 								}

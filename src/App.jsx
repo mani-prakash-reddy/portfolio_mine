@@ -33,7 +33,7 @@ function App() {
 				duration={400}>
 				<div style={{ position: "sticky", zIndex: 1 }}>
 					{/* <PrimeReactProvider> */}
-					<Router basename="/portfolio_mine">
+					<Router basename="">
 						<Navbar />
 						<div className=" ">
 							{" "}
