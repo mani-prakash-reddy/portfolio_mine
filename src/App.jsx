@@ -33,7 +33,7 @@ function App() {
 				duration={400}>
 				<div style={{ position: "sticky", zIndex: 1 }}>
 					{/* <PrimeReactProvider> */}
-					<Router basename="">
+					<Router basename={import.meta.env.BASE_URL}>
 						<Navbar />
 						<div className=" ">
 							{" "}
