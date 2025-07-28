@@ -73,6 +73,7 @@
 .myname-text {
 	font-size: 8rem;
 	font-weight: bold;
+	font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
 	color: #fff;
 	text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
@@ -118,7 +119,7 @@
 .text-block {
 	/* margin: 7vw;
 	max-width: 800px; */
-	font-family: monospace;
+	font-family: 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', monospace;
 	font-size: clamp(14px, 4vw, 32px);
 	color: #fff;
 	

@@ -1,0 +1,46 @@
+/* Font utility classes for consistent typography */
+
+/* Main heading font - Space Grotesk for modern, tech feel */
+.font-heading {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Body text font - Inter for excellent readability */
+.font-body {
+  font-family: 'Inter', -webkit-system-font, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Code and monospace font - JetBrains Mono for code and technical content */
+.font-code {
+  font-family: 'JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+  font-weight: 400;
+  font-feature-settings: 'liga' 1, 'calt' 1;
+}
+
+/* Display font for large text and special elements */
+.font-display {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Ensure consistent font loading and fallbacks */
+@font-face {
+  font-family: 'Inter';
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-display: swap;
+}
