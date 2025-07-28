@@ -2,6 +2,11 @@ export default {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
+      fontFamily: {
+        'sans': ['Inter', '-webkit-system-font', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', 'sans-serif'],
+        'mono': ['JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace'],
+        'display': ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+      },
       colors: {
         primary: '#1a1a1a',
         secondary: '#2c2c2c',
