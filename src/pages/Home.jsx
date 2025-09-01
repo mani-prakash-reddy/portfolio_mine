@@ -8,7 +8,8 @@ import StarBorder from "../blocks/Animations/StarBorder/StarBorder";
 import ScrollVelocity from "../blocks/TextAnimations/ScrollVelocity/ScrollVelocity";
 import TrueFocus from "../blocks/TextAnimations/TrueFocus/TrueFocus.jsx";
 import Magnet from "../blocks/Animations/Magnet/Magnet.jsx";
-import avatar from "../assets/avatar.jpg";
+// import avatar from "../assets/avatar.jpg";
+import me from "../assets/me.png";
 import { useNavigate } from "react-router-dom";
 
 const name = "MANI";
@@ -156,7 +157,7 @@ function Home() {
 							handle={handle}
 							status={status}
 							contactText={contactText}
-							avatarUrl={avatar}
+							avatarUrl={me}
 							showUserInfo={true}
 							enableTilt={true}
 							onContactClick={() => navigate("/contact")}
