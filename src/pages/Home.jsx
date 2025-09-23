@@ -76,25 +76,32 @@ const workExperience = [
 
 const projects = [
 	{
+		title: "CDN Solutions Group Chat Agent",
+		description:
+			"ReAct AI chatbot for company services with lead qualification and automated sales team integration.",
+		techStack: "Python, LangGraph, RAG, Intent Classification, NLP",
+		location: "CDN Software Solutions",
+		link: "https://cdnsol.com/",
+	},
+	{
 		title: "Potiki Pet Insurance Chatbot",
 		description:
-			"RAG-based chatbot using vector databases and reranking, improving query processing efficiency for insurance policies by 40%",
-		techStack: "Python, LangChain, Vector Databases, NLP",
+			"ReAct AI chatbot with RAG + reranking using ChromaDB, improving accuracy by 30%.",
+		techStack: "Python, LangGraph, ChromaDB, RAG, Reranking, NLP",
 		location: "CDN Software Solutions",
 		link: "https://potiki.com.au/",
 	},
 	{
 		title: "Cognitiv.ai Crypto Trading Platform",
 		description:
-			"AI-powered crypto trading bot enabling custom trading strategies through natural language interactions",
-		techStack: "Python, LLMs, Trading APIs, Natural Language Processing",
+			"Multi-agent system for crypto trading with natural language strategy deployment across exchanges.",
+		techStack: "Python, LangGraph, LLMs, Multi-Agent Systems, Trading APIs",
 		location: "CDN Software Solutions",
 		link: "https://app.mfo.is",
 	},
 	{
 		title: "Autonomous Vehicle with Deep RL",
-		description:
-			"Developed autonomous vehicle using AWS DeepRacer platform, achieving top 10% ranking in AWS DeepRacer Student League",
+		description: "Autonomous vehicle using AWS DeepRacer, achieved top 10% in Student League.",
 		techStack: "DeepRacer, ROS, Reinforcement Learning, Python",
 		location: "Academic Research",
 		link: "https://github.com/mani-prakash-reddy",
@@ -102,7 +109,7 @@ const projects = [
 	{
 		title: "CyberSecurity Deep Learning System",
 		description:
-			"Unified deep learning model for intrusion detection achieving 97% accuracy in identifying network, file, and log-based attacks",
+			"Deep learning intrusion detection system achieving 97% accuracy across multiple attack types.",
 		techStack: "PyTorch, LSTM, GRU, RNN, Nfstream",
 		location: "Academic Research",
 		link: "https://github.com/mani-prakash-reddy",
@@ -110,7 +117,7 @@ const projects = [
 	{
 		title: "Real-Time IoT Malware Detection",
 		description:
-			"Real-time detection system for malicious IoT devices using Spark Streaming and Kafka, processing 20K+ events per minute",
+			"Real-time IoT malware detection using Spark Streaming, processing 20K+ events per minute.",
 		techStack: "PySpark, Kafka, Machine Learning, Real-time Analytics",
 		location: "Academic Research",
 		link: "https://github.com/mani-prakash-reddy/Detecting-Malware-with-Spark-ML",
@@ -118,7 +125,7 @@ const projects = [
 	{
 		title: "Natural Language to Code Generation",
 		description:
-			"Trained small language models for code generation from natural language using transfer learning with BART, GPT-2, and T5",
+			"Small language models for code generation using transfer learning with BART, GPT-2, T5.",
 		techStack: "PyTorch, Transformers, Hugging Face, BART, GPT-2, T5",
 		location: "Academic Research",
 		link: "https://github.com/mani-prakash-reddy",
@@ -194,10 +201,7 @@ function Home() {
 								asButton={true}
 								className="text-blue-400 hover:text-blue-300 text-left mt-2 text-[6rem] sm:text-[9rem] lg:text-[10rem] font-bold sm:ml-[6rem] font-display"
 								onClick={() =>
-									window.open(
-										"Mani_Prakash_AI_ML_Engineer.pdf",
-										"_blank"
-									)
+									window.open("Mani_Prakash_AI_ML_Engineer.pdf", "_blank")
 								}
 							/>
 						</div>
