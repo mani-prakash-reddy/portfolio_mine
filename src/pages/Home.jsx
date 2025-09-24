@@ -181,7 +181,7 @@ function Home() {
 									animateBy="letters"
 									direction="top"
 									onAnimationComplete={() => console.log("Animation completed!")}
-									className="text-[6rem] sm:text-[9rem] lg:text-[10rem] font-bold person-name sm:ml-[6rem] font-display"
+									className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] font-bold person-name sm:ml-[6rem] font-display"
 								/>
 							</div>
 							<div className="sm:mb-12">
@@ -199,7 +199,7 @@ function Home() {
 								disabled={false}
 								speed={3}
 								asButton={true}
-								className="text-blue-400 hover:text-blue-300 text-left mt-2 text-[6rem] sm:text-[9rem] lg:text-[10rem] font-bold sm:ml-[6rem] font-display"
+								className="text-blue-400 hover:text-blue-300 text-left mt-2 text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold sm:ml-[6rem] font-display"
 								onClick={() =>
 									window.open("Mani_Prakash_AI_ML_Engineer.pdf", "_blank")
 								}

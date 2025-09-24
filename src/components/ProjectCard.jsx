@@ -3,6 +3,7 @@ import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import VariableProximity from "../blocks/TextAnimations/VariableProximity/VariableProximity";
 import GradientText from "../blocks/TextAnimations/GradientText/GradientText";
 import { useRef } from "react";
+import "./ProjectCard.module.css";
 
 function ProjectCard({ project }) {
 	const containerRef = useRef(null);
@@ -10,7 +11,7 @@ function ProjectCard({ project }) {
 	return (
 		<div className="project-card">
 			<PixelCard variant="blue" className="w-full h-full p-4">
-				<div className="flex flex-col gap-2 items-start">
+				<div className="flex flex-col gap-2 items-start h-full">
 					{/* Project Title */}
 					<ShinyText
 						text={project.title}
@@ -19,7 +20,7 @@ function ProjectCard({ project }) {
 						className="text-3xl font-bold text-left"
 					/>
 					{/* Project Description */}
-					<div ref={containerRef} className="m-2 text-left text-xl">
+					<div ref={containerRef} className="m-2 text-left text-xl flex-grow">
 						<VariableProximity
 							label={project.description}
 							className={"variable-proximity-demo"}
@@ -42,16 +43,17 @@ function ProjectCard({ project }) {
 					{/* Project Location */}
 					<div className="text-left text-xl font-bold">Project Location: {project.location}</div>
 
-					<br />
-					{/* Project Link */}
-					<ShinyText
-						text="View Project"
-						disabled={false}
-						speed={3}
-						asButton={true}
-						className="text-blue-400 hover:text-blue-300 text-left mt-2"
-						onClick={() => window.open(project.link, "_blank", "noopener noreferrer")}
-					/>
+					{/* View Project Button Container */}
+					<div className="view-project-container mt-auto pt-2 w-full">
+						<ShinyText
+							text="View Project"
+							disabled={false}
+							speed={3}
+							asButton={true}
+							className="text-blue-400 hover:text-blue-300 text-left"
+							onClick={() => window.open(project.link, "_blank", "noopener noreferrer")}
+						/>
+					</div>
 				</div>
 			</PixelCard>
 		</div>

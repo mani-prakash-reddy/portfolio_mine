@@ -14,6 +14,7 @@
 	height: 400px;
 	width: 100%;
   overflow-wrap: break-word;
+  overflow: hidden;
   
 	display: grid;
 	place-items: top;
@@ -26,6 +27,30 @@
 	background: rgba(9, 9, 11, 0.4);
 	backdrop-filter: blur(10px);
 	-webkit-backdrop-filter: blur(10px);
+}
+
+/* Responsive styles for PixelCard */
+@media (max-width: 768px) {
+	.pixel-card {
+		aspect-ratio: auto;
+		min-height: 280px;
+		height: auto;
+		max-height: 450px;
+	}
+}
+
+@media (max-width: 640px) {
+	.pixel-card {
+		min-height: 260px;
+		max-height: 400px;
+	}
+}
+
+@media (max-width: 480px) {
+	.pixel-card {
+		min-height: 240px;
+		max-height: 360px;
+	}
 }
 
 .pixel-card::before {
