@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -7,6 +8,14 @@ import Contact from "./pages/Contact";
 import "./App.css";
 import Beams from "./blocks/Backgrounds/Beams/Beams.jsx";
 import ClickSpark from "./blocks/Animations/ClickSpark/ClickSpark.jsx";
+
+function ResumeRedirect() {
+	useEffect(() => {
+		window.location.replace(`${import.meta.env.BASE_URL}Mani_Prakash_AI_ML_Engineer.pdf`);
+	}, []);
+
+	return null;
+}
 
 function App() {
 	return (
@@ -40,6 +49,7 @@ function App() {
 							{/* Increased padding to account for floating navbar */}
 							<Routes>
 								<Route path="/" element={<Home />} />
+								<Route path="/resume" element={<ResumeRedirect />} />
 								<Route path="/skills" element={<Skills />} />
 								<Route path="/projects" element={<Projects />} />
 								<Route path="/contact" element={<Contact />} />
