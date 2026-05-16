@@ -201,7 +201,10 @@ function Home() {
 								asButton={true}
 								className="text-blue-400 hover:text-blue-300 text-left mt-2 text-[6rem] sm:text-[9rem] lg:text-[10rem] font-bold sm:ml-[6rem] font-display"
 								onClick={() =>
-									window.open("Mani_Prakash_AI_ML_Engineer.pdf", "_blank")
+									window.open(
+										`${import.meta.env.BASE_URL}Mani_Prakash_AI_ML_Engineer.pdf`,
+										"_blank",
+									)
 								}
 							/>
 						</div>

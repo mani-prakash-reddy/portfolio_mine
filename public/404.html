@@ -32,25 +32,19 @@
 	<!-- This file is a fallback for GitHub Pages when a direct URL is accessed -->
 	<div id="root"></div>
 	<script type="text/javascript">
-		// Redirect to index.html with path in query string
+		// Redirect to index.html with the current path encoded in the query string.
 		var pathSegments = window.location.pathname.split('/').filter(Boolean);
-		// Remove the repository name from the path
-		if (pathSegments[0] === 'portfolio_mine') {
-			pathSegments.shift();
+		var redirect = pathSegments.length > 0 ? '/?/' + pathSegments.join('/') : '/';
+
+		if (window.location.search) {
+			redirect += (redirect.indexOf('?') === -1 ? '?' : '&') + window.location.search.slice(1);
 		}
 
-		if (pathSegments.length > 0) {
-			var redirect = '/?/' + pathSegments.join('/');
-			if (window.location.search) {
-				redirect += '&' + window.location.search.slice(1);
-			}
-			if (window.location.hash) {
-				redirect += window.location.hash;
-			}
-			window.location.replace(window.location.protocol + '//' + window.location.host + '/portfolio_mine' + redirect);
-		} else {
-			window.location.replace(window.location.protocol + '//' + window.location.host + '/portfolio_mine/');
+		if (window.location.hash) {
+			redirect += window.location.hash;
 		}
+
+		window.location.replace(window.location.origin + redirect);
 	</script>
 </body>
 
