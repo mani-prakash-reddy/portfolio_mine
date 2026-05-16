@@ -891,7 +891,9 @@ class InfiniteGridMenu {
 
 	#updateProjectionMatrix(gl) {
 		this.camera.aspect = gl.canvas.clientWidth / gl.canvas.clientHeight;
-		const height = this.SPHERE_RADIUS * 0.35;
+		const isMobile = window.innerWidth < 768;
+		const fovMultiplier = isMobile ? 0.80 : 0.60;
+		const height = this.SPHERE_RADIUS * fovMultiplier;
 		const distance = this.camera.position[2];
 		if (this.camera.aspect > 1) {
 			this.camera.fov = 2 * Math.atan(height / distance);
@@ -921,15 +923,30 @@ class InfiniteGridMenu {
 		}
 
 		if (!this.control.isPointerDown) {
-			const nearestVertexIndex = this.#findNearestVertexIndex();
+			this.autoPlayTimer = (this.autoPlayTimer || 0) + deltaTime;
+			
+			if (this.currentTargetVertex === undefined) {
+				this.currentTargetVertex = this.#findNearestVertexIndex();
+			}
+
+			if (this.autoPlayTimer > 4000) {
+				this.autoPlayTimer = 0;
+				// Move to next vertex (which corresponds to next item)
+				this.currentTargetVertex = (this.currentTargetVertex + 1) % this.instancePositions.length;
+			}
+
+			const nearestVertexIndex = this.currentTargetVertex;
 			const itemIndex = nearestVertexIndex % Math.max(1, this.items.length);
 			this.onActiveItemChange(itemIndex);
+			
 			const snapDirection = vec3.normalize(
 				vec3.create(),
 				this.#getVertexWorldPosition(nearestVertexIndex)
 			);
 			this.control.snapTargetDirection = snapDirection;
 		} else {
+			this.autoPlayTimer = 0;
+			this.currentTargetVertex = undefined;
 			cameraTargetZ += this.control.rotationVelocity * 80 + 2.5;
 			damping = 7 / timeScale;
 		}
@@ -1019,12 +1036,12 @@ export default function InfiniteMenu({ items = [] }) {
 
 	return (
 		<div
-			className="relative w-full scale-75 sm:scale-90 md:scale-95 lg:scale-100 m-0 p-0"
+			className="relative w-full h-full m-0 p-0"
 			style={{ margin: 0, padding: 0 }}>
 			<canvas
 				id="infinite-grid-menu-canvas"
 				ref={canvasRef}
-				className="cursor-grab w-full overflow-hidden relative outline-none active:cursor-grabbing m-0 p-0"
+				className="cursor-grab w-full h-full overflow-hidden relative outline-none active:cursor-grabbing m-0 p-0"
 				style={{ margin: 0, padding: 0 }}
 			/>
 
@@ -1036,10 +1053,13 @@ export default function InfiniteMenu({ items = [] }) {
           absolute
           font-black
           text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:[font-size:4rem]
-          left-0
-          top-1/2
-          transform
-          -translate-y-1/2
+          bottom-[15%] sm:bottom-auto
+          left-1/2 sm:left-0
+          top-auto sm:top-1/2
+          -translate-x-1/2 sm:translate-x-0
+          transform sm:-translate-y-1/2
+          text-center sm:text-left
+          w-full sm:w-auto
           transition-all
           ease-[cubic-bezier(0.25,0.1,0.25,1.0)]
           ${
@@ -1048,7 +1068,7 @@ export default function InfiniteMenu({ items = [] }) {
 					: "opacity-100 pointer-events-auto duration-[500ms]"
 			}
         `}
-						style={{ margin: 0, padding: 0, left: 0 }}>
+						style={{ margin: 0, padding: 0 }}>
 						{activeItem.title}
 					</h2>
 
@@ -1056,47 +1076,25 @@ export default function InfiniteMenu({ items = [] }) {
 						className={`
           select-none
           absolute
-          max-w-[15ch] sm:max-w-[12ch] md:max-w-[10ch]
+          w-[90%] sm:max-w-[12ch] md:max-w-[10ch]
           text-sm sm:text-base md:text-lg lg:text-xl xl:text-[1.5rem]
-          top-1/2
-          right-[5%] sm:right-[3%] md:right-[1%]
+          bottom-[5%] sm:bottom-auto
+          left-1/2 sm:left-auto
+          top-auto sm:top-1/2
+          right-auto sm:right-[3%] md:right-[1%]
+          text-center sm:text-left
           transition-all
           ease-[cubic-bezier(0.25,0.1,0.25,1.0)]
           ${
 				isMoving
-					? "opacity-0 pointer-events-none duration-[100ms] translate-x-[-40%] sm:translate-x-[-50%] md:translate-x-[-60%] -translate-y-1/2"
-					: "opacity-100 pointer-events-auto duration-[500ms] translate-x-[-70%] sm:translate-x-[-80%] md:translate-x-[-90%] -translate-y-1/2"
+					? "opacity-0 pointer-events-none duration-[100ms] -translate-x-1/2 sm:translate-x-[-50%] md:translate-x-[-60%] sm:-translate-y-1/2"
+					: "opacity-100 pointer-events-auto duration-[500ms] -translate-x-1/2 sm:translate-x-[-80%] md:translate-x-[-90%] sm:-translate-y-1/2"
 			}
         `}>
 						{activeItem.description}
 					</p>
 
-					<div
-						onClick={handleButtonClick}
-						className={`
-          absolute
-          left-1/2
-          z-10
-          w-[45px] h-[45px] sm:w-[50px] sm:h-[50px] md:w-[55px] md:h-[55px] lg:w-[60px] lg:h-[60px]
-          grid
-          place-items-center
-          bg-[#00ffff]
-          border-[3px] sm:border-[4px] md:border-[5px]
-          border-black
-          rounded-full
-          cursor-pointer
-          transition-all
-          ease-[cubic-bezier(0.25,0.1,0.25,1.0)]
-          ${
-				isMoving
-					? "bottom-[-60px] sm:bottom-[-70px] md:bottom-[-80px] opacity-0 pointer-events-none duration-[100ms] scale-0 -translate-x-1/2"
-					: "bottom-[2.5em] sm:bottom-[3em] md:bottom-[3.5em] lg:bottom-[3.8em] opacity-100 pointer-events-auto duration-[500ms] scale-100 -translate-x-1/2"
-			}
-        `}>
-						<p className="select-none relative text-[#060010] top-[1px] sm:top-[2px] text-[20px] sm:text-[22px] md:text-[24px] lg:text-[26px]">
-							&#x2197;
-						</p>
-					</div>
+
 				</>
 			)}
 		</div>

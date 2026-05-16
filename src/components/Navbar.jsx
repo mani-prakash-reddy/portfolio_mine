@@ -13,7 +13,12 @@ function Navbar() {
 	];
 
 	// Find the active index based on current path
-	const activeIndex = items.findIndex((item) => item.href === location.pathname);
+	let activeIndex = items.findIndex((item) => item.href === location.pathname);
+
+	// If we are on a project detail page, force the active index to 'Projects'
+	if (activeIndex === -1 && location.pathname.startsWith('/project/')) {
+		activeIndex = items.findIndex((item) => item.label === "Projects");
+	}
 
 	const handleNav = (href, event) => {
 		event.preventDefault(); // Prevent default anchor behavior

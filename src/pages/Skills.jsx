@@ -1,64 +1,34 @@
 import InfiniteMenu from "../blocks/Components/InfiniteMenu/InfiniteMenu";
-
-const skills = [
-	{
-		image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
-		link: "https://pytorch.org/",
-		title: "AI/ML Technologies",
-		description:
-			"PyTorch, TensorFlow, LangChain, Hugging Face, Transformers, LLM, ONNX, NLTK, Keras, JAX, YOLO",
-	},
-	{
-		image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-		link: "https://python.org/",
-		title: "Programming Languages",
-		description: "Python, SQL, JavaScript, Shell Scripting",
-	},
-	{
-		image: "https://raw.githubusercontent.com/devicons/devicon/refs/tags/v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
-		link: "https://aws.amazon.com/",
-		title: "Cloud & DevOps",
-		description: "AWS (SageMaker, Lambda), Docker, Kubernetes, GCP",
-	},
-	{
-		image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-		link: "https://postgresql.org/",
-		title: "Databases",
-		description: "Vector Databases (ChromaDB, Weaviate), PostgreSQL, MongoDB",
-	},
-	{
-		image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg",
-		link: "https://pandas.pydata.org/",
-		title: "Data & Analytics",
-		description: "PySpark, Kafka, Pandas, NumPy, Matplotlib, Plotly",
-	},
-	{
-		image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
-		link: "https://fastapi.tiangolo.com/",
-		title: "Web Technologies",
-		description: "FastAPI, RESTful APIs, Flask, HTML/CSS",
-	},
-	{
-		image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-		link: "https://git-scm.com/",
-		title: "Tools & Development",
-		description: "Git, GitHub, Linux, VS Code, Jira, N8N",
-	},
-	{
-		image: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
-		link: "https://linkedin.com/in/mani-prakash-reddy-184838222",
-		title: "Soft Skills",
-		description:
-			"Problem Solving, Cross-functional Team Collaboration, Communication, Analytical Thinking, Time Management",
-	},
-];
+import { infiniteSkills } from "../data.js";
+import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
+import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 
 function Skills() {
 	return (
-		<div
-			className="w-full bg-transparent m-0 p-0 box-border"
-			style={{ margin: 0, padding: 0, width: "100%" }}>
-			<InfiniteMenu items={skills} />
+		<div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-transparent z-0 animate-in flex flex-col items-center justify-center sm:block sm:pt-0">
+			{/* Header Section */}
+			<div className="sm:absolute sm:top-24 sm:left-1/2 sm:-translate-x-1/2 flex flex-col items-center text-center gap-2 sm:gap-4 z-10 w-full px-4 sm:pointer-events-none mb-8 sm:mb-0 flex-shrink-0">
+				<BlurText
+					text="My Skills"
+					delay={100}
+					animateBy="words"
+					direction="top"
+					className="text-5xl sm:text-[5rem] lg:text-[6rem] font-bold leading-none font-display tracking-tight"
+				/>
+				<div className="max-w-[90%] sm:max-w-2xl mx-auto">
+					<ShinyText
+						text="Technologies and tools I use to build robust AI solutions."
+						disabled={false}
+						speed={3}
+						className="text-sm sm:text-xl text-gray-400 font-medium tracking-wide"
+					/>
+				</div>
+			</div>
+
+			{/* Canvas Container */}
+			<div className="relative sm:absolute sm:inset-0 w-[100vmin] h-[100vmin] sm:w-full sm:h-full mx-auto flex-shrink-0">
+				<InfiniteMenu items={infiniteSkills} />
+			</div>
 		</div>
 	);
 }
