@@ -1,4 +1,4 @@
-import PixelCard from "../blocks/Components/PixelCard/PixelCard";
+// import PixelCard from "../blocks/Components/PixelCard/PixelCard";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import { Link } from "react-router-dom";
 
@@ -7,8 +7,8 @@ function ProjectCard({ project }) {
 
 	return (
 		<div className="group h-full block">
-			<PixelCard variant="blue" className="w-full h-full border border-gray-800 rounded-2xl hover:border-cyan-500/50 transition-colors duration-500 overflow-hidden shadow-lg shadow-black/50">
-				<div className="relative h-full flex flex-col p-6 sm:p-8 z-10 bg-gradient-to-br from-black/60 to-black/20 group-hover:from-transparent group-hover:to-transparent transition-all duration-500 pointer-events-none">
+			{/* <PixelCard variant="blue" className="w-full h-full border border-gray-800 rounded-2xl hover:border-cyan-500/50 transition-colors duration-500 overflow-hidden shadow-lg shadow-black/50"> */}
+				<div className="relative h-full flex flex-col p-6 sm:p-8 z-10 bg-gradient-to-br from-black/60 to-black/20 transition-all duration-500 pointer-events-none">
 					
 					{/* Location Badge */}
 					<div className="mb-4">
@@ -68,7 +68,7 @@ function ProjectCard({ project }) {
 						)}
 					</div>
 				</div>
-			</PixelCard>
+			{/* </PixelCard> */}
 		</div>
 	);
 }
