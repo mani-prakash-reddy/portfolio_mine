@@ -1,9 +1,15 @@
 import InfiniteMenu from "../blocks/Components/InfiniteMenu/InfiniteMenu";
-import { infiniteSkills } from "../data.js";
 import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
+import { useFetch } from "../hooks/useFetch";
 
 function Skills() {
+	const { data, loading, error } = useFetch(
+		`${import.meta.env.BASE_URL}data/skills.json`
+	);
+
+	const infiniteSkills = data?.infiniteSkills ?? [];
+
 	return (
 		<div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-transparent z-0 animate-in flex flex-col items-center justify-center sm:block sm:pt-0">
 			{/* Header Section */}
@@ -27,7 +33,17 @@ function Skills() {
 
 			{/* Canvas Container */}
 			<div className="relative sm:absolute sm:inset-0 w-[100vmin] h-[100vmin] sm:w-full sm:h-full mx-auto flex-shrink-0">
-				<InfiniteMenu items={infiniteSkills} />
+				{loading && (
+					<div className="flex items-center justify-center h-full text-gray-500">
+						Loading...
+					</div>
+				)}
+				{error && (
+					<div className="flex items-center justify-center h-full text-red-400">
+						Failed to load skills data.
+					</div>
+				)}
+				{!loading && !error && <InfiniteMenu items={infiniteSkills} />}
 			</div>
 		</div>
 	);

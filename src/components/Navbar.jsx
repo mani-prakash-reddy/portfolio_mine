@@ -9,6 +9,7 @@ function Navbar() {
 		{ label: "Home", href: "/" },
 		{ label: "Skills", href: "/skills" },
 		{ label: "Projects", href: "/projects" },
+		{ label: "Blogs", href: "/blogs" },
 		{ label: "Contact", href: "/contact" },
 	];
 
@@ -18,6 +19,10 @@ function Navbar() {
 	// If we are on a project detail page, force the active index to 'Projects'
 	if (activeIndex === -1 && location.pathname.startsWith('/project/')) {
 		activeIndex = items.findIndex((item) => item.label === "Projects");
+	}
+	// If we are on a blog detail page, force the active index to 'Blogs'
+	if (activeIndex === -1 && location.pathname.startsWith('/blogs/')) {
+		activeIndex = items.findIndex((item) => item.label === "Blogs");
 	}
 
 	const handleNav = (href, event) => {

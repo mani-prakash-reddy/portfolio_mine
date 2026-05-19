@@ -68,7 +68,7 @@ const ScrambledText = ({
       el.removeEventListener("pointermove", handleMove);
       split.revert();
     };
-  }, [radius, duration, speed, scrambleChars]);
+  }, [radius, duration, speed, scrambleChars, children]);
 
   return (
     <div ref={rootRef} className={`text-block ${className}`} style={style}>

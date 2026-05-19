@@ -1,24 +1,51 @@
 import { useParams, Link, Navigate } from "react-router-dom";
-import { projects } from "../data.js";
 import MarkdownRenderer from "../components/MarkdownRenderer.jsx";
+import { useFetch } from "../hooks/useFetch";
 
 function ProjectDetail() {
 	const { id } = useParams();
-	const project = projects.find((p) => p.id === id);
 
-	if (!project) {
+	const { data: project, loading, error } = useFetch(
+		id ? `${import.meta.env.BASE_URL}data/projects/${id}.json` : null
+	);
+
+	// Show loading state while fetching
+	if (loading) {
+		return (
+			<div className="w-full max-w-6xl mx-auto animate-in pb-12 text-left">
+				<div className="mb-10 flex justify-start">
+					<Link
+						to="/projects"
+						className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium transition-colors group"
+					>
+						<span className="transform group-hover:-translate-x-1 transition-transform">←</span>
+						Back to Projects
+					</Link>
+				</div>
+				<div className="flex items-center justify-center py-32 text-gray-500 text-lg">
+					Loading project...
+				</div>
+			</div>
+		);
+	}
+
+	// 404 — project not found or fetch error
+	if (error || !project) {
 		return <Navigate to="/projects" replace />;
 	}
 
-	const techStackArray = project.techStack ? project.techStack.split(',').map(t => t.trim()) : [];
+	const techStackArray = project.techStack
+		? project.techStack.split(",").map((t) => t.trim())
+		: [];
 
 	return (
 		<div className="w-full max-w-6xl mx-auto animate-in pb-12 text-left">
 			{/* Back button */}
 			<div className="mb-10 flex justify-start">
-				<Link 
-					to="/projects" 
-					className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium transition-colors group">
+				<Link
+					to="/projects"
+					className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium transition-colors group"
+				>
 					<span className="transform group-hover:-translate-x-1 transition-transform">←</span>
 					Back to Projects
 				</Link>
@@ -33,11 +60,12 @@ function ProjectDetail() {
 							{project.location}
 						</span>
 						{project.link && (
-							<a 
-								href={project.link} 
-								target="_blank" 
+							<a
+								href={project.link}
+								target="_blank"
 								rel="noopener noreferrer"
-								className="text-gray-400 hover:text-white underline underline-offset-4 decoration-gray-600 hover:decoration-cyan-400 transition-all font-medium">
+								className="text-gray-400 hover:text-white underline underline-offset-4 decoration-gray-600 hover:decoration-cyan-400 transition-all font-medium"
+							>
 								External Link
 							</a>
 						)}
@@ -50,9 +78,12 @@ function ProjectDetail() {
 						</div>
 					) : (
 						<div className="mt-8 text-left w-full">
-							<h1 className="text-4xl sm:text-5xl font-bold text-white mb-6 font-display tracking-tight">{project.title}</h1>
-							<p className="text-gray-300 text-lg leading-relaxed mb-8">{project.description}</p>
-							
+							<h1 className="text-4xl sm:text-5xl font-bold text-white mb-6 font-display tracking-tight">
+								{project.title}
+							</h1>
+							<p className="text-gray-300 text-lg leading-relaxed mb-8">
+								{project.description}
+							</p>
 							<div className="p-6 rounded-xl bg-gray-800/30 border border-gray-700/50 text-left">
 								<p className="text-gray-400 italic">Detailed writeup coming soon.</p>
 							</div>
@@ -66,7 +97,10 @@ function ProjectDetail() {
 						<h3 className="text-xl font-bold text-white mb-6 font-display">Tech Stack</h3>
 						<div className="flex flex-wrap gap-2 sm:gap-3">
 							{techStackArray.map((tech, i) => (
-								<span key={i} className="px-3 py-1.5 bg-black/50 border border-gray-700/50 rounded-lg text-gray-300 text-xs sm:text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-100 transition-colors cursor-default backdrop-blur-sm shadow-inner">
+								<span
+									key={i}
+									className="px-3 py-1.5 bg-black/50 border border-gray-700/50 rounded-lg text-gray-300 text-xs sm:text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-100 transition-colors cursor-default backdrop-blur-sm shadow-inner"
+								>
 									{tech}
 								</span>
 							))}

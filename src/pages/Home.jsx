@@ -7,10 +7,33 @@ import GradientText from "../blocks/TextAnimations/GradientText/GradientText";
 import ProjectCard from "../components/ProjectCard.jsx";
 import StarBorder from "../blocks/Animations/StarBorder/StarBorder";
 import me from "../assets/me.png";
-import { personalInfo, workExperience, projects, education } from "../data.js";
+import { useFetch } from "../hooks/useFetch";
 
 function Home() {
 	const navigate = useNavigate();
+
+	const { data: personalInfo } = useFetch(
+		`${import.meta.env.BASE_URL}data/personal.json`
+	);
+	const { data: workExperience } = useFetch(
+		`${import.meta.env.BASE_URL}data/experience.json`
+	);
+	const { data: projects } = useFetch(
+		`${import.meta.env.BASE_URL}data/projects/index.json`
+	);
+	const { data: education } = useFetch(
+		`${import.meta.env.BASE_URL}data/education.json`
+	);
+	const { data: skillsData, loading, error } = useFetch(
+		`${import.meta.env.BASE_URL}data/skills.json`
+	);
+
+	// Safe defaults while loading
+	const info = personalInfo ?? {};
+	const experiences = workExperience ?? [];
+	const featuredProjects = projects?.slice(0, 4) ?? [];
+	const educationList = education ?? [];
+	const skillsList = skillsData?.skillsList ?? [];
 
 	return (
 		<div className="flex flex-col gap-16 lg:gap-24 animate-in">
@@ -21,11 +44,11 @@ function Home() {
 					<div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-[2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
 					<div className="relative">
 						<ProfileCard
-							name={personalInfo.name}
-							title={personalInfo.title}
-							handle={personalInfo.handle}
-							status={personalInfo.status}
-							contactText={personalInfo.contactText}
+							name={info.name}
+							title={info.title}
+							handle={info.handle}
+							status={info.status}
+							contactText={info.contactText}
 							avatarUrl={me}
 							showUserInfo={true}
 							enableTilt={true}
@@ -38,14 +61,14 @@ function Home() {
 				<div className="flex flex-col gap-6 text-center lg:text-left flex-grow">
 					<div className="flex flex-col items-center lg:items-start">
 						<BlurText
-							text={personalInfo.name}
+							text={info.name ?? ""}
 							delay={150}
 							animateBy="letters"
 							direction="top"
 							className="text-[5rem] sm:text-[7rem] lg:text-[8rem] xl:text-[9rem] font-bold leading-none font-display tracking-tighter"
 						/>
 						<ShinyText
-							text={`An ${personalInfo.title}`}
+							text={info.title ? `An ${info.title}` : ""}
 							disabled={false}
 							speed={3}
 							className="text-xl sm:text-2xl lg:text-3xl text-gray-400 font-medium tracking-wide mt-2"
@@ -59,7 +82,7 @@ function Home() {
 							duration={1.2}
 							speed={0.5}
 							scrambleChars=".:">
-							{personalInfo.description}
+							{info.description ?? ""}
 						</ScrambledText>
 					</div>
 
@@ -96,9 +119,9 @@ function Home() {
 					<h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display">Work Experience</h2>
 					<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow"></div>
 				</div>
-				
+
 				<div className="grid grid-cols-1 gap-6">
-					{workExperience.map((experience, index) => (
+					{experiences.map((experience, index) => (
 						<StarBorder key={index} color="cyan" speed="5s" className="w-full">
 							<div className="sm:p-2 flex flex-col lg:flex-row gap-2">
 								<div className="lg:w-1/3 flex flex-col gap-1 items-start text-left">
@@ -138,6 +161,32 @@ function Home() {
 				</div>
 			</section>
 
+			{/* Skills Section */}
+			{!loading && !error && skillsList.length > 0 && (
+				<section className="flex flex-col gap-8">
+					<div className="flex items-center gap-4">
+						<h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display">Skills</h2>
+						<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow"></div>
+					</div>
+
+					<div className="flex flex-col gap-3 text-left p-4 bg-gradient-to-br from-black/60 to-black/20 transition-all duration-500">
+						{skillsList.map((skill, index) => (
+							<div key={index} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
+								<span className="font-semibold text-base sm:text-lg text-white whitespace-nowrap min-w-[200px]">
+									{skill.title}
+								</span>
+								<ShinyText
+									text={skill.items.join(", ")}
+									disabled={false}
+									speed={3}
+									className="text-sm sm:text-base text-gray-400 pl-2 sm:pl-0"
+								/>
+							</div>
+						))}
+					</div>
+				</section>
+			)}
+
 			{/* Featured Projects Section */}
 			<section className="flex flex-col gap-8">
 				<div className="flex items-center justify-between">
@@ -145,34 +194,34 @@ function Home() {
 						<h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display whitespace-nowrap">Featured Projects</h2>
 						<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow"></div>
 					</div>
-					<button 
+					<button
 						onClick={() => navigate("/projects")}
 						className="hidden sm:flex items-center gap-2 hover:text-cyan-300 transition-colors font-medium">
 						<ShinyText
-								text="View All"
-								disabled={false}
-								speed={3}
-								className="relative z-10 text-lg font-bold tracking-wider"
-							/>
+							text="View All"
+							disabled={false}
+							speed={3}
+							className="relative z-10 text-lg font-bold tracking-wider"
+						/>
 						<span className="text-xl">→</span>
 					</button>
 				</div>
-				
+
 				<div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-12">
-					{projects.slice(0, 4).map((project, index) => (
+					{featuredProjects.map((project, index) => (
 						<ProjectCard key={index} project={project} />
 					))}
 				</div>
-				
-				<button 
+
+				<button
 					onClick={() => navigate("/projects")}
 					className="sm:hidden w-full py-4 border border-gray-700 rounded-xl text-cyan-400 hover:bg-gray-800/50 transition-colors font-medium flex justify-center items-center gap-2">
 					<ShinyText
-								text="View All"
-								disabled={false}
-								speed={3}
-								className="relative z-10 text-lg font-bold tracking-wider"
-							/>
+						text="View All"
+						disabled={false}
+						speed={3}
+						className="relative z-10 text-lg font-bold tracking-wider"
+					/>
 					<span>→</span>
 				</button>
 			</section>
@@ -183,9 +232,9 @@ function Home() {
 					<h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display">Education</h2>
 					<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow"></div>
 				</div>
-				
+
 				<div className="grid gap-6">
-					{education.map((edu, index) => (
+					{educationList.map((edu, index) => (
 						<StarBorder key={index} color="cyan" speed="5s" className="h-full">
 							<div className="sm:p-8 flex flex-col h-full gap-4 items-start text-left">
 								<div className="w-full">

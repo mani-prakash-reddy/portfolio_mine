@@ -1,0 +1,74 @@
+[
+  {
+    "id": "health-ai",
+    "title": "Health AI | Voice-enabled patient management agent",
+    "description": "Built a production voice AI agent (MCP + Gemini Flash Live) that fully replaced manual appointment booking in clinics, achieving sub-1s response times and zero missed-appointment calls.",
+    "techStack": "MCP, Gemini Flash Live, LangGraph, FastAPI, PostgreSQL[PGvector], Vertex AI, Python, Docker, exotel API",
+    "location": "CDN Software Solutions",
+    "link": "/project/health-ai"
+  },
+  {
+    "id": "commandnet-ai",
+    "title": "CommandNet AI | Supply-chain intelligence platform",
+    "description": "Designed a multi-agent system for real-time supply-chain Q&A and what-if scenario simulation, delivering instant analysis on new orders and enabling teams to proactively prevent financial losses before delays occurred.",
+    "techStack": "Multi-Agent Systems, LangGraph, FastAPI, OpenAI API, PostgreSQL[PGvector], RAG, Azure AI Services, Docker, Python",
+    "location": "CDN Software Solutions",
+    "link": "https://mani.is-a.dev"
+  },
+  {
+    "id": "cognitiv-ai",
+    "title": "Cognitiv.ai Crypto Trading Platform",
+    "description": "Multi-agent system for crypto trading with natural language strategy deployment across exchanges.",
+    "techStack": "Python, LangGraph, OpenAI API, PostgreSQL[PGvector], RAG, Multi-Agent Systems, Docker, FastAPI, CCXT, MQTT, Hummingbot",
+    "location": "CDN Software Solutions",
+    "link": "https://app.mfo.is"
+  },
+  {
+    "id": "cdn-chat-agent",
+    "title": "CDN Solutions Group Chat Agent",
+    "description": "ReAct AI chatbot for company services with lead qualification and automated sales team integration.",
+    "techStack": "Python, FastAPI, LangGraph, RAG, OpenAI API, Docker, PostgreSQL",
+    "location": "CDN Software Solutions",
+    "link": "https://cdnsol.com/"
+  },
+  {
+    "id": "potiki-pet",
+    "title": "Potiki Pet Insurance Chatbot",
+    "description": "ReAct AI chatbot with RAG + reranking using ChromaDB, improving accuracy by 30%.",
+    "techStack": "Python, LangGraph, ChromaDB, RAG, Reranking, NLP",
+    "location": "CDN Software Solutions",
+    "link": "https://potiki.com.au/"
+  },
+  {
+    "id": "autonomous-vehicle",
+    "title": "Autonomous Vehicle with Deep RL",
+    "description": "Autonomous vehicle using AWS DeepRacer, achieved top 10% in Student League.",
+    "techStack": "DeepRacer, ROS, Reinforcement Learning, Python",
+    "location": "Academic Research",
+    "link": "https://github.com/mani-prakash-reddy"
+  },
+  {
+    "id": "cybersecurity-dl",
+    "title": "CyberSecurity Deep Learning System",
+    "description": "Deep learning intrusion detection system achieving 97% accuracy across multiple attack types.",
+    "techStack": "PyTorch, LSTM, GRU, RNN, Nfstream",
+    "location": "Academic Research",
+    "link": "https://github.com/mani-prakash-reddy"
+  },
+  {
+    "id": "iot-malware",
+    "title": "Real-Time IoT Malware Detection",
+    "description": "Real-time IoT malware detection using Spark Streaming, processing 20K+ events per minute.",
+    "techStack": "PySpark, Kafka, Machine Learning, Real-time Analytics",
+    "location": "Academic Research",
+    "link": "https://github.com/mani-prakash-reddy/Detecting-Malware-with-Spark-ML"
+  },
+  {
+    "id": "nl-code-gen",
+    "title": "Natural Language to Code Generation",
+    "description": "Small language models for code generation using transfer learning with BART, GPT-2, T5.",
+    "techStack": "PyTorch, Transformers, Hugging Face, BART, GPT-2, T5",
+    "location": "Academic Research",
+    "link": "https://github.com/mani-prakash-reddy"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "title": "AI/ML Engineer",
+    "company": "CDN Solutions Group",
+    "duration": "July 2024 - Present",
+    "description": "Led end-to-end development and deployment of scalable AI/ML systems focused on NLP and automated decisioning. Built RAG-based chatbots with vector databases, improving query processing efficiency by 40%, and engineered LLM-integrated multi-agent systems for real-time decisioning and autonomous orchestration.",
+    "techStack": "Python, PyTorch, TensorFlow, LangChain, PostgreSQL[PGvector], AWS, Docker",
+    "link": "https://www.cdnsol.com/"
+  }
+]

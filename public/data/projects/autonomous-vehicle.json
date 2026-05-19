@@ -1,0 +1,9 @@
+{
+  "id": "autonomous-vehicle",
+  "title": "Autonomous Vehicle with Deep RL",
+  "description": "Autonomous vehicle using AWS DeepRacer, achieved top 10% in Student League.",
+  "techStack": "DeepRacer, ROS, Reinforcement Learning, Python",
+  "location": "Academic Research",
+  "link": "https://github.com/mani-prakash-reddy",
+  "writeup": ""
+}

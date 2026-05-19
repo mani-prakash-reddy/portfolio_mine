@@ -1,0 +1,9 @@
+{
+  "id": "cognitiv-ai",
+  "title": "Cognitiv.ai Crypto Trading Platform",
+  "description": "Multi-agent system for crypto trading with natural language strategy deployment across exchanges.",
+  "techStack": "Python, LangGraph, OpenAI API, PostgreSQL[PGvector], RAG, Multi-Agent Systems, Docker, FastAPI, CCXT, MQTT, Hummingbot",
+  "location": "CDN Software Solutions",
+  "link": "https://app.mfo.is",
+  "writeup": ""
+}

@@ -1,0 +1,9 @@
+{
+  "id": "health-ai",
+  "title": "Health AI | Voice-enabled patient management agent",
+  "description": "Built a production voice AI agent (MCP + Gemini Flash Live) that fully replaced manual appointment booking in clinics, achieving sub-1s response times and zero missed-appointment calls.",
+  "techStack": "MCP, Gemini Flash Live, LangGraph, FastAPI, PostgreSQL[PGvector], Vertex AI, Python, Docker, exotel API",
+  "location": "CDN Software Solutions",
+  "link": "/project/health-ai",
+  "writeup": "# Health AI | Voice-enabled patient management agent\n\nBuilt a production voice AI agent that **fully replaced manual appointment booking** in clinics. \n\n### Key Features\n- **Sub-1s Response Time:** Uses Gemini Flash Live for lightning-fast voice processing.\n- **Zero Missed Calls:** Scales infinitely to handle concurrent patient calls.\n- **Tool Integration:** Connects directly to the clinic's database using MCP (Model Context Protocol).\n\n### Technical Implementation\nThe system leverages a multi-agent orchestration layer built with **LangGraph** and exposed via **FastAPI**. It securely queries patient records using PostgreSQL with PGvector for semantic matching.\n\n> \"This project completely revolutionized how the clinic handles front-desk operations, saving hundreds of hours per month.\"\n\n### Technical Architecture\n```mermaid\ngraph TD\n    A[Patient Call] --> B(Exotel Telephony)\n    B --> C[FastAPI Gateway]\n    C --> D[LangGraph Agent]\n    D <--> E[(PostgreSQL + PGVector)]\n    D --> F[Gemini Flash Live]\n```\n"
+}

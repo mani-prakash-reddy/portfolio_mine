@@ -5,6 +5,35 @@ import { Link } from "react-router-dom";
 function ProjectCard({ project }) {
 	const techStackArray = project.techStack ? project.techStack.split(',').map(t => t.trim()) : [];
 
+	// Determine the action link: writeup → internal detail page; internal link → SPA nav; external → new tab
+	const linkClass = "inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold group/link transition-colors cursor-pointer";
+	const isInternalLink = project.link?.startsWith("/");
+
+	const renderLink = () => {
+		if (project.writeup) {
+			return (
+				<Link to={`/project/${project.id}`} className={linkClass}>
+					<ShinyText text="View Details" disabled={false} speed={3} className="text-base" />
+					<span className="transform group-hover/link:translate-x-1 transition-transform duration-300">→</span>
+				</Link>
+			);
+		}
+		if (isInternalLink) {
+			return (
+				<Link to={project.link} className={linkClass}>
+					<ShinyText text="View Project" disabled={false} speed={3} className="text-base" />
+					<span className="transform group-hover/link:translate-x-1 transition-transform duration-300">→</span>
+				</Link>
+			);
+		}
+		return (
+			<a href={project.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
+				<ShinyText text="View Project" disabled={false} speed={3} className="text-base" />
+				<span className="transform group-hover/link:translate-x-1 transition-transform duration-300">→</span>
+			</a>
+		);
+	};
+
 	return (
 		<div className="group h-full block">
 			{/* <PixelCard variant="blue" className="w-full h-full border border-gray-800 rounded-2xl hover:border-cyan-500/50 transition-colors duration-500 overflow-hidden shadow-lg shadow-black/50"> */}
@@ -39,33 +68,7 @@ function ProjectCard({ project }) {
 
 						<div className="h-px w-full bg-gradient-to-r from-gray-700/50 via-gray-700/20 to-transparent"></div>
 
-						{project.writeup ? (
-							<Link 
-								to={`/project/${project.id}`}
-								className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold group/link transition-colors cursor-pointer">
-								<ShinyText
-									text="View Details"
-									disabled={false}
-									speed={3}
-									className="text-base"
-								/>
-								<span className="transform group-hover/link:translate-x-1 transition-transform duration-300">→</span>
-							</Link>
-						) : (
-							<a 
-								href={project.link} 
-								target="_blank" 
-								rel="noopener noreferrer"
-								className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-semibold group/link transition-colors cursor-pointer">
-								<ShinyText
-									text="View Project"
-									disabled={false}
-									speed={3}
-									className="text-base"
-								/>
-								<span className="transform group-hover/link:translate-x-1 transition-transform duration-300">→</span>
-							</a>
-						)}
+						{renderLink()}
 					</div>
 				</div>
 			{/* </PixelCard> */}

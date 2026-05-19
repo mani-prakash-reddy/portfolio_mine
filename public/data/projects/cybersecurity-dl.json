@@ -1,0 +1,9 @@
+{
+  "id": "cybersecurity-dl",
+  "title": "CyberSecurity Deep Learning System",
+  "description": "Deep learning intrusion detection system achieving 97% accuracy across multiple attack types.",
+  "techStack": "PyTorch, LSTM, GRU, RNN, Nfstream",
+  "location": "Academic Research",
+  "link": "https://github.com/mani-prakash-reddy",
+  "writeup": ""
+}

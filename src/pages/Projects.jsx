@@ -1,11 +1,15 @@
 import ProjectCard from "../components/ProjectCard.jsx";
-import { projects } from "../data.js";
 import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
+import { useFetch } from "../hooks/useFetch";
 
 function Projects() {
-	const workProjects = projects.filter((p) => !p.location.includes("Academic"));
-	const academicProjects = projects.filter((p) => p.location.includes("Academic"));
+	const { data: projects, loading, error } = useFetch(
+		`${import.meta.env.BASE_URL}data/projects/index.json`
+	);
+
+	const workProjects = projects?.filter((p) => !p.location.includes("Academic")) ?? [];
+	const academicProjects = projects?.filter((p) => p.location.includes("Academic")) ?? [];
 
 	return (
 		<div className="flex flex-col gap-12 lg:gap-16 animate-in w-full">
@@ -28,31 +32,47 @@ function Projects() {
 				</div>
 			</div>
 
-			{/* Work Experience Projects Grid */}
-			<div className="flex flex-col gap-6">
-				<div className="flex items-center gap-4">
-					<h2 className="text-3xl sm:text-4xl font-bold font-display">Professional Work</h2>
-					<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow"></div>
+			{loading && (
+				<div className="flex items-center justify-center py-24 text-gray-500 text-lg">
+					Loading projects...
 				</div>
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-					{workProjects.map((project, index) => (
-						<ProjectCard key={index} project={project} />
-					))}
-				</div>
-			</div>
+			)}
 
-			{/* Academic Research Projects Grid */}
-			<div className="flex flex-col gap-6 mt-4">
-				<div className="flex items-center gap-4">
-					<h2 className="text-3xl sm:text-4xl font-bold font-display">Academic Research</h2>
-					<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow"></div>
+			{error && (
+				<div className="flex items-center justify-center py-24 text-red-400">
+					Failed to load projects data.
 				</div>
-				<div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-					{academicProjects.map((project, index) => (
-						<ProjectCard key={`acad-${index}`} project={project} />
-					))}
-				</div>
-			</div>
+			)}
+
+			{!loading && !error && (
+				<>
+					{/* Work Experience Projects Grid */}
+					<div className="flex flex-col gap-6">
+						<div className="flex items-center gap-4">
+							<h2 className="text-3xl sm:text-4xl font-bold font-display">Professional Work</h2>
+							<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow"></div>
+						</div>
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+							{workProjects.map((project, index) => (
+								<ProjectCard key={index} project={project} />
+							))}
+						</div>
+					</div>
+
+					{/* Academic Research Projects Grid */}
+					<div className="flex flex-col gap-6 mt-4">
+						<div className="flex items-center gap-4">
+							<h2 className="text-3xl sm:text-4xl font-bold font-display">Academic Research</h2>
+							<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow"></div>
+						</div>
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+							{academicProjects.map((project, index) => (
+								<ProjectCard key={`acad-${index}`} project={project} />
+							))}
+						</div>
+					</div>
+				</>
+			)}
 		</div>
 	);
 }
