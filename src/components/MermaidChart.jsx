@@ -91,10 +91,17 @@ const MermaidChart = ({ chart }) => {
 					fill: #e5e7eb !important;
 					opacity: 0.9 !important;
 				}
+
+				/* Ensure the SVG scales up properly */
+				.mermaid-chart svg {
+					width: 100% !important;
+					height: auto !important;
+					max-width: 100% !important;
+				}
 			`}} />
 			<div
 				ref={containerRef}
-				className="mermaid-chart min-w-full md:min-w-0 p-2"
+				className="mermaid-chart w-full p-2"
 			>
 				<div className="animate-pulse text-cyan-500/70 text-sm font-medium">Rendering diagram...</div>
 			</div>

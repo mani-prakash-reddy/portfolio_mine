@@ -5,20 +5,30 @@ import { useFetch } from "../hooks/useFetch";
 function BlogDetail() {
 	const { slug } = useParams();
 
-	const { data: blog, loading, error } = useFetch(
-		slug ? `${import.meta.env.BASE_URL}data/blogs/${slug}.json` : null
+	const { data: blogs, loading: loadingBlogs, error: blogsError } = useFetch(
+		`${import.meta.env.BASE_URL}data/blogs/index.json`
 	);
+
+	const blog = blogs?.find((b) => b.slug === slug);
+
+	const { data: blogContent, loading: loadingContent } = useFetch(
+		blog ? `${import.meta.env.BASE_URL}data/blogs/${slug}.md` : null,
+		true
+	);
+
+	const loading = loadingBlogs || loadingContent;
+	const error = blogsError;
 
 	if (loading) {
 		return (
 			<div className="w-full max-w-6xl mx-auto animate-in pb-12 text-left">
 				<div className="mb-10 flex justify-start">
 					<Link
-						to="/blog"
+						to="/blogs"
 						className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium transition-colors group"
 					>
 						<span className="transform group-hover:-translate-x-1 transition-transform">←</span>
-						Back to Blog
+						Back to Blogs
 					</Link>
 				</div>
 				<div className="flex items-center justify-center py-32 text-gray-500 text-lg">
@@ -28,8 +38,8 @@ function BlogDetail() {
 		);
 	}
 
-	if (error || !blog) {
-		return <Navigate to="/blog" replace />;
+	if (error || !blog || (!loading && !blogContent)) {
+		return <Navigate to="/blogs" replace />;
 	}
 
 	return (
@@ -37,11 +47,11 @@ function BlogDetail() {
 			{/* Back */}
 			<div className="mb-10 flex justify-start">
 				<Link
-					to="/blog"
+					to="/blogs"
 					className="inline-flex items-center gap-2 text-cyan-400 hover:text-cyan-300 font-medium transition-colors group"
 				>
 					<span className="transform group-hover:-translate-x-1 transition-transform">←</span>
-					Back to Blog
+					Back to Blogs
 				</Link>
 			</div>
 
@@ -65,7 +75,7 @@ function BlogDetail() {
 
 			{/* Content */}
 			<div className="w-full text-left">
-				<MarkdownRenderer content={blog.content} />
+				<MarkdownRenderer content={blogContent} />
 			</div>
 		</div>
 	);

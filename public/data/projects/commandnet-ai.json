@@ -1,9 +1,0 @@
-{
-  "id": "commandnet-ai",
-  "title": "CommandNet AI | Supply-chain intelligence platform",
-  "description": "Designed a multi-agent system for real-time supply-chain Q&A and what-if scenario simulation, delivering instant analysis on new orders and enabling teams to proactively prevent financial losses before delays occurred.",
-  "techStack": "Multi-Agent Systems, LangGraph, FastAPI, OpenAI API, PostgreSQL[PGvector], RAG, Azure AI Services, Docker, Python",
-  "location": "CDN Software Solutions",
-  "link": "https://mani.is-a.dev",
-  "writeup": ""
-}

@@ -5,7 +5,8 @@
     "description": "Built a production voice AI agent (MCP + Gemini Flash Live) that fully replaced manual appointment booking in clinics, achieving sub-1s response times and zero missed-appointment calls.",
     "techStack": "MCP, Gemini Flash Live, LangGraph, FastAPI, PostgreSQL[PGvector], Vertex AI, Python, Docker, exotel API",
     "location": "CDN Software Solutions",
-    "link": "/project/health-ai"
+    "link": "/project/health-ai",
+    "hasWriteup": true
   },
   {
     "id": "commandnet-ai",

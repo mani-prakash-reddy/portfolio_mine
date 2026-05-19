@@ -1,9 +1,0 @@
-{
-  "id": "potiki-pet",
-  "title": "Potiki Pet Insurance Chatbot",
-  "description": "ReAct AI chatbot with RAG + reranking using ChromaDB, improving accuracy by 30%.",
-  "techStack": "Python, LangGraph, ChromaDB, RAG, Reranking, NLP",
-  "location": "CDN Software Solutions",
-  "link": "https://potiki.com.au/",
-  "writeup": ""
-}

@@ -1,9 +1,0 @@
-{
-  "id": "cdn-chat-agent",
-  "title": "CDN Solutions Group Chat Agent",
-  "description": "ReAct AI chatbot for company services with lead qualification and automated sales team integration.",
-  "techStack": "Python, FastAPI, LangGraph, RAG, OpenAI API, Docker, PostgreSQL",
-  "location": "CDN Software Solutions",
-  "link": "https://cdnsol.com/",
-  "writeup": ""
-}

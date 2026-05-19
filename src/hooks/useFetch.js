@@ -16,7 +16,7 @@ const inFlight = new Map();
  * @param {string|null} url - Path to the JSON file, e.g. "/data/projects/index.json"
  * @returns {{ data: any, loading: boolean, error: string|null }}
  */
-export function useFetch(url) {
+export function useFetch(url, isText = false) {
   const [data, setData] = useState(cache.has(url) ? cache.get(url) : null);
   const [loading, setLoading] = useState(!!url && !cache.has(url));
   const [error, setError] = useState(null);
@@ -42,12 +42,12 @@ export function useFetch(url) {
       promise = fetch(url)
         .then((res) => {
           if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
-          return res.json();
+          return isText ? res.text() : res.json();
         })
-        .then((json) => {
-          cache.set(url, json);
+        .then((parsedData) => {
+          cache.set(url, parsedData);
           inFlight.delete(url);
-          return json;
+          return parsedData;
         })
         .catch((err) => {
           inFlight.delete(url);
@@ -57,9 +57,9 @@ export function useFetch(url) {
     }
 
     promise
-      .then((json) => {
+      .then((parsedData) => {
         if (cancelled) return;
-        setData(json);
+        setData(parsedData);
         setLoading(false);
       })
       .catch((err) => {

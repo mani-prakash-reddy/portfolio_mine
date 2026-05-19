@@ -5,9 +5,22 @@ import { useFetch } from "../hooks/useFetch";
 function ProjectDetail() {
 	const { id } = useParams();
 
-	const { data: project, loading, error } = useFetch(
-		id ? `${import.meta.env.BASE_URL}data/projects/${id}.json` : null
+	const { data: projects, loading: loadingProjects, error: projectsError } = useFetch(
+		`${import.meta.env.BASE_URL}data/projects/index.json`
 	);
+
+	const project = projects?.find((p) => p.id === id);
+
+	// Fetch markdown content only if the project is loaded and has a writeup
+	const { data: writeupContent, loading: loadingWriteup } = useFetch(
+		project && (project.hasWriteup || project.writeup)
+			? `${import.meta.env.BASE_URL}data/projects/${id}.md`
+			: null,
+		true
+	);
+
+	const loading = loadingProjects || loadingWriteup;
+	const error = projectsError;
 
 	// Show loading state while fetching
 	if (loading) {
@@ -72,9 +85,9 @@ function ProjectDetail() {
 					</div>
 
 					{/* Markdown Content */}
-					{project.writeup ? (
+					{writeupContent ? (
 						<div className="mt-4 text-left w-full">
-							<MarkdownRenderer content={project.writeup} />
+							<MarkdownRenderer content={writeupContent} />
 						</div>
 					) : (
 						<div className="mt-8 text-left w-full">

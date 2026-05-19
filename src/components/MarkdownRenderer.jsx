@@ -3,6 +3,7 @@ import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import VariableProximity from "../blocks/TextAnimations/VariableProximity/VariableProximity";
 import MermaidChart from "./MermaidChart";
+import CodeBlock from "./CodeBlock";
 
 const MarkdownRenderer = ({ content }) => {
 	const containerRef = useRef(null);
@@ -115,20 +116,7 @@ const MarkdownRenderer = ({ content }) => {
 					elements.push(<MermaidChart key={`code-${index}`} chart={codeContent} />);
 				} else {
 					elements.push(
-						<div key={`code-${index}`} className="my-8 rounded-xl overflow-hidden shadow-2xl border border-gray-800 bg-black/80">
-							<div className="flex items-center px-4 py-2 bg-gray-900 border-b border-gray-800">
-								<div className="flex gap-2">
-									<div className="w-3 h-3 rounded-full bg-red-500/80"></div>
-									<div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
-									<div className="w-3 h-3 rounded-full bg-green-500/80"></div>
-								</div>
-							</div>
-							<pre className="p-4 overflow-x-auto">
-								<code className="text-cyan-300 font-mono text-sm leading-relaxed whitespace-pre">
-									{codeContent}
-								</code>
-							</pre>
-						</div>
+						<CodeBlock key={`code-${index}`} code={codeContent} language={codeLanguage} />
 					);
 				}
 				inCodeBlock = false;

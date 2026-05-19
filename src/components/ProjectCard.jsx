@@ -10,7 +10,7 @@ function ProjectCard({ project }) {
 	const isInternalLink = project.link?.startsWith("/");
 
 	const renderLink = () => {
-		if (project.writeup) {
+		if (project.hasWriteup || project.writeup) {
 			return (
 				<Link to={`/project/${project.id}`} className={linkClass}>
 					<ShinyText text="View Details" disabled={false} speed={3} className="text-base" />

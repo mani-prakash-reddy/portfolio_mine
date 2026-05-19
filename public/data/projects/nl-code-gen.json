@@ -1,9 +1,0 @@
-{
-  "id": "nl-code-gen",
-  "title": "Natural Language to Code Generation",
-  "description": "Small language models for code generation using transfer learning with BART, GPT-2, T5.",
-  "techStack": "PyTorch, Transformers, Hugging Face, BART, GPT-2, T5",
-  "location": "Academic Research",
-  "link": "https://github.com/mani-prakash-reddy",
-  "writeup": ""
-}

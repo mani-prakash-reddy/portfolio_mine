@@ -20,7 +20,7 @@
   display: flex;
   gap: auto;
   list-style: none;
-  padding: 0 1em;
+  /* padding: 0 1em; */
   margin: 0;
   position: relative;
   z-index: 3;
@@ -29,7 +29,7 @@
 }
 
 .gooey-nav-container nav ul li {
-  padding: 0.6em 1em;
+  /* padding: 0.6em 1em; */
   border-radius: 100vw;
   position: relative;
   cursor: pointer;
@@ -198,5 +198,25 @@
   100% {
     transform: scale(0);
     opacity: 0;
+  }
+}
+
+
+.gooey-nav-container nav ul li {
+  padding: 0.6em 1em;
+  font-size: 1rem;
+}
+
+@media (max-width: 640px) {
+  .gooey-nav-container nav ul li {
+    padding: 0.6em 0.7em;
+    /* font-size: 0.9rem; */
+  }
+}
+
+@media (max-width: 420px) {
+  .gooey-nav-container nav ul li {
+    padding: 0.6em 0.5em;
+    /* font-size: 0.8rem; */
   }
 }
