@@ -238,8 +238,8 @@ function BlogDetail() {
   const accent = getAccent(blog?.tags);
   const heroGradient = getHeroGradient(blog?.tags);
 
-  // Loading skeleton
-  if (loading) {
+  // ── Phase 1: wait for blogs index ─────────────────────────────────────
+  if (loadingBlogs) {
     return (
       <div className="w-full max-w-6xl mx-auto animate-in pb-16 text-left">
         <ReadingProgressBar accent="#06b6d4" />
@@ -261,8 +261,32 @@ function BlogDetail() {
     );
   }
 
-  if (error || !blog || (!loading && !blogContent)) {
+  // ── Phase 2: blogs loaded — check slug is valid ──────────────────────────
+  if (blogsError || !blog) {
     return <Navigate to="/blogs" replace />;
+  }
+
+  // ── Phase 3: wait for markdown content ──────────────────────────────────
+  if (loadingContent) {
+    return (
+      <div className="w-full max-w-6xl mx-auto animate-in pb-16 text-left">
+        <ReadingProgressBar accent={accent} />
+        <div className="mb-8 flex justify-start">
+          <Link to="/blogs" className="inline-flex items-center gap-2 font-medium transition-colors group" style={{ color: accent }}>
+            <span className="transform group-hover:-translate-x-1 transition-transform">←</span>
+            Back to Blogs
+          </Link>
+        </div>
+        <div className="rounded-2xl overflow-hidden border border-gray-800/60 animate-pulse">
+          <div className="h-64 bg-gray-800/60" />
+          <div className="p-8 flex flex-col gap-4">
+            <div className="h-6 w-1/3 bg-gray-700/60 rounded" />
+            <div className="h-8 w-2/3 bg-gray-700/50 rounded" />
+            <div className="h-4 w-1/4 bg-gray-700/40 rounded" />
+          </div>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -287,17 +311,18 @@ function BlogDetail() {
 
         {/* ── Hero banner ─────────────────────────────────────────────── */}
         <div
-          className="relative rounded-2xl overflow-hidden mb-10 border border-gray-800/40"
+          className="relative rounded-2xl overflow-hidden mb-10 border border-gray-800/40 h-64 sm:h-72"
           style={{ background: heroGradient }}
         >
+          {/* Background Layer */}
           {blog.coverImage ? (
             <img
               src={`${import.meta.env.BASE_URL}${blog.coverImage}`}
               alt={blog.title}
-              className="w-full h-72 object-cover opacity-50"
+              className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
             />
           ) : (
-            <div className="h-64 relative overflow-hidden">
+            <div className="absolute inset-0 pointer-events-none">
               {/* Decorative elements */}
               <div className="absolute inset-0"
                 style={{
@@ -320,18 +345,18 @@ function BlogDetail() {
             </div>
           )}
 
-          {/* Hero content overlay */}
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-8"
+          {/* Hero content overlay - absolute layout with smaller text sizes to prevent overflow */}
+          <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-6 overflow-hidden"
             style={{
-              background: "linear-gradient(to top, rgba(5,10,20,0.97) 0%, rgba(5,10,20,0.6) 50%, transparent 100%)",
+              background: "linear-gradient(to top, rgba(5,10,20,0.98) 0%, rgba(5,10,20,0.7) 60%, rgba(5,10,20,0.2) 90%, transparent 100%)",
             }}
           >
             {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-3">
+            <div className="flex flex-wrap gap-2 mb-2.5 flex-shrink-0">
               {blog.tags?.map((tag, i) => (
                 <span
                   key={i}
-                  className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest"
+                  className="px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-widest"
                   style={{
                     background: `${TAG_COLORS[tag] || accent}18`,
                     color: TAG_COLORS[tag] || accent,
@@ -343,10 +368,13 @@ function BlogDetail() {
               ))}
             </div>
 
-            {/* Title */}
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight mb-3 font-display">
+            {/* Title - scaled down font size & hardcoded line-clamp to prevent overflow on mobile */}
+            <h2
+              className="text-xl sm:text-xs lg:text-3xl font-bold text-white leading-tight mb-3 font-display overflow-hidden text-ellipsis"
+              style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}
+            >
               {blog.title}
-            </h1>
+            </h2>
 
             {/* Meta row */}
             <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400">

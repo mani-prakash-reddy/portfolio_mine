@@ -137,6 +137,11 @@ body {
 }
 
 /* Override chroma-info layout for blog cards — centered, single column */
+.blog-chroma-wrapper .chroma-img-wrapper {
+	flex-shrink: 0;   /* never let the image area collapse when footer grows */
+	min-height: 180px;
+}
+
 .blog-chroma-wrapper .chroma-info {
 	display: flex;
 	flex-direction: column;

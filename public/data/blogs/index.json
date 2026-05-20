@@ -7,7 +7,7 @@
     "readTime": 9,
     "tags": ["AI", "Multi-Agent", "Engineering"],
     "featured": true,
-    "coverImage": "public/images/05-20-26-115217.png"
+    "coverImage": "images/05-20-26-115217.png"
   },
   {
     "slug": "rag-pipelines-at-scale",
