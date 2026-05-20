@@ -18,6 +18,11 @@ export const ChromaGrid = ({
   const setY = useRef(null);
   const pos = useRef({ x: 0, y: 0 });
 
+  // Auto-animation refs
+  const rafRef = useRef(null);
+  const angleRef = useRef(0);
+  const isHovering = useRef(false);
+
   const demo = [
     {
       image: 'https://i.pravatar.cc/300?img=8',
@@ -76,17 +81,6 @@ export const ChromaGrid = ({
   ];
   const data = items?.length ? items : demo;
 
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    setX.current = gsap.quickSetter(el, '--x', 'px');
-    setY.current = gsap.quickSetter(el, '--y', 'px');
-    const { width, height } = el.getBoundingClientRect();
-    pos.current = { x: width / 2, y: height / 2 };
-    setX.current(pos.current.x);
-    setY.current(pos.current.y);
-  }, []);
-
   const moveTo = (x, y) => {
     gsap.to(pos.current, {
       x,
@@ -101,22 +95,98 @@ export const ChromaGrid = ({
     });
   };
 
+  // ── Auto-animation: smooth Lissajous figure-8 path ──────────────────────
+  const startAutoAnim = () => {
+    if (rafRef.current) return; // already running
+    const el = rootRef.current;
+    if (!el) return;
+
+    const tick = () => {
+      if (isHovering.current) {
+        rafRef.current = null;
+        return;
+      }
+
+      const { width, height } = el.getBoundingClientRect();
+
+      // Lissajous path: x oscillates once per cycle, y oscillates twice → figure-8
+      angleRef.current += 0.007; // speed — lower = slower drift
+      const t = angleRef.current;
+      const x = width  / 2 + (width  * 0.38) * Math.sin(t);
+      const y = height / 2 + (height * 0.32) * Math.sin(t * 2);
+
+      moveTo(x, y);
+      // Keep the grayscale fade hidden so the spotlight stays visible
+      gsap.set(fadeRef.current, { opacity: 0 });
+
+      rafRef.current = requestAnimationFrame(tick);
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+  };
+
+  const stopAutoAnim = () => {
+    if (rafRef.current) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  };
+
+  // Initialise quick-setters + start auto-animation on mount
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+
+    setX.current = gsap.quickSetter(el, '--x', 'px');
+    setY.current = gsap.quickSetter(el, '--y', 'px');
+
+    const { width, height } = el.getBoundingClientRect();
+    pos.current = { x: width / 2, y: height / 2 };
+    setX.current(pos.current.x);
+    setY.current(pos.current.y);
+
+    // Small delay so the grid has rendered before we start
+    const tid = setTimeout(startAutoAnim, 300);
+
+    return () => {
+      clearTimeout(tid);
+      stopAutoAnim();
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // ── Pointer handlers ──────────────────────────────────────────────────────
   const handleMove = e => {
+    if (!isHovering.current) {
+      isHovering.current = true;
+      stopAutoAnim();
+    }
     const r = rootRef.current.getBoundingClientRect();
     moveTo(e.clientX - r.left, e.clientY - r.top);
     gsap.to(fadeRef.current, { opacity: 0, duration: 0.25, overwrite: true });
   };
 
   const handleLeave = () => {
+    isHovering.current = false;
+    // Resume auto-animation after the fade-out completes
     gsap.to(fadeRef.current, {
       opacity: 1,
       duration: fadeOut,
-      overwrite: true
+      overwrite: true,
+      onComplete: () => {
+        // Fade back in (remove grayscale) and start drifting again
+        gsap.to(fadeRef.current, { opacity: 0, duration: 0.6, overwrite: true });
+        startAutoAnim();
+      }
     });
   };
 
   const handleCardClick = url => {
-    if (url) {
+    if (!url) return;
+    if (url.startsWith('/') && !url.startsWith('//')) {
+      window.history.pushState({}, '', url);
+      window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+    } else {
       window.open(url, '_blank', 'noopener,noreferrer');
     }
   };
@@ -155,7 +225,29 @@ export const ChromaGrid = ({
           }}
         >
           <div className="chroma-img-wrapper">
-            <img src={c.image} alt={c.title} loading="lazy" />
+            {c.image
+              ? <img src={c.image} alt={c.title} loading="lazy" />
+              : <div
+                  className="blog-cover-placeholder"
+                  style={{
+                    background: c.gradient,
+                    position: "relative",
+                    overflow: "hidden",
+                  }}
+                >
+                  <div style={{
+                    position: "absolute", inset: 0,
+                    backgroundImage: `radial-gradient(circle at 20% 50%, ${c.borderColor}44 0%, transparent 60%),
+                                      radial-gradient(circle at 80% 20%, ${c.borderColor}22 0%, transparent 50%)`,
+                  }} />
+                  <div style={{
+                    position: "absolute", inset: 0, opacity: 0.12,
+                    backgroundImage: `linear-gradient(${c.borderColor}33 1px, transparent 1px),
+                                      linear-gradient(90deg, ${c.borderColor}33 1px, transparent 1px)`,
+                    backgroundSize: "28px 28px",
+                  }} />
+                </div>
+            }
           </div>
           <footer className="chroma-info">
             <h3 className="name">{c.title}</h3>
