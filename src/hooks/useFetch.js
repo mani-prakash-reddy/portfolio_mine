@@ -17,62 +17,67 @@ const inFlight = new Map();
  * @returns {{ data: any, loading: boolean, error: string|null }}
  */
 export function useFetch(url, isText = false) {
-  const [data, setData] = useState(cache.has(url) ? cache.get(url) : null);
-  const [loading, setLoading] = useState(!!url && !cache.has(url));
-  const [error, setError] = useState(null);
+	if (import.meta?.env?.DEV) {
+		console.debug("[useFetch] hook called", { url, isText, cached: cache.has(url) });
+	}
+	const [data, setData] = useState(cache.has(url) ? cache.get(url) : null);
+	const [loading, setLoading] = useState(!!url && !cache.has(url));
+	const [error, setError] = useState(null);
 
-  useEffect(() => {
-    if (!url) return;
+	useEffect(() => {
+		if (!url) return;
 
-    // Already resolved — serve from cache immediately
-    if (cache.has(url)) {
-      setData(cache.get(url));
-      setLoading(false);
-      return;
-    }
+		// Already resolved — serve from cache immediately
+		if (cache.has(url)) {
+			setData(cache.get(url));
+			setLoading(false);
+			return;
+		}
 
-    let cancelled = false;
-    setLoading(true);
-    setError(null);
+		let cancelled = false;
+		setLoading(true);
+		setError(null);
 
-    // Reuse the existing in-flight promise if a concurrent caller already
-    // started a fetch for this URL, otherwise create a new one.
-    let promise = inFlight.get(url);
-    if (!promise) {
-      promise = fetch(url)
-        .then((res) => {
-          if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
-          return isText ? res.text() : res.json();
-        })
-        .then((parsedData) => {
-          cache.set(url, parsedData);
-          inFlight.delete(url);
-          return parsedData;
-        })
-        .catch((err) => {
-          inFlight.delete(url);
-          throw err;
-        });
-      inFlight.set(url, promise);
-    }
+		// Reuse the existing in-flight promise if a concurrent caller already
+		// started a fetch for this URL, otherwise create a new one.
+		let promise = inFlight.get(url);
+		if (!promise) {
+			promise = fetch(url)
+				.then((res) => {
+					if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+					return isText ? res.text() : res.json();
+				})
+				.then((parsedData) => {
+					if (import.meta?.env?.DEV) console.debug("[useFetch] fetched", url, parsedData);
+					cache.set(url, parsedData);
+					inFlight.delete(url);
+					return parsedData;
+				})
+				.catch((err) => {
+					if (import.meta?.env?.DEV) console.error("[useFetch] fetch error", url, err);
+					inFlight.delete(url);
+					throw err;
+				});
+			inFlight.set(url, promise);
+		}
 
-    promise
-      .then((parsedData) => {
-        if (cancelled) return;
-        setData(parsedData);
-        setLoading(false);
-      })
-      .catch((err) => {
-        if (cancelled) return;
-        console.error("[useFetch]", err);
-        setError(err.message);
-        setLoading(false);
-      });
+		promise
+			.then((parsedData) => {
+				if (cancelled) return;
+				setData(parsedData);
+				setLoading(false);
+			})
+			.catch((err) => {
+				if (cancelled) return;
+				console.error("[useFetch]", err);
+				setError(err.message);
+				setLoading(false);
+			});
 
-    return () => {
-      cancelled = true;
-    };
-  }, [url]);
+		return () => {
+			cancelled = true;
+		};
+	}, [url]);
 
-  return { data, loading, error };
+	return { data, loading, error };
 }

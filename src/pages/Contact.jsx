@@ -125,7 +125,7 @@ function Contact() {
 									Send Me a Message
 								</GradientText>
 								<p className="text-gray-400 text-sm sm:text-base mt-2">
-									Fill out the form below and I'll get back to you within 12 hours.
+									Fill out the form below and I'll get back to you within 6 hours.
 								</p>
 							</div>
 
@@ -270,7 +270,7 @@ function Contact() {
 					<div className="grid grid-cols-2 gap-4">
 						<div className="flex flex-col items-center justify-center p-6 bg-gray-900/40 border border-gray-800 rounded-2xl backdrop-blur-md">
 							<div className="flex items-center text-3xl sm:text-4xl font-bold text-cyan-400 mb-2 font-display">
-								<CountUp from={0} to={12} duration={3} className="count-up-text" />
+								<CountUp from={0} to={6} duration={3} className="count-up-text" />
 								<span>h</span>
 							</div>
 							<span className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold text-center">Response Time</span>
