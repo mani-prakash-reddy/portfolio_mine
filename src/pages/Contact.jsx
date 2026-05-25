@@ -48,7 +48,7 @@ function Contact() {
 					method: "POST",
 					body: formData_submit,
 					mode: "no-cors",
-				}
+				},
 			);
 
 			setSubmitStatus("Message sent successfully! I'll get back to you soon.");
@@ -75,18 +75,6 @@ function Contact() {
 			label: "Phone",
 			value: "+91 9966990628",
 			link: "tel:+919966990628",
-		},
-		{
-			icon: "🌐",
-			label: "LinkedIn",
-			value: "mani-prakash-reddy",
-			link: "https://linkedin.com/in/mani-prakash-reddy-184838222",
-		},
-		{
-			icon: "💼",
-			label: "GitHub",
-			value: "mani-prakash-reddy",
-			link: "https://github.com/mani-prakash-reddy",
 		},
 	];
 
@@ -132,7 +120,9 @@ function Contact() {
 							<form onSubmit={handleSubmit} className="space-y-6">
 								<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 									<div className="space-y-2">
-										<label htmlFor="entry.299329995" className="block text-sm font-medium text-gray-300 ml-1">
+										<label
+											htmlFor="entry.299329995"
+											className="block text-sm font-medium text-gray-300 ml-1">
 											Name <span className="text-cyan-400">*</span>
 										</label>
 										<input
@@ -142,12 +132,14 @@ function Contact() {
 											value={formData.name}
 											onChange={handleInputChange}
 											required
-											className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600"
+											className="w-full px-4 py-3 bg-black-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600"
 											placeholder="John Doe"
 										/>
 									</div>
 									<div className="space-y-2">
-										<label htmlFor="entry.1609625870" className="block text-sm font-medium text-gray-300 ml-1">
+										<label
+											htmlFor="entry.1609625870"
+											className="block text-sm font-medium text-gray-300 ml-1">
 											Email <span className="text-cyan-400">*</span>
 										</label>
 										<input
@@ -159,14 +151,16 @@ function Contact() {
 											required
 											pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
 											title="Please enter a valid email address"
-											className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600 invalid:border-red-500/50"
+											className="w-full px-4 py-3 bg-black-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600 invalid:border-red-500/50"
 											placeholder="john@example.com"
 										/>
 									</div>
 								</div>
 
 								<div className="space-y-2">
-									<label htmlFor="entry.720045766" className="block text-sm font-medium text-gray-300 ml-1">
+									<label
+										htmlFor="entry.720045766"
+										className="block text-sm font-medium text-gray-300 ml-1">
 										Subject <span className="text-cyan-400">*</span>
 									</label>
 									<input
@@ -176,13 +170,15 @@ function Contact() {
 										value={formData.subject}
 										onChange={handleInputChange}
 										required
-										className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600"
+										className="w-full px-4 py-3 bg-black-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600"
 										placeholder="What's this about?"
 									/>
 								</div>
 
 								<div className="space-y-2">
-									<label htmlFor="entry.241649490" className="block text-sm font-medium text-gray-300 ml-1">
+									<label
+										htmlFor="entry.241649490"
+										className="block text-sm font-medium text-gray-300 ml-1">
 										Message <span className="text-cyan-400">*</span>
 									</label>
 									<textarea
@@ -192,7 +188,7 @@ function Contact() {
 										onChange={handleInputChange}
 										required
 										rows={5}
-										className="w-full px-4 py-3 bg-gray-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600 resize-none"
+										className="w-full px-4 py-3 bg-black-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600 resize-none"
 										placeholder="Tell me about your project, timeline, and requirements..."
 									/>
 								</div>
@@ -200,7 +196,9 @@ function Contact() {
 								{submitStatus && (
 									<div className="p-4 bg-cyan-900/20 border border-cyan-500/30 rounded-xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2">
 										<div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-										<p className="text-cyan-400 text-sm font-medium">{submitStatus}</p>
+										<p className="text-cyan-400 text-sm font-medium">
+											{submitStatus}
+										</p>
 									</div>
 								)}
 
@@ -223,7 +221,6 @@ function Contact() {
 
 				{/* Contact Info & Stats Grid */}
 				<div className="flex-1 w-full order-1 lg:order-2 flex flex-col gap-6">
-					
 					{/* Status Card */}
 					<div className="p-6 sm:p-8 bg-gradient-to-br from-gray-900/80 to-black/40 border border-gray-800 rounded-2xl backdrop-blur-md flex items-center justify-between shadow-2xl shadow-cyan-900/5">
 						<div>
@@ -232,9 +229,13 @@ function Contact() {
 									<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
 									<span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
 								</span>
-								<h3 className="text-xl font-bold text-white tracking-wide">Available</h3>
+								<h3 className="text-xl font-bold text-white tracking-wide">
+									Available
+								</h3>
 							</div>
-							<p className="text-gray-400 text-sm sm:text-base">Accepting new projects & roles</p>
+							<p className="text-gray-400 text-sm sm:text-base">
+								Accepting new roles & projects
+							</p>
 						</div>
 						<div className="hidden sm:block">
 							<div className="p-4 bg-cyan-500/10 rounded-full border border-cyan-500/20">
@@ -246,45 +247,99 @@ function Contact() {
 					{/* Contact Grid */}
 					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 						{contactInfo.map((info, index) => (
-							<StarBorder key={index} color="cyan" speed={`${4 + index}s`} className="w-full h-full">
-								<a
-									href={info.link}
-									target={info.link.startsWith("http") ? "_blank" : undefined}
-									rel={info.link.startsWith("http") ? "noopener noreferrer" : undefined}
-									className="flex flex-col gap-4 p-5 sm:p-6 w-full h-full bg-gray-900/40 hover:bg-gray-800/60 transition-all duration-300 group">
-									<div className="flex items-center gap-3">
-										<div className="p-3 bg-gray-800 rounded-lg group-hover:scale-110 transition-transform duration-300 shadow-inner">
-											<span className="text-xl">{info.icon}</span>
-										</div>
-										<h4 className="text-gray-400 text-sm uppercase tracking-wider font-semibold">{info.label}</h4>
+							<a
+								href={info.link}
+								target={info.link.startsWith("http") ? "_blank" : undefined}
+								rel={
+									info.link.startsWith("http") ? "noopener noreferrer" : undefined
+								}
+								className="flex flex-col gap-4 p-5 bg-white/10 border-white/10 rounded-2xl sm:p-6 w-full h-full bg-black-900/40 hover:bg-black-800/60 transition-all duration-300 group">
+								<div className="flex items-center gap-3">
+									<div className="p-3 bg-black-800 rounded-lg group-hover:scale-110 transition-transform duration-300 shadow-inner">
+										<span className="text-xl">{info.icon}</span>
 									</div>
-									<p className="text-gray-200 font-medium text-sm sm:text-base truncate group-hover:text-cyan-400 transition-colors">
-										{info.value}
-									</p>
-								</a>
-							</StarBorder>
+									<h4 className="text-sm uppercase tracking-wider font-semibold">
+										{info.label}
+									</h4>
+								</div>
+								<p className="text-gray-200 font-medium text-sm sm:text-base truncate group-hover:text-cyan-400 transition-colors">
+									{info.value}
+								</p>
+							</a>
 						))}
+					</div>
+
+					{/* Social Cards */}
+					<div className="grid grid-cols-1 gap-4">
+						<a
+							href="https://linkedin.com/in/mani-prakash-reddy"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="w-full flex items-center gap-4 bg-[#0A66C2]/10 hover:bg-[#0A66C2]/20 border border-[#0A66C2]/30 rounded-2xl p-6 transition-all duration-300 group">
+							<div className="p-4 bg-[#0A66C2] rounded-xl text-white group-hover:scale-110 transition-transform duration-300">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="currentColor">
+									<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+								</svg>
+							</div>
+							<div className="flex flex-col">
+								<h4 className="text-white font-bold text-lg group-hover:text-blue-400 transition-colors">
+									Mani Prakash Reddy
+								</h4>
+								<p className="text-gray-400 text-sm">Connect on LinkedIn</p>
+							</div>
+						</a>
+
+						<a
+							href="https://github.com/mani-prakash-reddy"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="w-full flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 group">
+							<div className="p-4 bg-black-800 group-hover:bg-black-700 rounded-xl text-white group-hover:scale-110 transition-all duration-300">
+								<svg
+									xmlns="http://www.w3.org/2000/svg"
+									width="24"
+									height="24"
+									viewBox="0 0 24 24"
+									fill="currentColor">
+									<path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+								</svg>
+							</div>
+							<div className="flex flex-col">
+								<h4 className="text-white font-bold text-lg group-hover:text-gray-300 transition-colors">
+									mani-prakash-reddy
+								</h4>
+								<p className="text-gray-400 text-sm">Follow on GitHub</p>
+							</div>
+						</a>
 					</div>
 
 					{/* Stats Grid */}
 					<div className="grid grid-cols-2 gap-4">
-						<div className="flex flex-col items-center justify-center p-6 bg-gray-900/40 border border-gray-800 rounded-2xl backdrop-blur-md">
+						<div className="flex flex-col items-center justify-center p-6 bg-black-900/40 border border-gray-800 rounded-2xl backdrop-blur-md">
 							<div className="flex items-center text-3xl sm:text-4xl font-bold text-cyan-400 mb-2 font-display">
 								<CountUp from={0} to={6} duration={3} className="count-up-text" />
 								<span>h</span>
 							</div>
-							<span className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold text-center">Response Time</span>
+							<span className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold text-center">
+								Response Time
+							</span>
 						</div>
-						
-						<div className="flex flex-col items-center justify-center p-6 bg-gray-900/40 border border-gray-800 rounded-2xl backdrop-blur-md">
+
+						<div className="flex flex-col items-center justify-center p-6 bg-black-900/40 border border-gray-800 rounded-2xl backdrop-blur-md">
 							<div className="flex items-center text-3xl sm:text-4xl font-bold text-cyan-400 mb-2 font-display">
 								<CountUp from={0} to={6} duration={3} className="count-up-text" />
 								<span className="ml-1">+</span>
 							</div>
-							<span className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold text-center">Projects Delivered</span>
+							<span className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold text-center">
+								Projects Delivered
+							</span>
 						</div>
 					</div>
-
 				</div>
 			</div>
 		</div>
