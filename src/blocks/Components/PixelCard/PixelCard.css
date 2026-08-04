@@ -9,15 +9,14 @@
 }
 
 .pixel-card {
-	min-height: 300px;
-	min-width: 250px;
-	height: 400px;
+	min-height: 320px;
+	min-width: 0;
+	height: auto;
 	width: 100%;
-  overflow-wrap: break-word;
-  
+	overflow-wrap: break-word;
+
 	display: grid;
-	place-items: top;
-	aspect-ratio: 4 / 5;
+	place-items: start;
 	border: 1px solid rgba(39, 39, 42, 0.6);
 	border-radius: 25px;
 	isolation: isolate;

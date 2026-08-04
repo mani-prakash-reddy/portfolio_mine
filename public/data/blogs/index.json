@@ -1,0 +1,82 @@
+[
+  {
+    "slug": "building-multi-agent-systems",
+    "title": "Building Multi-Agent Systems That Actually Work",
+    "excerpt": "Most multi-agent tutorials show you the happy path. Here's what happens in production — the deadlocks, the infinite loops, and the architecture patterns that fixed them.",
+    "date": "May 14, 2025",
+    "readTime": 9,
+    "tags": ["AI", "Multi-Agent", "Engineering"],
+    "featured": true,
+    "coverImage": "images/05-20-26-115217.png"
+  },
+  {
+    "slug": "rag-pipelines-at-scale",
+    "title": "RAG Pipelines at Scale: Lessons from 10M Documents",
+    "excerpt": "Running Retrieval-Augmented Generation against a corpus of 10 million documents taught me everything the papers don't tell you about chunking, reranking, and latency.",
+    "date": "May 8, 2025",
+    "readTime": 11,
+    "tags": ["RAG", "LLMs", "Production"],
+    "featured": false,
+    "coverImage": null
+  },
+  {
+    "slug": "deploying-llms-to-production",
+    "title": "The Hidden Costs of Deploying LLMs to Production",
+    "excerpt": "Token costs are just the beginning. Here's the full picture: cold starts, streaming latency, prompt versioning, and why you need a canary deployment for your prompts.",
+    "date": "Apr 28, 2025",
+    "readTime": 8,
+    "tags": ["LLMs", "DevOps", "Production"],
+    "featured": false,
+    "coverImage": null
+  },
+  {
+    "slug": "building-mcp-servers",
+    "title": "Building MCP Servers: The New Way to Give LLMs Superpowers",
+    "excerpt": "The Model Context Protocol is the USB-C of AI tooling. Here's how I built a production MCP server that lets Claude query live databases, run code, and browse the web.",
+    "date": "Apr 19, 2025",
+    "readTime": 7,
+    "tags": ["MCP", "Tooling", "AI"],
+    "featured": false,
+    "coverImage": null
+  },
+  {
+    "slug": "vector-search-internals",
+    "title": "Vector Search Internals: HNSW, IVF, and When to Use Each",
+    "excerpt": "Behind every semantic search is an ANN index. I benchmarked HNSW vs IVF-PQ vs ScaNN on real embeddings to find out which one actually wins — and when.",
+    "date": "Apr 10, 2025",
+    "readTime": 12,
+    "tags": ["Vector DB", "Search", "Engineering"],
+    "featured": false,
+    "coverImage": null
+  },
+  {
+    "slug": "fine-tuning-strategies",
+    "title": "Fine-Tuning Strategies: From LoRA to Full SFT",
+    "excerpt": "Not every use-case needs GPT-4. Sometimes a 7B model fine-tuned on your data outperforms it at 1/30th the cost. Here's the decision framework I use.",
+    "date": "Mar 30, 2025",
+    "readTime": 10,
+    "tags": ["Fine-Tuning", "LoRA", "LLMs"],
+    "featured": false,
+    "coverImage": null
+  },
+  {
+    "slug": "prompt-engineering-patterns",
+    "title": "Prompt Engineering Patterns That Actually Generalize",
+    "excerpt": "Chain-of-thought, few-shot, self-consistency — these are the patterns everyone knows. Here are the lesser-known ones I use daily that move the needle on hard tasks.",
+    "date": "Mar 20, 2025",
+    "readTime": 6,
+    "tags": ["Prompting", "AI", "Engineering"],
+    "featured": false,
+    "coverImage": null
+  },
+  {
+    "slug": "ai-product-design",
+    "title": "Designing AI Products People Actually Trust",
+    "excerpt": "Confidence scores, loading states, and graceful degradation — the UX patterns that separate AI products users love from ones they abandon after the first wrong answer.",
+    "date": "Mar 12, 2025",
+    "readTime": 8,
+    "tags": ["Product", "AI", "Design"],
+    "featured": false,
+    "coverImage": null
+  }
+]
