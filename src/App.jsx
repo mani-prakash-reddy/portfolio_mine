@@ -50,7 +50,7 @@ function NotFound() {
 			<p className="text-gray-400 max-w-md">That page doesn't exist or has moved. Let's get you back on track.</p>
 			<Link
 				to="/"
-				className="px-6 py-3 rounded-full bg-cyan-400 text-black font-bold hover:bg-cyan-300 transition-colors">
+				className="btn-metal">
 				Back to home
 			</Link>
 		</div>
@@ -142,8 +142,9 @@ function Shell() {
 					style={{
 						position: "absolute",
 						inset: 0,
+						// A key light from above plus a gentler vignette: the page reads as lit steel, not as shadow
 						background:
-							"radial-gradient(ellipse at 50% 30%, rgba(10,10,15,0.15), rgba(10,10,15,0.7) 75%)",
+							"radial-gradient(ellipse 70% 45% at 50% 0%, rgba(214,226,242,0.13), transparent 70%), radial-gradient(ellipse at 50% 40%, rgba(10,10,15,0.0), rgba(8,9,13,0.5) 85%)",
 					}}
 				/>
 			</div>

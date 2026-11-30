@@ -31,7 +31,7 @@ export default function VoiceLatencyBudget() {
 			footer="The default values are placeholders, not measurements: replace them with what you measure on your own stack. Latency in a cascade is the sum of its stages, which is why the slowest one (often the LLM) dominates.">
 			<div className="mb-5 inline-flex rounded-lg border border-gray-700 p-0.5 text-sm" role="group" aria-label="Architecture">
 				{[["cascaded", "STT → LLM → TTS"], ["s2s", "Speech-to-speech"]].map(([id, label]) => (
-					<button key={id} type="button" onClick={() => setMode(id)} aria-pressed={mode === id} className={`rounded-md px-3 py-1.5 transition-colors ${mode === id ? "bg-cyan-400 font-semibold text-black" : "text-gray-300 hover:text-white"}`}>
+					<button key={id} type="button" onClick={() => setMode(id)} aria-pressed={mode === id} className={`rounded-md px-3 py-1.5 transition-colors ${mode === id ? "btn-metal !rounded-md !px-3 !py-1.5" : "text-gray-300 hover:text-white"}`}>
 						{label}
 					</button>
 				))}

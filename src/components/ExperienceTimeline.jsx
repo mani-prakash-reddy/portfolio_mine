@@ -6,7 +6,7 @@ function ExperienceTimeline({ experiences = [] }) {
 			{/* Vertical rail */}
 			<div
 				aria-hidden="true"
-				className="hidden sm:block absolute left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-cyan-400/70 via-gray-700 to-transparent"
+				className="hidden sm:block absolute left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-slate-300/70 via-gray-600 to-transparent"
 			/>
 			{experiences.map((exp) => (
 				<li key={`${exp.company}-${exp.duration}`} className="relative">
@@ -14,9 +14,9 @@ function ExperienceTimeline({ experiences = [] }) {
 					<span
 						aria-hidden="true"
 						className={`hidden sm:flex absolute -left-10 top-7 h-6 w-6 items-center justify-center rounded-full border ${
-							exp.current ? "border-cyan-400 bg-cyan-400/20" : "border-gray-600 bg-gray-800"
+							exp.current ? "border-slate-300 bg-slate-300/20" : "border-gray-600 bg-gray-800"
 						}`}>
-						<span className={`h-2 w-2 rounded-full ${exp.current ? "bg-cyan-400 animate-pulse" : "bg-gray-500"}`} />
+						<span className={`h-2 w-2 rounded-full ${exp.current ? "bg-slate-200 animate-pulse" : "bg-gray-500"}`} />
 					</span>
 
 					<article className="surface-card p-5 sm:p-8 flex flex-col gap-5 text-left">
@@ -34,11 +34,11 @@ function ExperienceTimeline({ experiences = [] }) {
 								</a>
 							</div>
 							<div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 sm:gap-1 flex-wrap">
-								<span className="px-3 py-1 rounded-full text-sm border border-gray-700 bg-gray-800/50 text-gray-200 whitespace-nowrap">
+								<span className="chip-metal px-3 py-1 rounded-full text-sm whitespace-nowrap">
 									{exp.duration}
 								</span>
 								{exp.current && (
-									<span className="px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 border border-cyan-500/30">
+									<span className="chip-metal px-2.5 py-0.5 rounded-full text-xs font-semibold uppercase tracking-wider text-cyan-300">
 										Current
 									</span>
 								)}
@@ -61,7 +61,7 @@ function ExperienceTimeline({ experiences = [] }) {
 							{exp.techStack?.split(",").map((t) => (
 								<span
 									key={t}
-									className="px-3 py-1 bg-black/50 border border-gray-700/50 rounded-lg text-gray-300 text-xs sm:text-sm font-medium">
+									className="chip-metal px-3 py-1 rounded-lg text-xs sm:text-sm font-medium">
 									{t.trim()}
 								</span>
 							))}

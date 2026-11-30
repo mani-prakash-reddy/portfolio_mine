@@ -15,10 +15,8 @@ import { homeMeta } from "../seo/meta";
 
 const BASE = import.meta.env.BASE_URL;
 
-const primaryBtn =
-	"inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-cyan-400 text-black font-bold tracking-wide hover:bg-cyan-300 transition-colors";
-const ghostBtn =
-	"inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-gray-600 text-white font-semibold tracking-wide hover:border-cyan-400 hover:bg-cyan-500/10 transition-colors";
+const primaryBtn = "btn-metal";
+const ghostBtn = "btn-metal-ghost";
 
 function Home() {
 	const navigate = useNavigate();
@@ -46,7 +44,7 @@ function Home() {
 			{/* Hero */}
 			<section className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 				<div className="flex-shrink-0 relative group">
-					<div className="absolute -inset-1 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-[2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+					<div className="absolute -inset-1 bg-gradient-to-r from-slate-300 to-slate-500 rounded-[2rem] blur opacity-20 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
 					<div className="relative">
 						<ProfileCard
 							name={info.name}
@@ -85,7 +83,7 @@ function Home() {
 					{/* Current role chip: the first thing a recruiter should learn */}
 					{experiences[0]?.current && (
 						<div className="flex justify-center lg:justify-start">
-							<span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-sm text-cyan-200">
+							<span className="chip-metal inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm text-cyan-200">
 								<span className="relative flex h-2 w-2">
 									<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
 									<span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
@@ -95,7 +93,7 @@ function Home() {
 						</div>
 					)}
 
-					<div className="text-left mx-auto lg:mx-0 max-w-2xl">
+					<div className="text-left mx-auto lg:mx-0 max-w-2xl text-halo">
 						<ScrambledText
 							className="!text-[0.95rem] sm:!text-base !leading-relaxed text-gray-300"
 							radius={100}
@@ -143,7 +141,7 @@ function Home() {
 				</div>
 				<Link
 					to="/projects"
-					className="sm:hidden w-full py-4 border border-gray-700 rounded-xl text-cyan-400 hover:bg-gray-800/50 transition-colors font-medium flex justify-center items-center gap-2">
+					className="btn-metal-ghost sm:hidden w-full">
 					View all projects <span aria-hidden="true">→</span>
 				</Link>
 			</section>
@@ -172,7 +170,7 @@ function Home() {
 											height="630"
 											loading="lazy"
 											decoding="async"
-											className="w-full h-40 object-cover opacity-90 group-hover:scale-[1.03] transition-transform duration-700"
+											className="cover-metal w-full h-40 object-cover group-hover:scale-[1.03] transition-transform duration-700"
 										/>
 									)}
 									<div className="p-5 flex flex-col gap-2 flex-grow">
@@ -207,7 +205,7 @@ function Home() {
 									{group.items.map((item) => (
 										<li
 											key={item}
-											className="px-3 py-1 bg-black/50 border border-gray-700/50 rounded-lg text-gray-300 text-xs sm:text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-100 transition-colors">
+											className="chip-metal px-3 py-1 rounded-lg text-xs sm:text-sm font-medium">
 											{item}
 										</li>
 									))}
@@ -257,8 +255,8 @@ function Home() {
 									{edu.institution} <span aria-hidden="true">↗</span><NewTab />
 								</a>
 								<div className="flex flex-wrap gap-2 text-xs text-gray-300">
-									<span className="px-3 py-1 bg-gray-800/50 rounded-full border border-gray-700">{edu.duration}</span>
-									<span className="px-3 py-1 bg-gray-800/50 rounded-full border border-gray-700">{edu.location}</span>
+									<span className="chip-metal px-3 py-1 rounded-full">{edu.duration}</span>
+									<span className="chip-metal px-3 py-1 rounded-full">{edu.location}</span>
 								</div>
 								<p className="text-gray-400 text-sm sm:text-base">{edu.description}</p>
 							</article>

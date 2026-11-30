@@ -1,3 +1,4 @@
+import { muteColors } from "../lib/tagColors";
 import { Link } from "react-router-dom";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 
@@ -22,7 +23,7 @@ const TAG_GRADIENTS = {
   "default":    "linear-gradient(135deg, #0a0f1e 0%, #0d1a2d 50%, #06b6d4 100%)",
 };
 
-const TAG_COLORS = {
+const RAW_TAG_COLORS = {
   "AI":         "#06b6d4",
   "Multi-Agent":"#8b5cf6",
   "Engineering":"#22d3ee",
@@ -46,10 +47,11 @@ const TAG_COLORS = {
   "Voice AI": "#22c55e", "Security": "#f43f5e", "Evaluation": "#818cf8", "Agents": "#facc15", "Computer Vision": "#ff7a59", "Career": "#c4b5fd", "Cloudflare": "#f6821f", "LangGraph": "#a3e635", "Deep Learning": "#38bdf8",
   "default":    "#06b6d4",
 };
+const TAG_COLORS = muteColors(RAW_TAG_COLORS);
 
 function getGradient(tags) {
-  if (!tags || tags.length === 0) return TAG_GRADIENTS["default"];
-  return TAG_GRADIENTS[tags[0]] || TAG_GRADIENTS["default"];
+  const tint = TAG_COLORS[tags?.[0]] || TAG_COLORS["default"];
+  return `linear-gradient(135deg, #0c0f14 0%, #171c23 55%, ${tint}33 100%)`;
 }
 
 function getTagColor(tag) {
@@ -67,14 +69,13 @@ function BlogCard({ blog, featured = false }) {
       id={`blog-card-${blog.slug}`}
     >
       <article
-        className="relative h-full flex flex-col rounded-2xl overflow-hidden border border-gray-800/60 bg-black/40 backdrop-blur-sm transition-all duration-500 hover:border-opacity-80 hover:shadow-2xl hover:-translate-y-1"
+        className="surface-card relative h-full flex flex-col overflow-hidden transition-all duration-500 hover:-translate-y-1"
         style={{
           "--accent": accentColor,
           boxShadow: "0 0 0 0 transparent",
         }}
         onMouseEnter={(e) => {
-          e.currentTarget.style.boxShadow = `0 8px 40px -8px ${accentColor}40, 0 0 0 1px ${accentColor}30`;
-          e.currentTarget.style.borderColor = `${accentColor}50`;
+          e.currentTarget.style.boxShadow = `inset 0 1px 0 rgba(255,255,255,0.28), 0 24px 48px -18px rgba(0,0,0,0.85), 0 0 0 1px ${accentColor}40`;
         }}
         onMouseLeave={(e) => {
           e.currentTarget.style.boxShadow = "0 0 0 0 transparent";
@@ -92,7 +93,7 @@ function BlogCard({ blog, featured = false }) {
               alt={`Cover illustration for "${blog.title}"`}
               width="1200"
               height="630"
-              className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
+              className="cover-metal w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
               loading="lazy"
               decoding="async"
             />
@@ -126,7 +127,7 @@ function BlogCard({ blog, featured = false }) {
 
           {/* Read time pill */}
           {blog.readTime && (
-            <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-xs text-gray-300 font-medium border border-white/10">
+            <div className="chip-metal absolute bottom-3 right-3 px-2.5 py-1 rounded-full backdrop-blur-md text-xs font-medium">
               {blog.readTime} min read
             </div>
           )}
@@ -167,7 +168,7 @@ function BlogCard({ blog, featured = false }) {
           </p>
 
           {/* Footer */}
-          <div className="mt-auto pt-4 border-t border-gray-800/50 flex items-center justify-between">
+          <div className="mt-auto pt-4 border-t border-white/10 flex items-center justify-between">
             <span className="text-xs text-gray-400">Mani Prakash</span>
             <span className="inline-flex items-center gap-1.5 font-semibold text-sm transition-all duration-300"
               style={{ color: accentColor }}

@@ -51,7 +51,7 @@ function ProjectCard({ project }) {
 	return (
 		<article className="surface-card group h-full flex flex-col p-6 sm:p-8 text-left hover:-translate-y-1 hover:shadow-2xl hover:shadow-cyan-900/20">
 			<div className="mb-4 flex flex-wrap items-center gap-2">
-				<span className="inline-block px-3 py-1 rounded-full bg-cyan-900/30 border border-cyan-500/20 text-cyan-400 text-xs font-semibold tracking-wider uppercase">
+				<span className="chip-metal inline-block px-3 py-1 rounded-full text-cyan-300 text-xs font-semibold tracking-wider uppercase">
 					{project.location}
 				</span>
 				{project.published && (
@@ -72,12 +72,12 @@ function ProjectCard({ project }) {
 					{techStackArray.map((tech) => (
 						<li
 							key={tech}
-							className="px-3 py-1 bg-black/50 border border-gray-700/50 rounded-lg text-gray-300 text-xs sm:text-sm font-medium hover:border-cyan-500/50 hover:text-cyan-100 transition-colors cursor-default">
+							className="chip-metal px-3 py-1 rounded-lg text-xs sm:text-sm font-medium cursor-default">
 							{tech}
 						</li>
 					))}
 				</ul>
-				<div className="h-px w-full bg-gradient-to-r from-gray-700/50 via-gray-700/20 to-transparent"></div>
+				<div className="divider-metal w-full opacity-70"></div>
 				{renderAction()}
 			</div>
 		</article>

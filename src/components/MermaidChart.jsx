@@ -20,11 +20,11 @@ function loadMermaid() {
 					background: "#0a0a0f",
 					fontSize: "15px",
 					// nodes
-					primaryColor: "#0f1b2d",
+					primaryColor: "#1b2028",
 					primaryTextColor: "#e5e7eb",
-					primaryBorderColor: "#22d3ee",
-					mainBkg: "#0f1b2d",
-					nodeBorder: "#22d3ee",
+					primaryBorderColor: "#aeb8c4",
+					mainBkg: "#1b2028",
+					nodeBorder: "#aeb8c4",
 					secondaryColor: "#1a1330",
 					secondaryBorderColor: "#a78bfa",
 					secondaryTextColor: "#e5e7eb",
@@ -32,28 +32,28 @@ function loadMermaid() {
 					tertiaryBorderColor: "#34d399",
 					tertiaryTextColor: "#e5e7eb",
 					// edges and labels
-					lineColor: "#7dd3fc",
+					lineColor: "#93a0b0",
 					textColor: "#e5e7eb",
 					edgeLabelBackground: "#0a0a0f",
 					clusterBkg: "#0b1220",
 					clusterBorder: "#334155",
 					titleColor: "#f8fafc",
 					// sequence diagrams
-					actorBkg: "#0f1b2d",
-					actorBorder: "#22d3ee",
+					actorBkg: "#1b2028",
+					actorBorder: "#aeb8c4",
 					actorTextColor: "#e5e7eb",
 					actorLineColor: "#475569",
 					signalColor: "#94a3b8",
 					signalTextColor: "#e5e7eb",
-					labelBoxBkgColor: "#0f1b2d",
-					labelBoxBorderColor: "#22d3ee",
+					labelBoxBkgColor: "#1b2028",
+					labelBoxBorderColor: "#aeb8c4",
 					labelTextColor: "#e5e7eb",
 					loopTextColor: "#e5e7eb",
 					noteBkgColor: "#1e293b",
 					noteTextColor: "#e5e7eb",
 					noteBorderColor: "#475569",
-					activationBkgColor: "#164e63",
-					activationBorderColor: "#22d3ee",
+					activationBkgColor: "#2a3441",
+					activationBorderColor: "#aeb8c4",
 					sequenceNumberColor: "#0a0a0f",
 				},
 			});
@@ -127,9 +127,7 @@ const ToolButton = ({ label, onClick, icon, active }) => (
 		aria-label={label}
 		title={label}
 		aria-pressed={active}
-		className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-			active ? "border-cyan-400/60 bg-cyan-400/10 text-cyan-300" : "border-gray-700 text-gray-400 hover:border-cyan-500/50 hover:text-cyan-300"
-		}`}>
+		className="btn-metal-ghost btn-sm !rounded-md !gap-1.5 !px-2.5 !py-1 text-xs">
 		<Icon d={ICONS[icon]} size={14} />
 		<span className="hidden sm:inline">{label}</span>
 	</button>
@@ -228,14 +226,14 @@ const MermaidChart = ({ chart, title }) => {
 	}, [fullscreen, close]);
 
 	return (
-		<figure ref={wrapperRef} className="mermaid-figure my-10 overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-b from-[#0d1424] to-[#0a0a0f] shadow-xl shadow-black/30">
+		<figure ref={wrapperRef} className="mermaid-figure panel-metal my-10 overflow-hidden">
 			<style>{`
 				.mermaid-svg svg { max-width: 100% !important; height: auto !important; margin: 0 auto; display: block; overflow: visible; }
 				.mermaid-svg .edgeLabel rect { fill: #0a0a0f !important; opacity: 1 !important; }
 				.mermaid-svg .actor-line { stroke: #334155 !important; stroke-width: 1.5px !important; }
 				.mermaid-svg .messageLine0, .mermaid-svg .messageLine1 { stroke-width: 1.8px; }
 				.mermaid-svg text, .mermaid-svg .nodeLabel, .mermaid-svg .label text { fill: #e5e7eb; }
-				.mermaid-svg .node rect, .mermaid-svg .node polygon, .mermaid-svg .node circle { filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.12)); }
+				.mermaid-svg .node rect, .mermaid-svg .node polygon, .mermaid-svg .node circle { filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5)); }
 			`}</style>
 
 			<div className="flex items-center justify-between gap-3 border-b border-gray-800 bg-black/30 px-4 py-2">

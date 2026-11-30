@@ -34,7 +34,7 @@ const ChartBlock = ({ spec }) => {
 	};
 
 	return (
-		<figure ref={ref} className="my-10 overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-b from-[#0d1424] to-[#0a0a0f] p-5 sm:p-7 shadow-xl shadow-black/30">
+		<figure ref={ref} className="panel-metal my-10 overflow-hidden p-5 sm:p-7">
 			{title && (
 				<figcaption className="mb-6">
 					<p className="text-base font-semibold text-white sm:text-lg">{title}</p>
@@ -50,7 +50,7 @@ const ChartBlock = ({ spec }) => {
 						</div>
 						<div className="h-3 overflow-hidden rounded-full bg-gray-800/80">
 							<div
-								className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 transition-[width] duration-1000 ease-out"
+								className="h-full rounded-full bg-gradient-to-r from-[#6e7a8a] via-[#b4bdc9] to-[#f1f4f7] transition-[width] duration-1000 ease-out"
 								style={{ width: shown ? `${widthFor(d.value)}%` : "0%", transitionDelay: `${i * 120}ms`, opacity: 1 - i * 0.06 }}
 							/>
 						</div>

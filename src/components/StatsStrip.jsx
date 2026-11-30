@@ -10,7 +10,7 @@ function StatsStrip({ stats = [] }) {
 				<div
 					key={stat.label}
 					className="surface-card flex flex-col items-center justify-center text-center p-5 sm:p-6 gap-1">
-					<div className="flex items-baseline text-4xl sm:text-5xl font-bold text-cyan-400 font-display">
+					<div className="flex items-baseline text-metal text-4xl sm:text-5xl font-bold font-display">
 						{reduced ? stat.value : <CountUp from={0} to={stat.value} duration={2} />}
 						<span>{stat.suffix}</span>
 					</div>

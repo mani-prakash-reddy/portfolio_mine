@@ -1,3 +1,4 @@
+import { muteColors, muteHex } from "../lib/tagColors";
 import { useState, useMemo, useRef } from "react";
 import BlogCard from "../components/BlogCard.jsx";
 import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
@@ -14,7 +15,7 @@ const POSTS_PER_PAGE = 6;
 
 // Derive a ChromaGrid-compatible item from a blog post
 function blogToChromaItem(blog) {
-  const TAG_COLORS = {
+  const RAW_TAG_COLORS = {
     "AI": "#06b6d4", "Multi-Agent": "#8b5cf6", "Engineering": "#22d3ee",
     "RAG": "#84cc16", "LLMs": "#f472b6", "Production": "#f97316",
     "DevOps": "#4ade80", "MCP": "#c084fc", "Tooling": "#38bdf8",
@@ -23,25 +24,7 @@ function blogToChromaItem(blog) {
     "Design": "#60a5fa", "Graph RAG": "#2dd4bf", "Reranking": "#e879f9", "Architecture": "#fde047", "Open Source": "#fb7185",
   "Voice AI": "#22c55e", "Security": "#f43f5e", "Evaluation": "#818cf8", "Agents": "#facc15", "Computer Vision": "#ff7a59", "Career": "#c4b5fd", "Cloudflare": "#f6821f", "LangGraph": "#a3e635", "Deep Learning": "#38bdf8", "default": "#06b6d4",
   };
-  const TAG_GRADIENTS = {
-    "AI":         "linear-gradient(145deg, #06b6d4, #000)",
-    "Multi-Agent":"linear-gradient(145deg, #8b5cf6, #000)",
-    "Engineering":"linear-gradient(145deg, #22d3ee, #000)",
-    "RAG":        "linear-gradient(145deg, #84cc16, #000)",
-    "LLMs":       "linear-gradient(145deg, #f472b6, #000)",
-    "Production": "linear-gradient(145deg, #f97316, #000)",
-    "DevOps":     "linear-gradient(145deg, #4ade80, #000)",
-    "MCP":        "linear-gradient(145deg, #c084fc, #000)",
-    "Tooling":    "linear-gradient(145deg, #38bdf8, #000)",
-    "Vector DB":  "linear-gradient(145deg, #fb923c, #000)",
-    "Search":     "linear-gradient(145deg, #34d399, #000)",
-    "Fine-Tuning":"linear-gradient(145deg, #fbbf24, #000)",
-    "LoRA":       "linear-gradient(145deg, #a78bfa, #000)",
-    "Prompting":  "linear-gradient(145deg, #86efac, #000)",
-    "Product":    "linear-gradient(145deg, #f87171, #000)",
-    "Design":     "linear-gradient(145deg, #60a5fa, #000)",
-    "default":    "linear-gradient(145deg, #06b6d4, #000)",
-  };
+const TAG_COLORS = muteColors(RAW_TAG_COLORS);
   const tag = blog.tags?.[0] || "default";
   const shortTags = (blog.tags || []).slice(0, 3).join(" · ");
   return {
@@ -49,8 +32,8 @@ function blogToChromaItem(blog) {
     title: blog.title,
     subtitle: shortTags,
     handle: `${blog.readTime} min read · ${blog.date}`,
-    borderColor: TAG_COLORS[tag] || TAG_COLORS["default"],
-    gradient: TAG_GRADIENTS[tag] || TAG_GRADIENTS["default"],
+    borderColor: muteHex(TAG_COLORS[tag] || TAG_COLORS["default"], 0.72),
+    gradient: `linear-gradient(145deg, ${muteHex(TAG_COLORS[tag] || TAG_COLORS["default"], 0.72)}, #0b0d11)`,
     url: `/blogs/${blog.slug}`,
     _isInternal: true,
   };
@@ -222,7 +205,7 @@ function Blogs() {
                 placeholder="Search posts by title, topic, or tag…"
                 value={searchQuery}
                 onChange={handleSearch}
-                className="w-full pl-12 pr-12 py-3.5 rounded-2xl bg-black/50 border border-gray-600 text-white placeholder-gray-300 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all text-base backdrop-blur-sm"
+                className="w-full pl-12 pr-12 py-3.5 rounded-2xl input-metal placeholder-gray-400 transition-all text-base"
               />
               {searchQuery && (
                 <button
@@ -244,10 +227,10 @@ function Blogs() {
                 type="button"
                 aria-pressed={activeTag === null}
                 onClick={() => handleTagClick(null)}
-                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-200 ${
+                className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 ${
                   activeTag === null
-                    ? "bg-cyan-500/20 border-cyan-500/60 shadow-[0_0_12px_-2px_#06b6d480]"
-                    : "bg-transparent border-gray-700/60 hover:border-gray-500"
+                    ? "btn-metal-ghost"
+                    : "chip-metal"
                 }`}
               >
                 <ShinyText
@@ -264,10 +247,10 @@ function Blogs() {
                   type="button"
                   aria-pressed={activeTag === tag}
                   onClick={() => handleTagClick(tag)}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-200 ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all duration-200 ${
                     activeTag === tag
-                      ? "bg-cyan-500/20 border-cyan-500/60 shadow-[0_0_12px_-2px_#06b6d480]"
-                      : "bg-transparent border-gray-700/60 hover:border-gray-500"
+                      ? "btn-metal-ghost"
+                      : "chip-metal"
                   }`}
                 >
                   <ShinyText
@@ -294,13 +277,13 @@ function Blogs() {
             <h2 id="spotlight-heading" className="sr-only">Spotlight</h2>
             <div className="flex items-center gap-4" aria-hidden="true">
               <GradientText
-                colors={["#06b6d4", "#8b5cf6", "#06b6d4", "#22d3ee"]}
+                colors={["#f4f6f9", "#98a3b1", "#f4f6f9", "#cfd6df"]}
                 animationSpeed={6}
                 className="text-2xl sm:text-3xl font-bold font-display"
               >
                 Spotlight
               </GradientText>
-              <div className="h-px bg-gradient-to-r from-cyan-500/40 to-transparent flex-grow" />
+              <div className="divider-metal flex-grow" />
             </div>
 
             <div className="w-full overflow-x-auto blog-chroma-wrapper">
@@ -322,7 +305,7 @@ function Blogs() {
             <div className="flex items-center gap-4">
               <h2 className="text-3xl sm:text-4xl font-bold font-display text-white">All Posts</h2>
               <span className="sr-only" role="status" aria-live="polite">{filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"} shown</span>
-              <div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow" />
+              <div className="divider-metal flex-grow" />
               <span className="text-sm text-gray-400 whitespace-nowrap">
                 {filteredPosts.length} post{filteredPosts.length !== 1 ? "s" : ""}
               </span>
@@ -356,7 +339,7 @@ function Blogs() {
                   id="blog-prev-page"
                   onClick={() => { setCurrentPage((p) => Math.max(1, p - 1)); scrollToGrid(); }}
                   disabled={currentPage === 1}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-700/60 text-gray-400 hover:text-white hover:border-cyan-500/40 disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-medium"
+                  className="btn-metal-ghost btn-sm !rounded-lg"
                 >
                   ← Prev
                 </button>
@@ -366,11 +349,8 @@ function Blogs() {
                     key={page}
                     id={`blog-page-${page}`}
                     onClick={() => { setCurrentPage(page); scrollToGrid(); }}
-                    className={`w-9 h-9 rounded-lg border text-sm font-semibold transition-all duration-200 ${
-                      currentPage === page
-                        ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-300"
-                        : "border-gray-700/60 text-gray-400 hover:border-gray-500 hover:text-gray-300"
-                    }`}
+                    className="btn-metal-ghost !h-9 !w-9 !rounded-lg !p-0 text-sm"
+                    aria-pressed={currentPage === page}
                     aria-current={currentPage === page ? "page" : undefined}
                   >
                     {page}
@@ -381,7 +361,7 @@ function Blogs() {
                   id="blog-next-page"
                   onClick={() => { setCurrentPage((p) => Math.min(totalPages, p + 1)); scrollToGrid(); }}
                   disabled={currentPage === totalPages}
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-lg border border-gray-700/60 text-gray-400 hover:text-white hover:border-cyan-500/40 disabled:opacity-30 disabled:cursor-not-allowed transition-all text-sm font-medium"
+                  className="btn-metal-ghost btn-sm !rounded-lg"
                 >
                   Next →
                 </button>

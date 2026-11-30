@@ -1,3 +1,4 @@
+import { muteColors } from "../lib/tagColors";
 import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
 import { useShortcuts } from "../lib/shortcuts";
 import { scrollBehavior } from "../lib/motion";
@@ -10,7 +11,7 @@ import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import GradientText from "../blocks/TextAnimations/GradientText/GradientText";
 
 // Tag → accent color map (mirrors BlogCard)
-const TAG_COLORS = {
+const RAW_TAG_COLORS = {
   "AI": "#06b6d4", "Multi-Agent": "#8b5cf6", "Engineering": "#22d3ee",
   "RAG": "#84cc16", "LLMs": "#f472b6", "Production": "#f97316",
   "DevOps": "#4ade80", "MCP": "#c084fc", "Tooling": "#38bdf8",
@@ -19,6 +20,7 @@ const TAG_COLORS = {
   "Design": "#60a5fa", "Graph RAG": "#2dd4bf", "Reranking": "#e879f9", "Architecture": "#fde047", "Open Source": "#fb7185",
   "Voice AI": "#22c55e", "Security": "#f43f5e", "Evaluation": "#818cf8", "Agents": "#facc15", "Computer Vision": "#ff7a59", "Career": "#c4b5fd", "Cloudflare": "#f6821f", "LangGraph": "#a3e635", "Deep Learning": "#38bdf8", "default": "#06b6d4",
 };
+const TAG_COLORS = muteColors(RAW_TAG_COLORS);
 
 const TAG_GRADIENTS = {
   "AI":         "linear-gradient(135deg, #050d1a 0%, #0d2137 60%, #0a3040 100%)",
@@ -34,7 +36,8 @@ function getAccent(tags) {
   return TAG_COLORS[tags?.[0]] || TAG_COLORS["default"];
 }
 function getHeroGradient(tags) {
-  return TAG_GRADIENTS[tags?.[0]] || TAG_GRADIENTS["default"];
+  const tint = TAG_COLORS[tags?.[0]] || TAG_COLORS["default"];
+  return `linear-gradient(135deg, #0e1217 0%, #1a2028 55%, ${tint}30 100%)`;
 }
 
 // Parse H2 headings from markdown content for the TOC
@@ -93,9 +96,9 @@ function BackToTop() {
     <button
       id="blog-back-to-top"
       onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
-      className={`fixed bottom-8 right-6 z-40 w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 ${
+      className={`fixed bottom-8 right-6 z-40 !w-11 !h-11 rounded-full flex items-center justify-center transition-all duration-300 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
-      } bg-black/80 backdrop-blur-md border-gray-700/60 text-gray-300 hover:text-white hover:border-cyan-500/50`}
+      } btn-metal-ghost !p-0`}
       aria-label="Back to top"
     >
       ↑
@@ -182,7 +185,7 @@ function ShareBar() {
       <button
         id="blog-copy-link"
         onClick={copyLink}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-gray-700/60 text-xs text-gray-400 hover:text-white hover:border-cyan-500/40 transition-all duration-200"
+        className="btn-metal-ghost btn-sm !rounded-lg"
       >
         {copied ? (
           <span className="text-green-400">✓ Copied!</span>
@@ -350,7 +353,7 @@ function BlogDetail() {
 
         {/* ── Hero banner ─────────────────────────────────────────────── */}
         <div
-          className="relative rounded-2xl overflow-hidden mb-10 border border-gray-800/40 h-64 sm:h-72"
+          className="panel-metal relative overflow-hidden mb-10 h-64 sm:h-72"
           style={{ background: heroGradient }}
         >
           {/* Background Layer */}
@@ -362,7 +365,7 @@ function BlogDetail() {
               height="630"
               fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 w-full h-full object-cover opacity-60 pointer-events-none"
+              className="cover-metal absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none"
             />
           ) : (
             <div className="absolute inset-0 pointer-events-none">
@@ -391,7 +394,7 @@ function BlogDetail() {
           {/* Hero content overlay - absolute layout with smaller text sizes to prevent overflow */}
           <div className="absolute inset-0 flex flex-col justify-end p-5 sm:p-6 overflow-hidden"
             style={{
-              background: "linear-gradient(to top, rgba(5,10,20,0.98) 0%, rgba(5,10,20,0.7) 60%, rgba(5,10,20,0.2) 90%, transparent 100%)",
+              background: "linear-gradient(to top, rgba(10,12,16,0.94) 0%, rgba(10,12,16,0.6) 48%, rgba(10,12,16,0.12) 85%, transparent 100%)",
             }}
           >
             {/* Tags */}
@@ -450,7 +453,7 @@ function BlogDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
 
           {/* Main content */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 panel-metal p-5 sm:p-8 lg:p-10">
             <TocAwareMarkdownRenderer content={bodyContent} toc={toc} />
 
             {/* Author card */}
@@ -471,7 +474,7 @@ function BlogDetail() {
               </div>
               <div className="flex flex-col gap-1">
                 <GradientText
-                  colors={[accent, "#ffffff", accent]}
+                  colors={["#f4f6f9", "#a9b3c0", "#f4f6f9"]}
                   animationSpeed={8}
                   className="text-base font-bold"
                 >
@@ -506,7 +509,7 @@ function BlogDetail() {
               <Link
                 to={`/blogs/${prevPost.slug}`}
                 id="blog-prev-post"
-                className="group flex flex-col gap-2 p-5 rounded-2xl border border-gray-800/60 bg-black/30 hover:bg-black/50 transition-all duration-300 hover:-translate-y-0.5"
+                className="surface-card group flex flex-col gap-2 p-5 transition-all duration-300 hover:-translate-y-0.5"
                 style={{
                   "--hover-border": getAccent(prevPost.tags),
                 }}
@@ -549,7 +552,7 @@ function BlogDetail() {
               <Link
                 to={`/blogs/${nextPost.slug}`}
                 id="blog-next-post"
-                className="group flex flex-col gap-2 p-5 rounded-2xl border border-gray-800/60 bg-black/30 hover:bg-black/50 transition-all duration-300 hover:-translate-y-0.5 sm:text-right sm:items-end"
+                className="surface-card group flex flex-col gap-2 p-5 transition-all duration-300 hover:-translate-y-0.5 sm:text-right sm:items-end"
                 onMouseEnter={(e) => {
                   const c = getAccent(nextPost.tags);
                   e.currentTarget.style.borderColor = `${c}40`;
@@ -609,7 +612,7 @@ function BlogDetail() {
             <Link
               to="/blogs"
               id="blog-back-all"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-700/60 text-gray-400 hover:text-white hover:border-cyan-500/40 transition-all duration-300 text-sm font-medium"
+              className="btn-metal-ghost"
             >
               <ShinyText text="← All Posts" disabled={false} speed={3} className="text-sm" />
             </Link>

@@ -18,7 +18,7 @@ function Footer() {
 	const reduced = useReducedMotion();
 
 	return (
-		<footer className="w-full border-t border-white/10 bg-black/60 backdrop-blur-md mt-8">
+		<footer className="w-full border-t border-white/15 bg-gradient-to-b from-white/[0.06] to-black/50 backdrop-blur-md mt-8 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)]">
 			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row items-center justify-between gap-6 text-sm text-gray-400">
 				<p>© {year} {(info?.fullName ?? "Mani Prakash Reddy G.").replace(/\.$/, "")}. Built with React, Three.js &amp; Tailwind.</p>
 				<nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
@@ -39,10 +39,10 @@ function Footer() {
 					)}
 				</nav>
 				<div className="flex items-center gap-2">
-					<button type="button" onClick={openShortcuts} className="rounded-lg border border-gray-700 px-3 py-1.5 text-xs text-gray-300 transition-colors hover:border-cyan-500/50 hover:text-white">
+					<button type="button" onClick={openShortcuts} className="btn-metal-ghost btn-sm !rounded-lg">
 						Keyboard shortcuts <kbd className="ml-1 rounded border border-gray-600 px-1.5 font-mono">?</kbd>
 					</button>
-					<button type="button" onClick={toggleMotion} aria-pressed={reduced} className="rounded-lg border border-gray-700 px-3 py-1.5 text-xs text-gray-300 transition-colors hover:border-cyan-500/50 hover:text-white aria-pressed:border-cyan-400/60 aria-pressed:bg-cyan-400/10 aria-pressed:text-cyan-300">
+					<button type="button" onClick={toggleMotion} aria-pressed={reduced} className="btn-metal-ghost btn-sm !rounded-lg">
 						Reduce motion
 					</button>
 				</div>

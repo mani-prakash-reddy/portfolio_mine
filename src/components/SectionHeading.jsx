@@ -8,11 +8,11 @@ function SectionHeading({ title, eyebrow, action, id }) {
 							{eyebrow}
 						</span>
 					)}
-					<h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-display text-white">
+					<h2 className="text-metal text-3xl sm:text-4xl lg:text-5xl font-bold font-display">
 						{title}
 					</h2>
 				</div>
-				<div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow hidden sm:block self-end mb-3" />
+				<div className="divider-metal flex-grow hidden sm:block self-end mb-3" />
 			</div>
 			{action}
 		</div>

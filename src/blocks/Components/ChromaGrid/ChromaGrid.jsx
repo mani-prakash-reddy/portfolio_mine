@@ -243,7 +243,7 @@ export const ChromaGrid = ({
           )}
           <div className="chroma-img-wrapper">
             {c.image
-              ? <img src={c.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+              ? <img className="cover-metal" src={c.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
               : <div
                   className="blog-cover-placeholder"
                   style={{

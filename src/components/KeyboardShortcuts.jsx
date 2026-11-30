@@ -54,13 +54,13 @@ function Dialog({ shortcuts, onClose }) {
 
 	return (
 		<div className="fixed inset-0 z-[10001] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onClick={(e) => e.target === e.currentTarget && onClose()}>
-			<div ref={ref} role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" tabIndex={-1} className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-gray-700 bg-[#0d1424] p-6 text-left shadow-2xl outline-none">
+			<div ref={ref} role="dialog" aria-modal="true" aria-labelledby="shortcuts-title" tabIndex={-1} className="panel-metal max-h-[90vh] w-full max-w-2xl overflow-y-auto p-6 text-left outline-none">
 				<div className="mb-5 flex items-start justify-between gap-4">
 					<div>
 						<h2 id="shortcuts-title" className="font-display text-2xl font-bold text-white">Keyboard shortcuts</h2>
 						<p className="mt-1 text-sm text-gray-400">Shortcuts are paused while you type in a field.</p>
 					</div>
-					<button type="button" onClick={onClose} className="rounded-lg border border-gray-700 px-3 py-1.5 text-sm text-gray-300 hover:border-cyan-500/50 hover:text-white">
+					<button type="button" onClick={onClose} className="btn-metal-ghost btn-sm !rounded-lg">
 						Close <span className="sr-only">shortcuts dialog</span>
 					</button>
 				</div>

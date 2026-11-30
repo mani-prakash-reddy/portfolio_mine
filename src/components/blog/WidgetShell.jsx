@@ -1,7 +1,7 @@
 // Shared frame for interactive widgets embedded in blog posts.
 export default function WidgetShell({ title, hint, children, footer }) {
 	return (
-		<figure className="my-10 overflow-hidden rounded-2xl border border-cyan-500/20 bg-gradient-to-b from-[#0d1424] to-[#0a0a0f] shadow-xl shadow-black/30">
+		<figure className="panel-metal my-10 overflow-hidden">
 			<div className="flex items-center justify-between gap-3 border-b border-gray-800 bg-black/30 px-4 py-2">
 				<span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-cyan-400">
 					<span className="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan-400" />

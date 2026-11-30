@@ -2,6 +2,13 @@ import { useState, useEffect, useId } from 'react';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
+// Long lines scroll horizontally, so the <pre> must be reachable by keyboard
+const FocusablePre = ({ children, ...props }) => (
+	<pre {...props} tabIndex={0} aria-label="Code">
+		{children}
+	</pre>
+);
+
 const CodeBlock = ({ code, language }) => {
 	const [copied, setCopied] = useState(false);
 
@@ -12,9 +19,9 @@ const CodeBlock = ({ code, language }) => {
 	};
 
 	return (
-		<div className="my-6 rounded-lg overflow-hidden border border-gray-700 bg-[#0d1117] shadow-lg">
+		<div className="code-metal my-6 rounded-lg overflow-hidden">
 			{/* Header */}
-			<div className="flex items-center justify-between px-4 py-2 bg-[#161b22] border-b border-gray-700">
+			<div className="flex items-center justify-between px-4 py-2 bg-gradient-to-b from-white/[0.09] to-white/[0.03] border-b border-white/15">
 				<span className="text-xs text-gray-400 font-mono lowercase">
 					{language || 'text'}
 				</span>
@@ -43,6 +50,7 @@ const CodeBlock = ({ code, language }) => {
 			</div>
 			{/* Code */}
 			<SyntaxHighlighter
+				PreTag={FocusablePre}
 				language={language || 'text'}
 				style={vscDarkPlus}
 				customStyle={{
@@ -94,8 +102,8 @@ export const CodeTabs = ({ sections }) => {
 	};
 
 	return (
-		<div className="my-6 rounded-lg overflow-hidden border border-gray-700 bg-[#0d1117] shadow-lg">
-			<div className="flex items-center justify-between gap-2 px-2 py-1.5 bg-[#161b22] border-b border-gray-700">
+		<div className="code-metal my-6 rounded-lg overflow-hidden">
+			<div className="flex items-center justify-between gap-2 px-2 py-1.5 bg-gradient-to-b from-white/[0.09] to-white/[0.03] border-b border-white/15">
 				<div
 					role="tablist"
 					aria-label="Code language"
@@ -129,8 +137,9 @@ export const CodeTabs = ({ sections }) => {
 					{copied ? 'Copied!' : 'Copy'}
 				</button>
 			</div>
-			<div role="tabpanel" id={`${tabId}-panel`} aria-labelledby={`${tabId}-tab-${active.lang}`} tabIndex={0}>
+			<div role="tabpanel" id={`${tabId}-panel`} aria-labelledby={`${tabId}-tab-${active.lang}`}>
 				<SyntaxHighlighter
+					PreTag={FocusablePre}
 					language={active.lang}
 					style={vscDarkPlus}
 					customStyle={{ margin: 0, padding: '1rem', background: 'transparent', fontSize: '0.875rem', lineHeight: '1.6' }}>

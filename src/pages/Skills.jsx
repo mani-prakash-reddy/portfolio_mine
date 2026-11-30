@@ -27,7 +27,7 @@ function Skills() {
 				<div className="flex flex-col items-center gap-4 text-center">
 					<h1 className="font-display text-5xl font-bold tracking-tight text-white sm:text-6xl">My Skills</h1>
 					<p className="max-w-2xl text-lg text-gray-300">Technologies and tools I use to build robust AI solutions.</p>
-					<button type="button" onClick={() => setListView(false)} aria-keyshortcuts="l" className="rounded-full border border-gray-600 px-5 py-2 text-sm font-semibold text-white transition-colors hover:border-cyan-400 hover:bg-cyan-500/10">
+					<button type="button" onClick={() => setListView(false)} aria-keyshortcuts="l" className="btn-metal-ghost btn-sm">
 						View in 3D <kbd className="ml-1 rounded border border-gray-600 px-1.5 font-mono text-xs">L</kbd>
 					</button>
 				</div>
@@ -37,7 +37,7 @@ function Skills() {
 							<h2 className="text-sm font-semibold uppercase tracking-widest text-cyan-400">{group.title}</h2>
 							<ul className="flex flex-wrap gap-2">
 								{group.items.map((item) => (
-									<li key={item} className="rounded-lg border border-gray-700/50 bg-black/50 px-3 py-1 text-sm font-medium text-gray-200">{item}</li>
+									<li key={item} className="chip-metal rounded-lg px-3 py-1 text-sm font-medium">{item}</li>
 								))}
 							</ul>
 						</section>
@@ -71,7 +71,7 @@ function Skills() {
 				</div>
 			</div>
 
-			<button type="button" onClick={() => setListView(true)} aria-keyshortcuts="l" className="fixed bottom-6 left-1/2 z-30 -translate-x-1/2 rounded-full border border-gray-600 bg-black/70 px-5 py-2 text-sm font-semibold text-white backdrop-blur-md transition-colors hover:border-cyan-400 hover:bg-cyan-500/10">
+			<button type="button" onClick={() => setListView(true)} aria-keyshortcuts="l" className="btn-metal-ghost btn-sm fixed bottom-6 left-1/2 z-30 -translate-x-1/2">
 				View as list <kbd className="ml-1 rounded border border-gray-600 px-1.5 font-mono text-xs">L</kbd>
 			</button>
 

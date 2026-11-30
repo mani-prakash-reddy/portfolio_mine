@@ -78,7 +78,7 @@ export default function RrfPlayground() {
 									<span className="text-xs text-gray-400">BM25 #{r.r1} · vector #{r.r2}</span>
 								</div>
 								<div className="mt-1 h-1.5 overflow-hidden rounded-full bg-gray-800">
-									<div className="h-full rounded-full bg-gradient-to-r from-cyan-500 to-violet-500 transition-[width] duration-300" style={{ width: `${(r.score / best) * 100}%` }} />
+									<div className="h-full rounded-full bg-gradient-to-r from-[#6e7a8a] via-[#b4bdc9] to-[#f1f4f7] transition-[width] duration-300" style={{ width: `${(r.score / best) * 100}%` }} />
 								</div>
 							</div>
 							<span className="font-mono text-xs tabular-nums text-cyan-300">{r.score.toFixed(4)}</span>

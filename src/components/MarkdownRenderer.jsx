@@ -136,7 +136,7 @@ const MarkdownRenderer = ({ content }) => {
 				// requestAnimationFrame loop + per-letter spans each, which janks long posts
 				// and fragments the text for screen readers and crawlers.)
 				tokens.push(
-					<span key={`text-${keyCounter++}`} className={inherit ? undefined : "text-gray-300 text-lg"}>
+					<span key={`text-${keyCounter++}`} className={inherit ? undefined : "text-gray-200 text-lg"}>
 						{plainText}
 					</span>
 				);
