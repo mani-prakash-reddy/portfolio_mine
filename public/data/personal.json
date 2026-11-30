@@ -10,11 +10,11 @@
   "phone": "+91 9966990628",
   "github": "https://github.com/mani-prakash-reddy",
   "linkedin": "https://linkedin.com/in/maniprakashreddy",
-  "description": "AI/ML Engineer with 2+ years building production agentic systems for government, healthcare, fintech and insurance. Currently at Xpin AI, shipping air-gapped no-code agent platforms and an agentic document-forgery detection system for UAE government entities. Before that, the sole AI engineer behind five production agents at CDN Solutions Group. Three published papers; specialised in LangGraph, RAG, MCP tool use and agent orchestration.",
+  "description": "AI/ML Engineer with 3+ years building production agentic systems for government, healthcare, fintech and insurance. Currently at Xpin AI, shipping air-gapped no-code agent platforms and an agentic document-forgery detection system for UAE government entities. Before that, the sole AI engineer behind five production agents at CDN Solutions Group. Three published papers; specialised in LangGraph, RAG, MCP tool use and agent orchestration.",
   "stats": [
-    { "value": 2, "suffix": "+", "label": "Years in production AI" },
+    { "value": 3, "suffix": "+", "label": "Years in production AI" },
     { "value": 8, "suffix": "", "label": "Agentic systems shipped" },
-    { "value": 3, "suffix": "", "label": "Published papers" },
+    { "value": 5, "suffix": "", "label": "Published papers" },
     { "value": 30, "suffix": "%", "label": "Retrieval accuracy gain" }
   ]
 }
