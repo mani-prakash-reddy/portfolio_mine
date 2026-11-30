@@ -260,7 +260,8 @@ const MermaidChart = ({ chart, title }) => {
 				) : status === "ready" ? (
 					<div ref={svgBoxRef} className="mermaid-svg" dangerouslySetInnerHTML={{ __html: svg }} />
 				) : (
-					<div className="mx-auto flex h-48 max-w-xl animate-pulse flex-col justify-center gap-4" aria-label="Loading diagram">
+					<div className="mx-auto flex h-48 max-w-xl animate-pulse flex-col justify-center gap-4">
+						<span className="sr-only">Loading diagram…</span>
 						<div className="mx-auto h-10 w-2/3 rounded-lg bg-gray-800/70" />
 						<div className="mx-auto h-10 w-1/2 rounded-lg bg-gray-800/50" />
 						<div className="mx-auto h-10 w-3/4 rounded-lg bg-gray-800/40" />

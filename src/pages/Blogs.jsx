@@ -283,14 +283,16 @@ function Blogs() {
             {/* Featured post hero — shown only on page 1, no active filter/search */}
             {!activeTag && !searchQuery && currentPage === 1 && featuredPost && (
               <div className="w-full">
+                <h2 className="sr-only">Featured post</h2>
                 <BlogCard blog={featuredPost} featured={true} />
               </div>
             )}
           </section>
 
           {/* ── 2. Spotlight ChromaGrid ───────────────────────────────────── */}
-          <section className="flex flex-col gap-6">
-            <div className="flex items-center gap-4">
+          <section className="flex flex-col gap-6" aria-labelledby="spotlight-heading">
+            <h2 id="spotlight-heading" className="sr-only">Spotlight</h2>
+            <div className="flex items-center gap-4" aria-hidden="true">
               <GradientText
                 colors={["#06b6d4", "#8b5cf6", "#06b6d4", "#22d3ee"]}
                 animationSpeed={6}

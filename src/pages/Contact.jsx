@@ -261,9 +261,9 @@ function Contact() {
 									<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
 									<span className="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
 								</span>
-								<h3 className="text-xl font-bold text-white tracking-wide">
+								<h2 className="text-xl font-bold text-white tracking-wide">
 									Available
-								</h3>
+								</h2>
 							</div>
 							<p className="text-gray-400 text-sm sm:text-base">
 								Accepting new roles & projects
@@ -291,9 +291,9 @@ function Contact() {
 									<div className="p-3 bg-black/60 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform duration-300">
 										{info.icon}
 									</div>
-									<h4 className="text-sm uppercase tracking-wider font-semibold">
+									<h3 className="text-sm uppercase tracking-wider font-semibold">
 										{info.label}
-									</h4>
+									</h3>
 								</div>
 								<p className="text-gray-200 font-medium text-sm sm:text-base break-all group-hover:text-cyan-400 transition-colors">
 									{info.value}
@@ -320,9 +320,9 @@ function Contact() {
 								</svg>
 							</div>
 							<div className="flex flex-col">
-								<h4 className="text-white font-bold text-lg group-hover:text-blue-400 transition-colors">
+								<h3 className="text-white font-bold text-lg group-hover:text-blue-400 transition-colors">
 									Mani Prakash Reddy
-								</h4>
+								</h3>
 								<p className="text-gray-400 text-sm">Connect on LinkedIn<NewTab /></p>
 							</div>
 						</a>
@@ -343,9 +343,9 @@ function Contact() {
 								</svg>
 							</div>
 							<div className="flex flex-col">
-								<h4 className="text-white font-bold text-lg group-hover:text-gray-300 transition-colors">
+								<h3 className="text-white font-bold text-lg group-hover:text-gray-300 transition-colors">
 									mani-prakash-reddy
-								</h4>
+								</h3>
 								<p className="text-gray-400 text-sm">Follow on GitHub<NewTab /></p>
 							</div>
 						</a>

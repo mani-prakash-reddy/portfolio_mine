@@ -33,6 +33,17 @@ Nothing is hard-coded in components, so most updates are JSON or Markdown edits.
 2. Run `npm run covers <slug>` to generate `images/blogs/<slug>-cover.jpg` and `-og.jpg`, then add both paths as `coverImage` and `ogImage` in the index. Add an artwork function for the slug in `scripts/generate-covers.mjs` (otherwise a generic motif is used).
 3. `npm run build`: the sitemap, RSS feed and prerendered page update automatically.
 
+## Accessibility and keyboard shortcuts
+
+- **Shortcuts:** `?` opens the help dialog. `g` then `h` / `s` / `p` / `b` / `c` / `r` goes to Home / Skills / Projects / Blogs / Contact / Resume. `m` reduces or restores motion, `t` scrolls to top. On Blogs `/` focuses search; on a post `j` / `k` jump between sections and `[` / `]` go to the newer / older post; on Skills `l` switches between the 3D menu and a plain list. Shortcuts pause while typing in a field. Add page shortcuts with `useShortcuts()` (`src/lib/shortcuts.js`); they appear in the help dialog automatically.
+- **Motion:** follows the OS "reduce motion" setting, and the footer button / `m` overrides it (`src/lib/motion.js`). It pauses the WebGL background, click sparks, count-ups, particle effects and text scramble.
+- **Screen readers and keyboard:** skip link, focus moves to `<main>` and the new page title is announced after each navigation, `aria-current` on the active nav item, labelled landmarks, sr-only "(opens in a new tab)" on external links, tabbed code blocks with arrow-key support, focus-trapped dialogs that restore focus, and a text alternative for every chart, diagram and the 3D skills menu.
+- **Checking it:** run an axe-core scan against `npm run preview`; at the time of writing all main pages report 0 WCAG 2.x A/AA violations.
+
+## Blog dates
+
+Each post has `published` (ISO date, shown as `date`) and optionally `updated`. Date a post **after** the latest source it cites (spec release, paper, announcement), and set `updated` when you revise it later. `updated` feeds the "Updated" label, the JSON-LD `dateModified` and the sitemap `lastmod`.
+
 ## Writing posts: markdown extras
 
 Posts are plain Markdown (`public/data/blogs/<slug>.md`) rendered by `src/components/MarkdownRenderer.jsx`, with a few extras. All of them degrade to readable static HTML in the prerendered pages.
