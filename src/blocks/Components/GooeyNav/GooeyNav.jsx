@@ -3,6 +3,7 @@
 */
 
 import { useRef, useEffect, useState } from "react";
+import { prefersReducedMotion } from "../../../lib/motion";
 import "./GooeyNav.css";
 
 const GooeyNav = ({
@@ -124,7 +125,7 @@ const GooeyNav = ({
 			textRef.current.classList.add("active");
 		}
 
-		if (filterRef.current) {
+		if (filterRef.current && !prefersReducedMotion()) {
 			makeParticles(filterRef.current);
 		}
 
@@ -135,13 +136,13 @@ const GooeyNav = ({
 		}
 	};
 
-	const handleKeyDown = (e, index) => {
-		if (e.key === "Enter" || e.key === " ") {
+	// Enter already activates a link (its click bubbles to the <li> handler). Space does not,
+	// so forward it as a click. (The old version passed a fake event without preventDefault()
+	// to handleClick, which threw, so the keyboard could not navigate at all.)
+	const handleKeyDown = (e) => {
+		if (e.key === " ") {
 			e.preventDefault();
-			const liEl = e.currentTarget.parentElement;
-			if (liEl) {
-				handleClick({ currentTarget: liEl }, index);
-			}
+			e.currentTarget.click();
 		}
 	};
 
@@ -166,7 +167,7 @@ const GooeyNav = ({
 
 	return (
 		<div className="gooey-nav-container" ref={containerRef}>
-			<nav>
+			<nav aria-label="Primary">
 				<ul ref={navRef}>
 					{items.map((item, index) => (
 						<li
@@ -175,17 +176,24 @@ const GooeyNav = ({
 							onClick={(e) => handleClick(e, index)}>
 							<a
 								href={item.href}
-								onKeyDown={(e) => handleKeyDown(e, index)}
-								onClick={(e) => e.preventDefault()} // Prevent anchor navigation
-							>
+								aria-current={activeIndex === index ? "page" : undefined}
+								onKeyDown={handleKeyDown}
+								onClick={(e) => {
+									// Let ctrl/cmd/shift/middle-click open a new tab natively; handle plain clicks in-app
+									if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) {
+										e.stopPropagation();
+										return;
+									}
+									e.preventDefault();
+								}}>
 								{item.label}
 							</a>
 						</li>
 					))}
 				</ul>
 			</nav>
-			<span className="effect filter" ref={filterRef} />
-			<span className="effect text" ref={textRef} />
+			<span className="effect filter" ref={filterRef} aria-hidden="true" />
+			<span className="effect text" ref={textRef} aria-hidden="true" />
 		</div>
 	);
 };

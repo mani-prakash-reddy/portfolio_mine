@@ -1,58 +1,126 @@
 {
   "skillsList": [
     {
-      "title": "AI/ML Technologies",
-      "items": ["PyTorch", "TensorFlow", "LangChain", "LangGraph", "Hugging Face", "Transformers", "LLM", "ONNX", "NLTK", "Keras", "JAX", "YOLO"]
+      "title": "Gen AI & Agents",
+      "items": [
+        "LangGraph",
+        "MCP (Model Context Protocol)",
+        "RAG & Reranking",
+        "Agent Orchestration",
+        "LLMs (Gemini, GPT-4/5, open-weight)",
+        "Prompt Engineering",
+        "Voice Agents (STT / TTS / S2S)",
+        "Guardrails"
+      ]
+    },
+    {
+      "title": "ML & Deep Learning",
+      "items": [
+        "PyTorch",
+        "TensorFlow",
+        "Keras",
+        "Hugging Face",
+        "Transformers",
+        "Image Segmentation",
+        "Reinforcement Learning",
+        "ONNX",
+        "NLTK",
+        "JAX",
+        "YOLO"
+      ]
     },
     {
       "title": "Programming Languages",
-      "items": ["Python", "SQL", "JavaScript", "Shell Scripting"]
+      "items": [
+        "Python",
+        "SQL",
+        "Shell Scripting",
+        "JavaScript"
+      ]
     },
     {
       "title": "Cloud & DevOps",
-      "items": ["AWS (SageMaker, Lambda)", "Docker", "Kubernetes", "GCP", "CI/CD"]
+      "items": [
+        "AWS (SageMaker, Lambda)",
+        "GCP (Vertex AI)",
+        "Azure",
+        "Docker",
+        "Kubernetes",
+        "CI/CD"
+      ]
     },
     {
       "title": "Databases",
-      "items": ["ChromaDB", "Weaviate", "PostgreSQL", "MongoDB"]
+      "items": [
+        "PostgreSQL (PGvector)",
+        "Redis",
+        "ChromaDB",
+        "Weaviate",
+        "MongoDB"
+      ]
     },
     {
       "title": "Data & Analytics",
-      "items": ["PySpark", "Kafka", "Pandas", "NumPy", "Matplotlib", "Plotly"]
+      "items": [
+        "PySpark",
+        "Kafka",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Plotly"
+      ]
     },
     {
       "title": "Web Technologies",
-      "items": ["FastAPI", "RESTful APIs", "Flask", "HTML/CSS"]
+      "items": [
+        "FastAPI",
+        "RESTful APIs",
+        "Flask",
+        "HTML/CSS"
+      ]
     },
     {
       "title": "Tools & Others",
-      "items": ["Git", "GitHub", "Linux", "VS Code", "Jira", "N8N"]
+      "items": [
+        "Git",
+        "GitHub",
+        "Linux",
+        "VS Code",
+        "Jira",
+        "N8N"
+      ]
     }
   ],
   "infiniteSkills": [
     {
+      "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/huggingface/huggingface-original.svg",
+      "link": "https://langchain-ai.github.io/langgraph/",
+      "title": "Gen AI & Agents",
+      "description": "LangGraph, MCP, RAG, Agent Orchestration, Gemini, GPT-4/5, Prompt Engineering"
+    },
+    {
       "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
       "link": "https://pytorch.org/",
-      "title": "AI/ML Technologies",
-      "description": "PyTorch, TensorFlow, LangChain, Hugging Face, Transformers, LLM, ONNX, NLTK, Keras, JAX, YOLO"
+      "title": "ML & Deep Learning",
+      "description": "PyTorch, TensorFlow, Keras, Hugging Face, Transformers, Image Segmentation, Reinforcement Learning"
     },
     {
       "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
       "link": "https://python.org/",
       "title": "Programming Languages",
-      "description": "Python, SQL, JavaScript, Shell Scripting"
+      "description": "Python, SQL, Shell Scripting, JavaScript"
     },
     {
       "image": "https://raw.githubusercontent.com/devicons/devicon/refs/tags/v2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
       "link": "https://aws.amazon.com/",
       "title": "Cloud & DevOps",
-      "description": "AWS (SageMaker, Lambda), Docker, Kubernetes, GCP"
+      "description": "AWS (SageMaker, Lambda), GCP (Vertex AI), Azure, Docker, Kubernetes"
     },
     {
       "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
       "link": "https://postgresql.org/",
       "title": "Databases",
-      "description": "Vector Databases (ChromaDB, Weaviate), PostgreSQL, MongoDB"
+      "description": "PostgreSQL (PGvector), Redis, ChromaDB, Weaviate, MongoDB"
     },
     {
       "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg",
@@ -74,7 +142,7 @@
     },
     {
       "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
-      "link": "https://linkedin.com/in/mani-prakash-reddy-184838222",
+      "link": "https://linkedin.com/in/maniprakashreddy",
       "title": "Soft Skills",
       "description": "Problem Solving, Cross-functional Team Collaboration, Communication, Analytical Thinking, Time Management"
     }

@@ -3,81 +3,63 @@ import { useState, useEffect } from "react";
 // Resolved data cache — persists for the session
 const cache = new Map();
 
-// In-flight promise cache — deduplicates concurrent requests for the same URL.
-// Without this, two components mounting simultaneously would both see cache.has(url)
-// as false and fire separate fetches before either one resolves.
+// In-flight promise cache — deduplicates concurrent requests for the same URL,
+// so components mounting at the same time share one network request.
 const inFlight = new Map();
 
+function load(url, isText) {
+	let promise = inFlight.get(url);
+	if (!promise) {
+		promise = fetch(url)
+			.then((res) => {
+				if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
+				return isText ? res.text() : res.json();
+			})
+			.then((parsed) => {
+				cache.set(url, parsed);
+				return parsed;
+			})
+			.finally(() => inFlight.delete(url));
+		inFlight.set(url, promise);
+	}
+	return promise;
+}
+
 /**
- * useFetch — fetches a JSON file and caches the result.
- * Guarantees at most ONE network request per URL per session,
- * even when multiple components call it with the same URL at the same time.
+ * useFetch — fetches a JSON (or text) file and caches the result.
+ * At most ONE network request per URL per session.
  *
- * @param {string|null} url - Path to the JSON file, e.g. "/data/projects/index.json"
+ * @param {string|null} url - e.g. "/data/projects/index.json"; null disables the hook
+ * @param {boolean} isText - parse the body as text instead of JSON
  * @returns {{ data: any, loading: boolean, error: string|null }}
  */
 export function useFetch(url, isText = false) {
-	if (import.meta?.env?.DEV) {
-		console.debug("[useFetch] hook called", { url, isText, cached: cache.has(url) });
-	}
-	const [data, setData] = useState(cache.has(url) ? cache.get(url) : null);
-	const [loading, setLoading] = useState(!!url && !cache.has(url));
-	const [error, setError] = useState(null);
+	// Result of the last network round-trip, tagged with its url so a stale
+	// result is never shown after the url changes.
+	const [result, setResult] = useState({ url: null, data: null, error: null });
 
 	useEffect(() => {
-		if (!url) return;
-
-		// Already resolved — serve from cache immediately
-		if (cache.has(url)) {
-			setData(cache.get(url));
-			setLoading(false);
-			return;
-		}
-
+		if (!url || cache.has(url)) return;
 		let cancelled = false;
-		setLoading(true);
-		setError(null);
 
-		// Reuse the existing in-flight promise if a concurrent caller already
-		// started a fetch for this URL, otherwise create a new one.
-		let promise = inFlight.get(url);
-		if (!promise) {
-			promise = fetch(url)
-				.then((res) => {
-					if (!res.ok) throw new Error(`Failed to fetch ${url}: ${res.status}`);
-					return isText ? res.text() : res.json();
-				})
-				.then((parsedData) => {
-					if (import.meta?.env?.DEV) console.debug("[useFetch] fetched", url, parsedData);
-					cache.set(url, parsedData);
-					inFlight.delete(url);
-					return parsedData;
-				})
-				.catch((err) => {
-					if (import.meta?.env?.DEV) console.error("[useFetch] fetch error", url, err);
-					inFlight.delete(url);
-					throw err;
-				});
-			inFlight.set(url, promise);
-		}
-
-		promise
-			.then((parsedData) => {
-				if (cancelled) return;
-				setData(parsedData);
-				setLoading(false);
+		load(url, isText)
+			.then((data) => {
+				if (!cancelled) setResult({ url, data, error: null });
 			})
 			.catch((err) => {
-				if (cancelled) return;
 				console.error("[useFetch]", err);
-				setError(err.message);
-				setLoading(false);
+				if (!cancelled) setResult({ url, data: null, error: err.message });
 			});
 
 		return () => {
 			cancelled = true;
 		};
-	}, [url]);
+	}, [url, isText]);
 
-	return { data, loading, error };
+	if (!url) return { data: null, loading: false, error: null };
+	if (cache.has(url)) return { data: cache.get(url), loading: false, error: null };
+	if (result.url === url) {
+		return { data: result.data, loading: false, error: result.error };
+	}
+	return { data: null, loading: true, error: null };
 }

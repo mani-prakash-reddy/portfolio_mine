@@ -1,10 +1,35 @@
 [
   {
+    "title": "AI Engineer",
+    "company": "Xpin AI",
+    "duration": "Jun 2026 - Present",
+    "location": "Remote · UAE",
+    "current": true,
+    "link": "https://xpin.ae/",
+    "summary": "Core team building agentic platforms for UAE government entities.",
+    "highlights": [
+      "Built the backend **workflow execution engine** for an air-gapped, no-code agent builder: graph-based workflows with state-machine and multi-agent orchestration patterns.",
+      "Implemented **BYOK (Bring Your Own Key)** for LLMs, plus the knowledge-base, connector and **MCP management** modules.",
+      "For the call-center voice agent platform, built the connector and MCP management layers and integrated BYOK for **STT, TTS, LLMs and real-time speech-to-speech models**.",
+      "Led the **document forgery detection** project for the Ministry of Education end to end: developed an ML/DL **segmentation model that pinpoints tampered regions** in documents and made the whole platform agentic."
+    ],
+    "techStack": "LangGraph, MCP, Python, FastAPI, PyTorch, Image Segmentation, Docker, Kubernetes"
+  },
+  {
     "title": "AI/ML Engineer",
     "company": "CDN Solutions Group",
-    "duration": "July 2024 - Present",
-    "description": "Led end-to-end development and deployment of scalable AI/ML systems focused on NLP and automated decisioning. Built RAG-based chatbots with vector databases, improving query processing efficiency by 40%, and engineered LLM-integrated multi-agent systems for real-time decisioning and autonomous orchestration.",
-    "techStack": "Python, PyTorch, TensorFlow, LangChain, PostgreSQL[PGvector], AWS, Docker",
-    "link": "https://www.cdnsol.com/"
+    "duration": "Jul 2024 - May 2026",
+    "location": "Hybrid · Indore, MP",
+    "current": false,
+    "link": "https://www.cdnsol.com/",
+    "summary": "Sole AI engineer owning design, development and deployment of five production agentic systems across healthcare, fintech, insurance and supply chain.",
+    "highlights": [
+      "Built a **voice agent (MCP + Gemini Flash Live)** that fully replaced manual clinic appointment booking, with **sub-1s response times** and zero missed-appointment calls.",
+      "Designed a **multi-agent supply-chain platform** for real-time Q&A and what-if simulation that helped teams prevent losses before delays occurred.",
+      "Built multi-agent workflows for a **crypto HFT platform**: exchange connectivity, portfolio risk signals and natural-language strategy execution.",
+      "Delivered RAG chatbots with LangGraph and ChromaDB, including a pet-insurance policy and claims assistant with reranking and guardrails (**30% retrieval accuracy gain**, fewer support escalations).",
+      "Built an internal sales assistant with intent classification and automated lead qualification that cut unqualified discovery calls."
+    ],
+    "techStack": "Python, LangGraph, MCP, Gemini, OpenAI, ChromaDB, PostgreSQL[PGvector], FastAPI, AWS, GCP, Docker"
   }
 ]

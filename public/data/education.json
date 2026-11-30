@@ -1,8 +1,46 @@
-[
-  {
-    "institution": "Amrita Vishwa Vidyapeetham Bangalore",
-    "degree": "Bachelor of Technology in Computer Science and Artificial Intelligence",
-    "duration": "Aug 2020 - June 2024",
-    "description": "Specialized in AI/ML with focus on deep learning, natural language processing, and computer vision."
-  }
-]
+{
+  "education": [
+    {
+      "institution": "Amrita Vishwa Vidyapeetham Bangalore",
+      "degree": "Bachelor of Technology in Computer Science and Artificial Intelligence Engineering",
+      "duration": "Aug 2020 - Jun 2024",
+      "location": "Bangalore, India",
+      "link": "https://www.amrita.edu/campus/bengaluru/",
+      "description": "Specialised in AI/ML with a focus on deep learning, natural language processing and reinforcement learning. Graduated with three published papers."
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Reinforcement Learning Onramp",
+      "issuer": "MathWorks (MATLAB)",
+      "date": "May 2023",
+      "link": "https://drive.google.com/file/d/1Pmm_Kd-xmr_rWqmfTXN77ZSysgFpq82w/view?usp=sharing"
+    },
+    {
+      "title": "AWS Academy Graduate",
+      "issuer": "AWS Academy",
+      "date": "Sep 2023",
+      "link": "https://www.credly.com/badges/0840820a-9b7c-4ed8-bc01-5dfd5bf5156d/public_url"
+    }
+  ],
+  "publications": [
+    {
+      "title": "Autonomous Vehicle Design with Deep Reinforcement Learning",
+      "tech": "DeepRacer, ROS, Reinforcement Learning",
+      "period": "09/2023 - 01/2024",
+      "link": "https://github.com/mani-prakash-reddy"
+    },
+    {
+      "title": "Fortifying CyberSecurity: A Deep Learning Paradigm",
+      "tech": "PyTorch, Nfstream, Pefiles",
+      "period": "08/2023 - 02/2024",
+      "link": "https://ieeexplore.ieee.org/document/10543361"
+    },
+    {
+      "title": "Bi-directional GRU-Based Text Error Detection System",
+      "tech": "TensorFlow, Keras",
+      "period": "03/2023 - 06/2023",
+      "link": "https://github.com/mani-prakash-reddy"
+    }
+  ]
+}

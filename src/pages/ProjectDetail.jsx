@@ -1,6 +1,9 @@
 import { useParams, Link, Navigate } from "react-router-dom";
 import MarkdownRenderer from "../components/MarkdownRenderer.jsx";
 import { useFetch } from "../hooks/useFetch";
+import NewTab from "../components/NewTab";
+import { useSeo } from "../seo/useSeo";
+import { projectMeta } from "../seo/meta";
 
 function ProjectDetail() {
 	const { id } = useParams();
@@ -19,6 +22,8 @@ function ProjectDetail() {
 		true
 	);
 
+	useSeo(project ? projectMeta(project) : null);
+
 	const loading = loadingProjects || loadingWriteup;
 	const error = projectsError;
 
@@ -35,7 +40,7 @@ function ProjectDetail() {
 						Back to Projects
 					</Link>
 				</div>
-				<div className="flex items-center justify-center py-32 text-gray-500 text-lg">
+				<div className="flex items-center justify-center py-32 text-gray-400 text-lg">
 					Loading project...
 				</div>
 			</div>
@@ -72,14 +77,14 @@ function ProjectDetail() {
 						<span className="px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-semibold tracking-widest uppercase">
 							{project.location}
 						</span>
-						{project.link && (
+						{/^https?:\/\//.test(project.link ?? "") && (
 							<a
 								href={project.link}
 								target="_blank"
 								rel="noopener noreferrer"
 								className="text-gray-400 hover:text-white underline underline-offset-4 decoration-gray-600 hover:decoration-cyan-400 transition-all font-medium"
 							>
-								External Link
+								{project.link.includes("github.com") ? "View on GitHub" : "Visit project"} <span aria-hidden="true">↗</span><NewTab />
 							</a>
 						)}
 					</div>

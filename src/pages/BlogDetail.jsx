@@ -1,7 +1,11 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link, Navigate, useNavigate } from "react-router-dom";
+import { useShortcuts } from "../lib/shortcuts";
+import { scrollBehavior } from "../lib/motion";
 import { useState, useEffect, useRef } from "react";
 import MarkdownRenderer from "../components/MarkdownRenderer.jsx";
 import { useFetch } from "../hooks/useFetch";
+import { useSeo } from "../seo/useSeo";
+import { blogMeta } from "../seo/meta";
 import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import GradientText from "../blocks/TextAnimations/GradientText/GradientText";
 
@@ -12,7 +16,8 @@ const TAG_COLORS = {
   "DevOps": "#4ade80", "MCP": "#c084fc", "Tooling": "#38bdf8",
   "Vector DB": "#fb923c", "Search": "#34d399", "Fine-Tuning": "#fbbf24",
   "LoRA": "#a78bfa", "Prompting": "#86efac", "Product": "#f87171",
-  "Design": "#60a5fa", "default": "#06b6d4",
+  "Design": "#60a5fa", "Graph RAG": "#2dd4bf", "Reranking": "#e879f9", "Architecture": "#fde047", "Open Source": "#fb7185",
+  "Voice AI": "#22c55e", "Security": "#f43f5e", "Evaluation": "#818cf8", "Agents": "#facc15", "Computer Vision": "#ff7a59", "Career": "#c4b5fd", "Cloudflare": "#f6821f", "LangGraph": "#a3e635", "Deep Learning": "#38bdf8", "default": "#06b6d4",
 };
 
 const TAG_GRADIENTS = {
@@ -87,7 +92,7 @@ function BackToTop() {
   return (
     <button
       id="blog-back-to-top"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })}
       className={`fixed bottom-8 right-6 z-40 w-11 h-11 rounded-full border flex items-center justify-center transition-all duration-300 ${
         visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"
       } bg-black/80 backdrop-blur-md border-gray-700/60 text-gray-300 hover:text-white hover:border-cyan-500/50`}
@@ -127,7 +132,7 @@ function TocSidebar({ toc, accent }) {
 
   return (
     <nav className="sticky top-28 flex flex-col gap-1" aria-label="Table of contents">
-      <p className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3 px-2">
+      <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-3 px-2">
         On this page
       </p>
       {toc.map((item) => (
@@ -136,12 +141,13 @@ function TocSidebar({ toc, accent }) {
           href={`#toc-${item.id}`}
           onClick={(e) => {
             e.preventDefault();
-            document.getElementById(`toc-${item.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            document.getElementById(`toc-${item.id}`)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
           }}
+          aria-current={activeId === item.id ? "location" : undefined}
           className={`toc-link px-3 py-1.5 rounded-lg text-sm transition-all duration-200 leading-snug ${
             activeId === item.id
               ? "font-semibold"
-              : "text-gray-500 hover:text-gray-300"
+              : "text-gray-400 hover:text-gray-300"
           }`}
           style={
             activeId === item.id
@@ -160,7 +166,7 @@ function TocSidebar({ toc, accent }) {
   );
 }
 
-function ShareBar({ accent }) {
+function ShareBar() {
   const [copied, setCopied] = useState(false);
 
   const copyLink = () => {
@@ -172,7 +178,7 @@ function ShareBar({ accent }) {
 
   return (
     <div className="flex items-center gap-3 flex-wrap">
-      <span className="text-xs text-gray-500 uppercase tracking-widest font-semibold">Share</span>
+      <span className="text-xs text-gray-400 uppercase tracking-widest font-semibold">Share</span>
       <button
         id="blog-copy-link"
         onClick={copyLink}
@@ -228,13 +234,46 @@ function BlogDetail() {
     true
   );
 
-  const loading = loadingBlogs || loadingContent;
-  const error = blogsError;
 
   const prevPost = blogs && blogIndex > 0 ? blogs[blogIndex - 1] : null;
   const nextPost = blogs && blogIndex < blogs.length - 1 ? blogs[blogIndex + 1] : null;
 
-  const toc = parseToc(blogContent);
+  useSeo(blog ? blogMeta(blog) : null);
+
+  const navigate = useNavigate();
+  // Jump between the article's sections (h2s)
+  const jumpSection = (dir) => {
+    const heads = [...document.querySelectorAll('h2[id^="toc-"]')];
+    const target = dir > 0
+      ? heads.find((h) => h.getBoundingClientRect().top > 120)
+      : [...heads].reverse().find((h) => h.getBoundingClientRect().top < 80);
+    if (!target) {
+      // before the first section (or after the last): "previous" goes to the top of the article
+      if (dir < 0) window.scrollTo({ top: 0, behavior: scrollBehavior() });
+      return;
+    }
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 100, behavior: scrollBehavior() });
+    target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+  };
+  useShortcuts("blog-detail", [
+    { keys: ["j"], label: "Next section", group: "This page", run: () => jumpSection(1) },
+    { keys: ["k"], label: "Previous section", group: "This page", run: () => jumpSection(-1) },
+    { keys: ["]"], label: "Older post", group: "This page", run: () => nextPost && navigate(`/blogs/${nextPost.slug}`) },
+    { keys: ["["], label: "Newer post", group: "This page", run: () => prevPost && navigate(`/blogs/${prevPost.slug}`) },
+  ]);
+
+  // The hero already shows the title (as the page <h1>), so drop the markdown's own leading "# Title"
+  const bodyContent = blogContent?.replace(/^\s*# .*\n+/, "");
+  const toc = parseToc(bodyContent);
+
+  // Related posts: other posts that share the most tags (internal linking for readers and crawlers)
+  const related = (blogs ?? [])
+    .filter((b) => b.slug !== slug && b.slug !== prevPost?.slug && b.slug !== nextPost?.slug)
+    .map((b) => ({ b, score: b.tags?.filter((t) => blog?.tags?.includes(t)).length ?? 0 }))
+    .sort((x, y) => y.score - x.score)
+    .slice(0, 3)
+    .map((x) => x.b);
   const accent = getAccent(blog?.tags);
   const heroGradient = getHeroGradient(blog?.tags);
 
@@ -318,8 +357,12 @@ function BlogDetail() {
           {blog.coverImage ? (
             <img
               src={`${import.meta.env.BASE_URL}${blog.coverImage}`}
-              alt={blog.title}
-              className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none"
+              alt={`Cover illustration for "${blog.title}"`}
+              width="1200"
+              height="630"
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover opacity-60 pointer-events-none"
             />
           ) : (
             <div className="absolute inset-0 pointer-events-none">
@@ -369,19 +412,25 @@ function BlogDetail() {
             </div>
 
             {/* Title - scaled down font size & hardcoded line-clamp to prevent overflow on mobile */}
-            <h2
-              className="text-xl sm:text-xs lg:text-3xl font-bold text-white leading-tight mb-3 font-display overflow-hidden text-ellipsis"
-              style={{ display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}
+            <h1
+              className="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight mb-3 font-display overflow-hidden text-ellipsis"
+              style={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical' }}
             >
               {blog.title}
-            </h2>
+            </h1>
 
             {/* Meta row */}
             <div className="flex flex-wrap items-center gap-4 text-sm text-gray-400">
               <span className="font-medium text-gray-300">Mani Prakash</span>
-              <span className="text-gray-600">·</span>
-              <span>{blog.date}</span>
-              <span className="text-gray-600">·</span>
+              <span className="text-gray-400">·</span>
+              <time dateTime={blog.published}>{blog.date}</time>
+              {blog.updated && blog.updated !== blog.published && (
+                <>
+                  <span className="text-gray-400" aria-hidden="true">·</span>
+                  <span>Updated <time dateTime={blog.updated}>{new Date(`${blog.updated}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time></span>
+                </>
+              )}
+              <span className="text-gray-400">·</span>
               {blog.readTime && (
                 <span className="flex items-center gap-1">
                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -391,7 +440,7 @@ function BlogDetail() {
                 </span>
               )}
               <div className="ml-auto">
-                <ShareBar accent={accent} />
+                <ShareBar />
               </div>
             </div>
           </div>
@@ -402,7 +451,7 @@ function BlogDetail() {
 
           {/* Main content */}
           <div className="lg:col-span-8">
-            <TocAwareMarkdownRenderer content={blogContent} toc={toc} />
+            <TocAwareMarkdownRenderer content={bodyContent} toc={toc} />
 
             {/* Author card */}
             <div
@@ -436,7 +485,7 @@ function BlogDetail() {
 
             {/* Share row below content */}
             <div className="mt-8 pt-6 border-t border-gray-800/50">
-              <ShareBar accent={accent} />
+              <ShareBar />
             </div>
           </div>
 
@@ -448,7 +497,7 @@ function BlogDetail() {
 
         {/* ── Prev / Next navigation ─────────────────────────────────── */}
         <div className="mt-16 pt-10 border-t border-gray-800/50">
-          <p className="text-xs text-gray-600 uppercase tracking-widest font-semibold mb-6">
+          <p className="text-xs text-gray-400 uppercase tracking-widest font-semibold mb-6">
             Continue reading
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -471,7 +520,7 @@ function BlogDetail() {
                   e.currentTarget.style.boxShadow = "";
                 }}
               >
-                <span className="text-xs text-gray-500 flex items-center gap-1.5">
+                <span className="text-xs text-gray-400 flex items-center gap-1.5">
                   <span>←</span> Previous post
                 </span>
                 <span className="text-sm font-semibold text-white group-hover:text-cyan-200 transition-colors leading-snug">
@@ -511,7 +560,7 @@ function BlogDetail() {
                   e.currentTarget.style.boxShadow = "";
                 }}
               >
-                <span className="text-xs text-gray-500 flex items-center gap-1.5 sm:justify-end">
+                <span className="text-xs text-gray-400 flex items-center gap-1.5 sm:justify-end">
                   Next post <span>→</span>
                 </span>
                 <span className="text-sm font-semibold text-white group-hover:text-cyan-200 transition-colors leading-snug">
@@ -535,6 +584,25 @@ function BlogDetail() {
               <div />
             )}
           </div>
+
+          {/* Related posts */}
+          {related.length > 0 && (
+            <nav aria-label="Related posts" className="mt-10">
+              <h2 className="text-xs text-gray-400 uppercase tracking-widest font-semibold mb-4">Related reading</h2>
+              <ul className="flex flex-col gap-2">
+                {related.map((r) => (
+                  <li key={r.slug}>
+                    <Link
+                      to={`/blogs/${r.slug}`}
+                      className="group flex items-baseline justify-between gap-4 py-2 border-b border-gray-800/50 text-gray-300 hover:text-cyan-300 transition-colors">
+                      <span className="font-medium">{r.title}</span>
+                      <span className="text-xs text-gray-400 whitespace-nowrap">{r.readTime} min read</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           {/* Back to all posts */}
           <div className="flex justify-center mt-8">

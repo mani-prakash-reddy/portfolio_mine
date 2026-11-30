@@ -3,7 +3,7 @@
 */
 
 .shiny-text {
-	color: #b5b5b5a4; /* Adjust this color to change intensity/style */
+	color: #cfcfcfd9;
 	background: linear-gradient(
 		120deg,
 		rgba(255, 255, 255, 0) 40%,
@@ -42,7 +42,7 @@
 	outline: none;
 	position: relative;
 	/* Keep the text animation properties */
-	color: #b5b5b5a4;
+	color: #cfcfcfd9;
 	background: linear-gradient(
 		120deg,
 		rgba(255, 255, 255, 0) 40%,

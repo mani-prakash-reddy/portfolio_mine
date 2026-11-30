@@ -31,9 +31,9 @@ function Navbar() {
 	};
 
 	return (
-		<div className="menubar top-0 right-0 z-50 pt-2">
+		<header className="menubar top-0 right-0 z-50 pt-2">
 			<GooeyNav
-				items={items.map((item, idx) => ({
+				items={items.map((item) => ({
 					...item,
 					onClick: (event) => handleNav(item.href, event),
 				}))}
@@ -45,7 +45,7 @@ function Navbar() {
 				timeVariance={300}
 				colors={[1, 2, 3, 1, 2, 3, 1, 4]}
 			/>
-		</div>
+		</header>
 	);
 }
 

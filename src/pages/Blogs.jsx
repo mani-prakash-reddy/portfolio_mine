@@ -5,6 +5,10 @@ import ShinyText from "../blocks/TextAnimations/ShinyText/ShinyText";
 import GradientText from "../blocks/TextAnimations/GradientText/GradientText";
 import { ChromaGrid } from "../blocks/Components/ChromaGrid/ChromaGrid";
 import { useFetch } from "../hooks/useFetch";
+import { useSeo } from "../seo/useSeo";
+import { blogsMeta } from "../seo/meta";
+import { useNavigate } from "react-router-dom";
+import { useShortcuts } from "../lib/shortcuts";
 
 const POSTS_PER_PAGE = 6;
 
@@ -16,7 +20,8 @@ function blogToChromaItem(blog) {
     "DevOps": "#4ade80", "MCP": "#c084fc", "Tooling": "#38bdf8",
     "Vector DB": "#fb923c", "Search": "#34d399", "Fine-Tuning": "#fbbf24",
     "LoRA": "#a78bfa", "Prompting": "#86efac", "Product": "#f87171",
-    "Design": "#60a5fa", "default": "#06b6d4",
+    "Design": "#60a5fa", "Graph RAG": "#2dd4bf", "Reranking": "#e879f9", "Architecture": "#fde047", "Open Source": "#fb7185",
+  "Voice AI": "#22c55e", "Security": "#f43f5e", "Evaluation": "#818cf8", "Agents": "#facc15", "Computer Vision": "#ff7a59", "Career": "#c4b5fd", "Cloudflare": "#f6821f", "LangGraph": "#a3e635", "Deep Learning": "#38bdf8", "default": "#06b6d4",
   };
   const TAG_GRADIENTS = {
     "AI":         "linear-gradient(145deg, #06b6d4, #000)",
@@ -55,6 +60,22 @@ function Blogs() {
   const { data: blogs, loading, error } = useFetch(
     `${import.meta.env.BASE_URL}data/blogs/index.json`
   );
+
+  useSeo(blogsMeta(Array.isArray(blogs) ? blogs : []));
+  const navigate = useNavigate();
+
+  useShortcuts("blogs", [
+    {
+      keys: ["/"],
+      label: "Search posts",
+      group: "This page",
+      run: () => {
+        const input = document.getElementById("blog-search");
+        input?.focus();
+        input?.select();
+      },
+    },
+  ]);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTag, setActiveTag] = useState(null);
@@ -125,13 +146,16 @@ function Blogs() {
 
       {/* ── 0. Hero — Blog title ─────────────────────────────────────────── */}
       <div className="flex flex-col items-center text-center">
+        <h1 className="contents">
         <BlurText
+          as="span"
           text="Blogs"
           delay={80}
           animateBy="words"
           direction="top"
           className="text-[5rem] sm:text-[6rem] lg:text-[7rem] font-bold leading-none font-display tracking-tight"
         />
+        </h1>
       </div>
 
       {/* ── Loading skeleton ──────────────────────────────────────────────── */}
@@ -191,27 +215,34 @@ function Blogs() {
               </svg>
               <input
                 id="blog-search"
-                type="text"
+                type="search"
+                aria-label="Search posts by title, topic or tag"
+                aria-keyshortcuts="/"
+                autoComplete="off"
                 placeholder="Search posts by title, topic, or tag…"
                 value={searchQuery}
                 onChange={handleSearch}
-                className="w-full pl-12 pr-12 py-3.5 rounded-2xl bg-black-600/50 border border-gray-600 text-white placeholder-gray-300 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all text-base backdrop-blur-sm"
+                className="w-full pl-12 pr-12 py-3.5 rounded-2xl bg-black/50 border border-gray-600 text-white placeholder-gray-300 focus:outline-none focus:border-cyan-500/60 focus:ring-2 focus:ring-cyan-500/20 transition-all text-base backdrop-blur-sm"
               />
               {searchQuery && (
                 <button
                   onClick={() => { setSearchQuery(""); setCurrentPage(1); }}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-200 hover:text-white transition-colors"
                   id="blog-search-clear"
+                  type="button"
+                  aria-label="Clear search"
                 >
-                  ✕
+                  <span aria-hidden="true">✕</span>
                 </button>
               )}
             </div>
 
             {/* Quick-filter tag pills — hidden on mobile, visible sm+ */}
-            <div className="hidden sm:flex flex-wrap justify-center gap-2" role="group" aria-label="Filter by tag">
+            <div className="flex flex-nowrap sm:flex-wrap sm:justify-center gap-2 overflow-x-auto pb-2 sm:pb-0" role="group" aria-label="Filter by tag">
               <button
                 id="tag-filter-all"
+                type="button"
+                aria-pressed={activeTag === null}
                 onClick={() => handleTagClick(null)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-200 ${
                   activeTag === null
@@ -230,6 +261,8 @@ function Blogs() {
                 <button
                   key={tag}
                   id={`tag-filter-${tag.toLowerCase().replace(/\s+/g, "-")}`}
+                  type="button"
+                  aria-pressed={activeTag === tag}
                   onClick={() => handleTagClick(tag)}
                   className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border transition-all duration-200 ${
                     activeTag === tag
@@ -276,6 +309,7 @@ function Blogs() {
                 rows={2}
                 damping={0.45}
                 fadeOut={0.6}
+                onNavigate={navigate}
               />
             </div>
           </section>
@@ -285,8 +319,9 @@ function Blogs() {
             {/* Section header */}
             <div className="flex items-center gap-4">
               <h2 className="text-3xl sm:text-4xl font-bold font-display text-white">All Posts</h2>
+              <span className="sr-only" role="status" aria-live="polite">{filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"} shown</span>
               <div className="h-px bg-gradient-to-r from-gray-600 to-transparent flex-grow" />
-              <span className="text-sm text-gray-500 whitespace-nowrap">
+              <span className="text-sm text-gray-400 whitespace-nowrap">
                 {filteredPosts.length} post{filteredPosts.length !== 1 ? "s" : ""}
               </span>
             </div>
@@ -332,7 +367,7 @@ function Blogs() {
                     className={`w-9 h-9 rounded-lg border text-sm font-semibold transition-all duration-200 ${
                       currentPage === page
                         ? "bg-cyan-500/20 border-cyan-500/50 text-cyan-300"
-                        : "border-gray-700/60 text-gray-500 hover:border-gray-500 hover:text-gray-300"
+                        : "border-gray-700/60 text-gray-400 hover:border-gray-500 hover:text-gray-300"
                     }`}
                     aria-current={currentPage === page ? "page" : undefined}
                   >
@@ -353,7 +388,7 @@ function Blogs() {
 
             {/* Page info */}
             {filteredPosts.length > 0 && (
-              <p className="text-center text-xs text-gray-600">
+              <p className="text-center text-xs text-gray-400">
                 Showing {Math.min((currentPage - 1) * POSTS_PER_PAGE + 1, filteredPosts.length)}–
                 {Math.min(currentPage * POSTS_PER_PAGE, filteredPosts.length)} of {filteredPosts.length} posts
               </p>

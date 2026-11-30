@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
+    "covers": "node scripts/generate-covers.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

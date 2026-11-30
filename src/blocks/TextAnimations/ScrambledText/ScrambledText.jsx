@@ -8,6 +8,7 @@ import { SplitText } from "gsap/SplitText";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 
 import "./ScrambledText.css";
+import { prefersReducedMotion } from "../../../lib/motion";
 
 gsap.registerPlugin(SplitText, ScrambleTextPlugin);
 
@@ -25,6 +26,8 @@ const ScrambledText = ({
 
 	useEffect(() => {
 		if (!rootRef.current) return;
+		// Skip the hover effect for users who prefer reduced motion
+		if (prefersReducedMotion()) return;
 		const pEl = rootRef.current.querySelector("p");
 		// Ensure the paragraph contains the latest plain text before SplitText runs.
 		if (pEl && typeof children === "string") {
@@ -34,7 +37,9 @@ const ScrambledText = ({
 		let split;
 		try {
 			split = SplitText.create(pEl, {
-				type: "chars",
+				// Wrap chars inside word spans so lines only break between words
+				type: "words,chars",
+				wordsClass: "word",
 				charsClass: "char",
 			});
 		} catch (err) {

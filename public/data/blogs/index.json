@@ -1,13 +1,219 @@
 [
   {
+    "slug": "lightrag-vs-graphrag-vs-hipporag",
+    "title": "LightRAG vs GraphRAG vs HippoRAG: Which Graph RAG Should You Use?",
+    "excerpt": "How Microsoft GraphRAG, LazyGraphRAG, LightRAG and HippoRAG 2 actually work, what each costs to index, which questions they help with, and how to run a bake-off on your own data.",
+    "date": "Nov 24, 2026",
+    "readTime": 14,
+    "tags": [
+      "Graph RAG",
+      "RAG",
+      "Open Source"
+    ],
+    "featured": false,
+    "published": "2026-11-24",
+    "coverImage": "images/blogs/lightrag-vs-graphrag-vs-hipporag-cover.jpg",
+    "ogImage": "images/blogs/lightrag-vs-graphrag-vs-hipporag-og.jpg"
+  },
+  {
+    "slug": "rag-architectures-explained",
+    "title": "RAG Architectures in 2026: Hybrid, Reranked, Graph and Agentic RAG, and When to Use Each",
+    "excerpt": "A practical map of modern RAG architectures: naive, hybrid, reranked, contextual, graph (LightRAG, GraphRAG, HippoRAG) and agentic RAG. What each one fixes, what it costs, and the order to adopt them in.",
+    "date": "Nov 12, 2026",
+    "readTime": 15,
+    "tags": [
+      "RAG",
+      "Architecture",
+      "Graph RAG"
+    ],
+    "featured": true,
+    "published": "2026-11-12",
+    "coverImage": "images/blogs/rag-architectures-explained-cover.jpg",
+    "ogImage": "images/blogs/rag-architectures-explained-og.jpg",
+    "updated": "2026-11-24"
+  },
+  {
+    "slug": "contextual-retrieval-hybrid-search-reranking",
+    "title": "Before You Reach for Graph RAG: Hybrid Search, Contextual Retrieval and Reranking",
+    "excerpt": "Four cheap retrieval upgrades that fix most RAG failures: contextual chunks, BM25 plus vectors with RRF, cross-encoder reranking and a relevance threshold. With working code and honest caveats on the benchmarks.",
+    "date": "Oct 27, 2026",
+    "readTime": 11,
+    "tags": [
+      "Reranking",
+      "RAG",
+      "Search"
+    ],
+    "featured": false,
+    "published": "2026-10-27",
+    "coverImage": "images/blogs/contextual-retrieval-hybrid-search-reranking-cover.jpg",
+    "ogImage": "images/blogs/contextual-retrieval-hybrid-search-reranking-og.jpg",
+    "updated": "2026-11-24"
+  },
+  {
+    "slug": "agentic-rag-langgraph",
+    "title": "Agentic RAG with LangGraph: Routing, Grading and Self-Correction in Production",
+    "excerpt": "Adaptive routing, retrieval grading, query rewriting and decomposition, with a complete LangGraph loop, hard iteration caps, and the cost and observability lessons that matter in production.",
+    "date": "Oct 14, 2026",
+    "readTime": 9,
+    "tags": [
+      "Agents",
+      "RAG",
+      "LangGraph"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/agentic-rag-langgraph-cover.jpg",
+    "published": "2026-10-14",
+    "ogImage": "images/blogs/agentic-rag-langgraph-og.jpg",
+    "updated": "2026-11-12"
+  },
+  {
+    "slug": "rag-evaluation-golden-set-llm-judge",
+    "title": "How to Evaluate a RAG System: Golden Sets, LLM-as-Judge and Post-Session Analytics",
+    "excerpt": "A practical evaluation setup for production RAG: a golden dataset from domain experts, retrieval metrics, a calibrated LLM judge, and an analytics loop that turns unhappy sessions into knowledge-base fixes.",
+    "date": "Oct 1, 2026",
+    "readTime": 10,
+    "tags": [
+      "Evaluation",
+      "RAG",
+      "Production"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/rag-evaluation-golden-set-llm-judge-cover.jpg",
+    "published": "2026-10-01",
+    "ogImage": "images/blogs/rag-evaluation-golden-set-llm-judge-og.jpg",
+    "updated": "2026-11-12"
+  },
+  {
+    "slug": "air-gapped-rag-and-agents",
+    "title": "Air-Gapped RAG and AI Agents: Building for Government and Regulated Environments",
+    "excerpt": "What air-gapped really means, the reference architecture for running LLMs, embeddings, rerankers and agents with no internet, and the supply-chain, evaluation and deletion problems nobody mentions.",
+    "date": "Sep 22, 2026",
+    "readTime": 8,
+    "tags": [
+      "Security",
+      "RAG",
+      "Agents"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/air-gapped-rag-and-agents-cover.jpg",
+    "published": "2026-09-22",
+    "ogImage": "images/blogs/air-gapped-rag-and-agents-og.jpg",
+    "updated": "2026-10-27"
+  },
+  {
+    "slug": "document-forgery-localization-segmentation",
+    "title": "Document Forgery Detection: Why Localizing Tampered Regions Beats a Yes/No Classifier",
+    "excerpt": "Why segmentation masks beat binary labels for document tampering, what DocTamper and recent methods show, the training pitfalls, and how to combine signals into an explainable verification pipeline.",
+    "date": "Sep 2, 2026",
+    "readTime": 9,
+    "tags": [
+      "Computer Vision",
+      "Deep Learning",
+      "Security"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/document-forgery-localization-segmentation-cover.jpg",
+    "published": "2026-09-02",
+    "ogImage": "images/blogs/document-forgery-localization-segmentation-og.jpg",
+    "updated": "2026-10-14"
+  },
+  {
+    "slug": "langgraph-vs-crewai-vs-autogen-openai-agents-sdk",
+    "title": "LangGraph vs CrewAI vs AutoGen vs the OpenAI Agents SDK: How to Choose for Production",
+    "excerpt": "A production-minded comparison of the four agent frameworks teams shortlist: state, recovery, lock-in and hardening, with code for each, 2026 community consensus, and a decision guide.",
+    "date": "Aug 18, 2026",
+    "readTime": 9,
+    "tags": [
+      "Agents",
+      "LangGraph",
+      "Engineering"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/langgraph-vs-crewai-vs-autogen-openai-agents-sdk-cover.jpg",
+    "published": "2026-08-18",
+    "ogImage": "images/blogs/langgraph-vs-crewai-vs-autogen-openai-agents-sdk-og.jpg",
+    "updated": "2026-09-22"
+  },
+  {
+    "slug": "mcp-authorization-2026-07-28-spec",
+    "title": "MCP Authorization in 2026: What the 2026-07-28 Spec Changes and How to Secure Your Server",
+    "excerpt": "The MCP server as an OAuth resource server, the reported changes in the 2026-07-28 revision (stateless core, client ID metadata, issuer validation), and a concrete security checklist for server builders.",
+    "date": "Aug 4, 2026",
+    "readTime": 9,
+    "tags": [
+      "MCP",
+      "Security",
+      "Engineering"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/mcp-authorization-2026-07-28-spec-cover.jpg",
+    "published": "2026-08-04",
+    "ogImage": "images/blogs/mcp-authorization-2026-07-28-spec-og.jpg"
+  },
+  {
+    "slug": "mcp-code-mode-cloudflare",
+    "title": "MCP Code Mode: Cutting Tool-Call Tokens by Letting the Model Write Code",
+    "excerpt": "Why direct MCP tool calling wastes tokens, how Cloudflare's Code Mode and Anthropic's code execution cut them (32% to 98.7%, depending on the task), how to build it yourself, and when it isn't worth it.",
+    "date": "Jul 30, 2026",
+    "readTime": 12,
+    "tags": [
+      "MCP",
+      "Cloudflare",
+      "Agents"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/mcp-code-mode-cloudflare-cover.jpg",
+    "published": "2026-07-30",
+    "ogImage": "images/blogs/mcp-code-mode-cloudflare-og.jpg"
+  },
+  {
+    "slug": "cascaded-vs-speech-to-speech-voice-agents",
+    "title": "Cascaded vs Speech-to-Speech Voice Agents: Latency, Control and What Works in Production",
+    "excerpt": "STT to LLM to TTS versus native speech-to-speech models: where latency really comes from, why cascades win on control and compliance, and when speech-to-speech is the better product. Includes a latency budget calculator.",
+    "date": "Jul 9, 2026",
+    "readTime": 8,
+    "tags": [
+      "Voice AI",
+      "Architecture",
+      "Production"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/cascaded-vs-speech-to-speech-voice-agents-cover.jpg",
+    "published": "2026-07-09",
+    "ogImage": "images/blogs/cascaded-vs-speech-to-speech-voice-agents-og.jpg"
+  },
+  {
+    "slug": "sole-ai-engineer-five-production-agents",
+    "title": "Shipping Five Production AI Agents as the Only AI Engineer: What the Work Looked Like",
+    "excerpt": "Five agentic systems across healthcare, fintech, insurance and supply chain, built by one engineer: the reused stack, evaluation habits, and the trade-offs that kept it manageable.",
+    "date": "Jun 24, 2026",
+    "readTime": 7,
+    "tags": [
+      "Career",
+      "Agents",
+      "Production"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/sole-ai-engineer-five-production-agents-cover.jpg",
+    "published": "2026-06-24",
+    "ogImage": "images/blogs/sole-ai-engineer-five-production-agents-og.jpg",
+    "updated": "2026-11-24"
+  },
+  {
     "slug": "building-multi-agent-systems",
     "title": "Building Multi-Agent Systems That Actually Work",
     "excerpt": "Most multi-agent tutorials show you the happy path. Here's what happens in production — the deadlocks, the infinite loops, and the architecture patterns that fixed them.",
     "date": "May 14, 2025",
     "readTime": 9,
-    "tags": ["AI", "Multi-Agent", "Engineering"],
-    "featured": true,
-    "coverImage": "images/05-20-26-115217.png"
+    "tags": [
+      "AI",
+      "Multi-Agent",
+      "Engineering"
+    ],
+    "featured": false,
+    "coverImage": "images/blogs/building-multi-agent-systems-cover.jpg",
+    "published": "2025-05-14",
+    "ogImage": "images/blogs/building-multi-agent-systems-og.jpg"
   },
   {
     "slug": "rag-pipelines-at-scale",
@@ -15,9 +221,15 @@
     "excerpt": "Running Retrieval-Augmented Generation against a corpus of 10 million documents taught me everything the papers don't tell you about chunking, reranking, and latency.",
     "date": "May 8, 2025",
     "readTime": 11,
-    "tags": ["RAG", "LLMs", "Production"],
+    "tags": [
+      "RAG",
+      "LLMs",
+      "Production"
+    ],
     "featured": false,
-    "coverImage": null
+    "coverImage": "images/blogs/rag-pipelines-at-scale-cover.jpg",
+    "published": "2025-05-08",
+    "ogImage": "images/blogs/rag-pipelines-at-scale-og.jpg"
   },
   {
     "slug": "deploying-llms-to-production",
@@ -25,9 +237,15 @@
     "excerpt": "Token costs are just the beginning. Here's the full picture: cold starts, streaming latency, prompt versioning, and why you need a canary deployment for your prompts.",
     "date": "Apr 28, 2025",
     "readTime": 8,
-    "tags": ["LLMs", "DevOps", "Production"],
+    "tags": [
+      "LLMs",
+      "DevOps",
+      "Production"
+    ],
     "featured": false,
-    "coverImage": null
+    "coverImage": "images/blogs/deploying-llms-to-production-cover.jpg",
+    "published": "2025-04-28",
+    "ogImage": "images/blogs/deploying-llms-to-production-og.jpg"
   },
   {
     "slug": "building-mcp-servers",
@@ -35,9 +253,15 @@
     "excerpt": "The Model Context Protocol is the USB-C of AI tooling. Here's how I built a production MCP server that lets Claude query live databases, run code, and browse the web.",
     "date": "Apr 19, 2025",
     "readTime": 7,
-    "tags": ["MCP", "Tooling", "AI"],
+    "tags": [
+      "MCP",
+      "Tooling",
+      "AI"
+    ],
     "featured": false,
-    "coverImage": null
+    "coverImage": "images/blogs/building-mcp-servers-cover.jpg",
+    "published": "2025-04-19",
+    "ogImage": "images/blogs/building-mcp-servers-og.jpg"
   },
   {
     "slug": "vector-search-internals",
@@ -45,9 +269,15 @@
     "excerpt": "Behind every semantic search is an ANN index. I benchmarked HNSW vs IVF-PQ vs ScaNN on real embeddings to find out which one actually wins — and when.",
     "date": "Apr 10, 2025",
     "readTime": 12,
-    "tags": ["Vector DB", "Search", "Engineering"],
+    "tags": [
+      "Vector DB",
+      "Search",
+      "Engineering"
+    ],
     "featured": false,
-    "coverImage": null
+    "coverImage": "images/blogs/vector-search-internals-cover.jpg",
+    "published": "2025-04-10",
+    "ogImage": "images/blogs/vector-search-internals-og.jpg"
   },
   {
     "slug": "fine-tuning-strategies",
@@ -55,9 +285,15 @@
     "excerpt": "Not every use-case needs GPT-4. Sometimes a 7B model fine-tuned on your data outperforms it at 1/30th the cost. Here's the decision framework I use.",
     "date": "Mar 30, 2025",
     "readTime": 10,
-    "tags": ["Fine-Tuning", "LoRA", "LLMs"],
+    "tags": [
+      "Fine-Tuning",
+      "LoRA",
+      "LLMs"
+    ],
     "featured": false,
-    "coverImage": null
+    "coverImage": "images/blogs/fine-tuning-strategies-cover.jpg",
+    "published": "2025-03-30",
+    "ogImage": "images/blogs/fine-tuning-strategies-og.jpg"
   },
   {
     "slug": "prompt-engineering-patterns",
@@ -65,9 +301,15 @@
     "excerpt": "Chain-of-thought, few-shot, self-consistency — these are the patterns everyone knows. Here are the lesser-known ones I use daily that move the needle on hard tasks.",
     "date": "Mar 20, 2025",
     "readTime": 6,
-    "tags": ["Prompting", "AI", "Engineering"],
+    "tags": [
+      "Prompting",
+      "AI",
+      "Engineering"
+    ],
     "featured": false,
-    "coverImage": null
+    "coverImage": "images/blogs/prompt-engineering-patterns-cover.jpg",
+    "published": "2025-03-20",
+    "ogImage": "images/blogs/prompt-engineering-patterns-og.jpg"
   },
   {
     "slug": "ai-product-design",
@@ -75,8 +317,14 @@
     "excerpt": "Confidence scores, loading states, and graceful degradation — the UX patterns that separate AI products users love from ones they abandon after the first wrong answer.",
     "date": "Mar 12, 2025",
     "readTime": 8,
-    "tags": ["Product", "AI", "Design"],
+    "tags": [
+      "Product",
+      "AI",
+      "Design"
+    ],
     "featured": false,
-    "coverImage": null
+    "coverImage": "images/blogs/ai-product-design-cover.jpg",
+    "published": "2025-03-12",
+    "ogImage": "images/blogs/ai-product-design-og.jpg"
   }
 ]

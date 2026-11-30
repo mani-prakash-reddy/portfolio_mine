@@ -1,8 +1,20 @@
 {
   "name": "MANI",
+  "fullName": "Mani Prakash Reddy G.",
   "title": "AI/ML Engineer",
   "handle": "mani-prakash-reddy",
   "status": "Open to work",
   "contactText": "Hire Me",
-  "description": "Built five production agentic systems across healthcare, fintech, and insurance with 2+ years' experience. As the sole AI engineer, I delivered MCP voice agents, multi-agent supply-chain and trading systems, and RAG-based chatbots. I have three publications (2024) and specialize in LangGraph, RAG pipelines, MCP tool integration, agent orchestration, and prompt engineering."
+  "location": "Remote · UAE / India",
+  "email": "maniprakashreddyg@gmail.com",
+  "phone": "+91 9966990628",
+  "github": "https://github.com/mani-prakash-reddy",
+  "linkedin": "https://linkedin.com/in/maniprakashreddy",
+  "description": "AI/ML Engineer with 2+ years building production agentic systems for government, healthcare, fintech and insurance. Currently at Xpin AI, shipping air-gapped no-code agent platforms and an agentic document-forgery detection system for UAE government entities. Before that, the sole AI engineer behind five production agents at CDN Solutions Group. Three published papers; specialised in LangGraph, RAG, MCP tool use and agent orchestration.",
+  "stats": [
+    { "value": 2, "suffix": "+", "label": "Years in production AI" },
+    { "value": 8, "suffix": "", "label": "Agentic systems shipped" },
+    { "value": 3, "suffix": "", "label": "Published papers" },
+    { "value": 30, "suffix": "%", "label": "Retrieval accuracy gain" }
+  ]
 }

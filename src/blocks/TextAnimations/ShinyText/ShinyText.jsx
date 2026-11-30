@@ -5,6 +5,7 @@
 import "./ShinyText.css";
 
 const ShinyText = ({
+	as: Tag = "div",
 	text,
 	disabled = false,
 	speed = 5,
@@ -14,7 +15,7 @@ const ShinyText = ({
 }) => {
 	const animationDuration = `${speed}s`;
 
-	const Component = asButton ? "button" : "div";
+	const Component = asButton ? "button" : Tag;
 
 	return (
 		<Component

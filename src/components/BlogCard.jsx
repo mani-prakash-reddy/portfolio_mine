@@ -39,6 +39,11 @@ const TAG_COLORS = {
   "Prompting":  "#86efac",
   "Product":    "#f87171",
   "Design":     "#60a5fa",
+  "Graph RAG":  "#2dd4bf",
+  "Reranking":  "#e879f9",
+  "Architecture": "#fde047",
+  "Open Source": "#fb7185",
+  "Voice AI": "#22c55e", "Security": "#f43f5e", "Evaluation": "#818cf8", "Agents": "#facc15", "Computer Vision": "#ff7a59", "Career": "#c4b5fd", "Cloudflare": "#f6821f", "LangGraph": "#a3e635", "Deep Learning": "#38bdf8",
   "default":    "#06b6d4",
 };
 
@@ -84,9 +89,12 @@ function BlogCard({ blog, featured = false }) {
           {blog.coverImage ? (
             <img
               src={`${import.meta.env.BASE_URL}${blog.coverImage}`}
-              alt={blog.title}
+              alt={`Cover illustration for "${blog.title}"`}
+              width="1200"
+              height="630"
               className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700"
               loading="lazy"
+              decoding="async"
             />
           ) : (
             /* Decorative noise / grid overlay on gradient */
@@ -141,7 +149,7 @@ function BlogCard({ blog, featured = false }) {
                 {tag}
               </span>
             ))}
-            <span className="ml-auto text-xs text-gray-500 whitespace-nowrap">{blog.date}</span>
+            <time dateTime={blog.published} className="ml-auto text-xs text-gray-400 whitespace-nowrap">{blog.date}</time>
           </div>
 
           {/* Title */}
@@ -160,7 +168,7 @@ function BlogCard({ blog, featured = false }) {
 
           {/* Footer */}
           <div className="mt-auto pt-4 border-t border-gray-800/50 flex items-center justify-between">
-            <span className="text-xs text-gray-600">Mani Prakash</span>
+            <span className="text-xs text-gray-400">Mani Prakash</span>
             <span className="inline-flex items-center gap-1.5 font-semibold text-sm transition-all duration-300"
               style={{ color: accentColor }}
             >

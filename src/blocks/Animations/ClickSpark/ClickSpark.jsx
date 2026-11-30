@@ -3,6 +3,7 @@
 */
 
 import { useRef, useEffect, useCallback } from "react";
+import { prefersReducedMotion } from "../../../lib/motion";
 
 const ClickSpark = ({
   sparkColor = "#fff",
@@ -17,6 +18,7 @@ const ClickSpark = ({
   const canvasRef = useRef(null);
   const sparksRef = useRef([]); 
   const startTimeRef = useRef(null); 
+  const startLoopRef = useRef(() => {});
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -72,7 +74,7 @@ const ClickSpark = ({
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
 
-    let animationId;
+    let animationId = null;
 
     const draw = (timestamp) => {
       if (!startTimeRef.current) {
@@ -107,13 +109,22 @@ const ClickSpark = ({
         return true;
       });
 
-      animationId = requestAnimationFrame(draw);
+      // Only keep the loop alive while sparks are still animating; an idle
+      // full-page canvas clearing itself 60x/sec is pure wasted work.
+      if (sparksRef.current.length > 0) {
+        animationId = requestAnimationFrame(draw);
+      } else {
+        animationId = null;
+      }
     };
 
-    animationId = requestAnimationFrame(draw);
+    startLoopRef.current = () => {
+      if (animationId === null) animationId = requestAnimationFrame(draw);
+    };
 
     return () => {
-      cancelAnimationFrame(animationId);
+      if (animationId !== null) cancelAnimationFrame(animationId);
+      animationId = null;
     };
   }, [
     sparkColor,
@@ -126,6 +137,7 @@ const ClickSpark = ({
   ]);
 
   const handleClick = (e) => {
+    if (prefersReducedMotion()) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
@@ -141,11 +153,13 @@ const ClickSpark = ({
     }));
 
     sparksRef.current.push(...newSparks);
+    startLoopRef.current();
   };
 
   return (
     <div className="relative w-full h-full" onClick={handleClick}>
       <canvas
+        aria-hidden="true"
         ref={canvasRef}
         className="w-full h-full block absolute top-0 left-0 select-none pointer-events-none"
       />

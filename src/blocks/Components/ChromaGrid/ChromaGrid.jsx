@@ -10,7 +10,8 @@ export const ChromaGrid = ({
   rows = 2,
   damping = 0.45,
   fadeOut = 0.6,
-  ease = 'power3.out'
+  ease = 'power3.out',
+  onNavigate
 }) => {
   const rootRef = useRef(null);
   const fadeRef = useRef(null);
@@ -184,8 +185,12 @@ export const ChromaGrid = ({
   const handleCardClick = url => {
     if (!url) return;
     if (url.startsWith('/') && !url.startsWith('//')) {
-      window.history.pushState({}, '', url);
-      window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+      if (onNavigate) {
+        onNavigate(url);
+      } else {
+        window.history.pushState({}, '', url);
+        window.dispatchEvent(new PopStateEvent('popstate', { state: {} }));
+      }
     } else {
       window.open(url, '_blank', 'noopener,noreferrer');
     }
@@ -217,16 +222,28 @@ export const ChromaGrid = ({
           key={i}
           className="chroma-card"
           onMouseMove={handleCardMove}
-          onClick={() => handleCardClick(c.url)}
           style={{
             '--card-border': c.borderColor || 'transparent',
             '--card-gradient': c.gradient,
             cursor: c.url ? 'pointer' : 'default'
           }}
         >
+          {/* Real link covering the card: crawlers, middle-click and keyboard users all work */}
+          {c.url && (
+            <a
+              className="chroma-link"
+              href={c.url}
+              aria-label={c.title}
+              onClick={e => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                e.preventDefault();
+                handleCardClick(c.url);
+              }}
+            />
+          )}
           <div className="chroma-img-wrapper">
             {c.image
-              ? <img src={c.image} alt={c.title} loading="lazy" />
+              ? <img src={c.image} alt="" width="1200" height="630" loading="lazy" decoding="async" />
               : <div
                   className="blog-cover-placeholder"
                   style={{

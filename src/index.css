@@ -1,34 +1,57 @@
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
 /* PrimeReact CSS */
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind v4 theme: this replaces the old (ignored) tailwind.config.js */
+@theme {
+	--font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+	--font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+	--color-accent: #22d3ee;
+}
+
+/* Space Grotesk headings: tight tracking, bold */
+.font-display {
+	font-weight: 700;
+	letter-spacing: -0.03em;
+}
 
 :root {
-	font-family: 'Inter', -webkit-system-font, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+	font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
 	line-height: 1.5;
 	font-weight: 400;
 
 	color-scheme: dark;
 	color: rgba(255, 255, 255, 0.87);
-	background-color: #1a1a1a;
+	background-color: #0a0a0f;
 
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
+
+	/* Design tokens shared by custom components */
+	--accent: #22d3ee;
+	--accent-strong: #06b6d4;
+	--surface: rgba(10, 10, 15, 0.72);
+	--surface-border: rgba(255, 255, 255, 0.08);
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 6rem;
+	/* Thin, unobtrusive scrollbar instead of hiding it entirely */
+	scrollbar-width: thin;
+	scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 
 body {
 	margin: 0;
-	padding: 0;
 	min-width: 320px;
 	min-height: 100vh;
-	background: #0a0a0f; /* Deep dark background */
+	background: #0a0a0f;
+	overflow-x: hidden;
 }
 
 a {
@@ -36,72 +59,63 @@ a {
 	text-decoration: none;
 }
 
-a {
-	font-weight: 500;
-	color: #ffffff;
-	text-decoration: inherit;
-}
-a:hover {
-	color: #c5c5c5;
-}
-
-body {
-	margin: 0;
-	display: flex;
-	place-items: center;
-	min-width: 320px;
-	min-height: 100vh;
-}
-
 h1 {
-	font-size: 3.2em;
 	line-height: 1.1;
 }
 
-button {
-	border-radius: 8px;
-	border: 1px solid transparent;
-	padding: 0.6em 1.2em;
-	font-size: 1em;
-	font-weight: 500;
-	font-family: inherit;
-	background-color: #1a1a1a;
-	cursor: pointer;
-	transition: border-color 0.25s;
-}
-button:hover {
-	border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-	outline: 4px auto -webkit-focus-ring-color;
+/* Visible keyboard focus everywhere */
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+	border-radius: 6px;
 }
 
-/* Hide default browser scrollbar for all elements */
+::selection {
+	background: rgba(34, 211, 238, 0.35);
+	color: #fff;
+}
+
 ::-webkit-scrollbar {
-	display: none;
+	width: 8px;
+	height: 8px;
+}
+::-webkit-scrollbar-thumb {
+	background: rgba(255, 255, 255, 0.18);
+	border-radius: 999px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
 }
 
-/* For Firefox */
-html {
-	scrollbar-width: none;
+/* Skip link for keyboard / screen-reader users */
+.skip-link {
+	position: fixed;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 10000;
+	padding: 0.5rem 1rem;
+	background: #fff;
+	color: #000;
+	border-radius: 999px;
+	font-weight: 600;
+	transform: translateY(-200%);
+	transition: transform 0.2s;
+}
+.skip-link:focus {
+	transform: translateY(0);
 }
 
-body {
-	-ms-overflow-style: none; /* IE and Edge */
+/* Readable surface so text never sits directly on the animated beams */
+.surface-card {
+	background: var(--surface);
+	border: 1px solid var(--surface-border);
+	border-radius: 1.25rem;
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
-
-@media (prefers-color-scheme: light) {
-	:root {
-		color: #213547;
-		background-color: #ffffff;
-	}
-	a:hover {
-		color: #747bff;
-	}
-	button {
-		background-color: #f9f9f9;
-	}
+.surface-card:hover {
+	border-color: rgba(34, 211, 238, 0.35);
 }
 
 @keyframes fadeIn {
@@ -177,7 +191,7 @@ body {
 
 .blog-chroma-wrapper .chroma-info .handle {
 	font-size: 0.65rem;
-	color: #777;
+	color: #9ca3af;
 	white-space: nowrap;
 }
 
@@ -218,7 +232,26 @@ body {
 	animation: shimmer 1.5s infinite;
 }
 
-/* Smooth scroll for TOC anchors */
-html {
-	scroll-behavior: smooth;
+/* Reduced motion: set on <html> from the OS preference or the site's own toggle (see src/lib/motion.js) */
+html[data-motion="reduced"] {
+	scroll-behavior: auto;
+}
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+	animation-duration: 0.01ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.01ms !important;
+}
+
+/* Windows high-contrast / forced-colors mode: keep boundaries and focus visible */
+@media (forced-colors: active) {
+	.surface-card,
+	figure,
+	aside[role="note"] {
+		border: 1px solid CanvasText;
+	}
+	:focus-visible {
+		outline: 3px solid Highlight;
+	}
 }

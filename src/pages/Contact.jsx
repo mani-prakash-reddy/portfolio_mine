@@ -4,8 +4,21 @@ import GradientText from "../blocks/TextAnimations/GradientText/GradientText";
 import CountUp from "../blocks/TextAnimations/CountUp/CountUp";
 import BlurText from "../blocks/TextAnimations/BlurText/BlurText";
 import { useState } from "react";
+import { useFetch } from "../hooks/useFetch";
+import { useReducedMotion } from "../lib/motion";
+import NewTab from "../components/NewTab";
+import { useSeo } from "../seo/useSeo";
+import { contactMeta } from "../seo/meta";
 
 function Contact() {
+	const reduced = useReducedMotion();
+	useSeo(contactMeta());
+	const { data: personal } = useFetch(`${import.meta.env.BASE_URL}data/personal.json`);
+	const email = personal?.email ?? "maniprakashreddyg@gmail.com";
+	const phone = personal?.phone ?? "+91 9966990628";
+	const linkedin = personal?.linkedin ?? "https://linkedin.com/in/maniprakashreddy";
+	const github = personal?.github ?? "https://github.com/mani-prakash-reddy";
+	const projectsDelivered = personal?.stats?.find((s) => s.label.startsWith("Agentic"))?.value ?? 8;
 	const [formData, setFormData] = useState({
 		name: "",
 		email: "",
@@ -15,6 +28,7 @@ function Contact() {
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [submitStatus, setSubmitStatus] = useState("");
+	const [submitFailed, setSubmitFailed] = useState(false);
 
 	const handleInputChange = (e) => {
 		const { name, value } = e.target;
@@ -34,6 +48,7 @@ function Contact() {
 	const handleSubmit = async (e) => {
 		e.preventDefault();
 		setIsSubmitting(true);
+		setSubmitFailed(false);
 
 		try {
 			const formData_submit = new FormData();
@@ -42,6 +57,7 @@ function Contact() {
 			formData_submit.append("entry.720045766", formData.subject);
 			formData_submit.append("entry.241649490", formData.message);
 
+			// no-cors => opaque response, so only network-level failures throw
 			await fetch(
 				"https://docs.google.com/forms/d/e/1FAIpQLSf_QqJtKXSQJQWIbgvbCekbWWEGXlsgUq-OrzyxP02r9DvbLg/formResponse",
 				{
@@ -51,44 +67,49 @@ function Contact() {
 				},
 			);
 
-			setSubmitStatus("Message sent successfully! I'll get back to you soon.");
+			setSubmitStatus("Message sent! I'll get back to you soon.");
 			setFormData({ name: "", email: "", subject: "", message: "" });
 		} catch (error) {
 			console.error("Error submitting form:", error);
-			setSubmitStatus("Message sent successfully! I'll get back to you soon.");
-			setFormData({ name: "", email: "", subject: "", message: "" });
+			setSubmitFailed(true);
+			setSubmitStatus(`Couldn't send your message. Please email me directly at ${email}.`);
 		} finally {
 			setIsSubmitting(false);
-			setTimeout(() => setSubmitStatus(""), 5000);
+			setTimeout(() => setSubmitStatus(""), 8000);
 		}
 	};
 
+	const MailIcon = (
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+			<rect x="3" y="5" width="18" height="14" rx="2" />
+			<path d="m3 7 9 6 9-6" />
+		</svg>
+	);
+	const PhoneIcon = (
+		<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+			<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />
+		</svg>
+	);
+
 	const contactInfo = [
-		{
-			icon: "📧",
-			label: "Email",
-			value: "maniprakashreddy223230@gmail.com",
-			link: "mailto:maniprakashreddy223230@gmail.com",
-		},
-		{
-			icon: "📱",
-			label: "Phone",
-			value: "+91 9966990628",
-			link: "tel:+919966990628",
-		},
+		{ icon: MailIcon, label: "Email", value: email, link: `mailto:${email}` },
+		{ icon: PhoneIcon, label: "Phone", value: phone, link: `tel:${phone.replace(/\s/g, "")}` },
 	];
 
 	return (
 		<div className="flex flex-col gap-8 lg:gap-12 w-full animate-in pb-12">
 			{/* Header Section */}
 			<div className="flex flex-col items-center text-center gap-4">
+				<h1 className="contents">
 				<BlurText
+					as="span"
 					text="Let's Connect"
 					delay={100}
 					animateBy="words"
 					direction="top"
 					className="text-[4rem] sm:text-[5rem] lg:text-[6rem] font-bold leading-none font-display tracking-tight"
 				/>
+				</h1>
 				<div className="max-w-2xl mx-auto">
 					<ShinyText
 						text="Ready to bring your next project to life? I'm always excited to collaborate on innovative AI/ML solutions."
@@ -103,7 +124,7 @@ function Contact() {
 				{/* Contact Form */}
 				<div className="flex-1 w-full order-2 lg:order-1">
 					<div className="p-1 rounded-2xl bg-gradient-to-b from-gray-800 to-transparent">
-						<div className="bg-[#0a0a0f] p-6 sm:p-8 rounded-xl h-full flex flex-col justify-center">
+						<div className="bg-[#0a0a0f]/90 p-6 sm:p-8 rounded-xl h-full flex flex-col justify-center">
 							<div className="mb-8">
 								<GradientText
 									colors={["#06b6d4", "#3b82f6", "#06b6d4"]}
@@ -117,41 +138,45 @@ function Contact() {
 								</p>
 							</div>
 
-							<form onSubmit={handleSubmit} className="space-y-6">
+							<form onSubmit={handleSubmit} className="space-y-6" aria-describedby="form-help">
 								<div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
 									<div className="space-y-2">
 										<label
-											htmlFor="entry.299329995"
+											htmlFor="name"
 											className="block text-sm font-medium text-gray-300 ml-1">
-											Name <span className="text-cyan-400">*</span>
+											Name <span className="text-cyan-400" aria-hidden="true">*</span><span className="sr-only"> (required)</span>
 										</label>
 										<input
 											type="text"
 											id="name"
+											autoComplete="name"
+											aria-required="true"
 											name="entry.299329995"
 											value={formData.name}
 											onChange={handleInputChange}
 											required
-											className="w-full px-4 py-3 bg-black-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600"
+											className="w-full px-4 py-3 bg-black/50 border border-gray-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-400 backdrop-blur-md transition-all duration-300 hover:border-gray-600"
 											placeholder="John Doe"
 										/>
 									</div>
 									<div className="space-y-2">
 										<label
-											htmlFor="entry.1609625870"
+											htmlFor="email"
 											className="block text-sm font-medium text-gray-300 ml-1">
-											Email <span className="text-cyan-400">*</span>
+											Email <span className="text-cyan-400" aria-hidden="true">*</span><span className="sr-only"> (required)</span>
 										</label>
 										<input
 											type="email"
 											id="email"
+											autoComplete="email"
+											aria-required="true"
 											name="entry.1609625870"
 											value={formData.email}
 											onChange={handleInputChange}
 											required
 											pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
 											title="Please enter a valid email address"
-											className="w-full px-4 py-3 bg-black-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600 invalid:border-red-500/50"
+											className="w-full px-4 py-3 bg-black/50 border border-gray-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-400 backdrop-blur-md transition-all duration-300 hover:border-gray-600 user-invalid:border-red-500/60"
 											placeholder="john@example.com"
 										/>
 									</div>
@@ -159,44 +184,50 @@ function Contact() {
 
 								<div className="space-y-2">
 									<label
-										htmlFor="entry.720045766"
+										htmlFor="subject"
 										className="block text-sm font-medium text-gray-300 ml-1">
-										Subject <span className="text-cyan-400">*</span>
+										Subject <span className="text-cyan-400" aria-hidden="true">*</span><span className="sr-only"> (required)</span>
 									</label>
 									<input
 										type="text"
 										id="subject"
+										aria-required="true"
 										name="entry.720045766"
 										value={formData.subject}
 										onChange={handleInputChange}
 										required
-										className="w-full px-4 py-3 bg-black-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600"
+										className="w-full px-4 py-3 bg-black/50 border border-gray-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-400 backdrop-blur-md transition-all duration-300 hover:border-gray-600"
 										placeholder="What's this about?"
 									/>
 								</div>
 
 								<div className="space-y-2">
 									<label
-										htmlFor="entry.241649490"
+										htmlFor="message"
 										className="block text-sm font-medium text-gray-300 ml-1">
-										Message <span className="text-cyan-400">*</span>
+										Message <span className="text-cyan-400" aria-hidden="true">*</span><span className="sr-only"> (required)</span>
 									</label>
 									<textarea
 										id="message"
+										aria-required="true"
 										name="entry.241649490"
 										value={formData.message}
 										onChange={handleInputChange}
 										required
 										rows={5}
-										className="w-full px-4 py-3 bg-black-900/50 border border-gray-700/50 rounded-xl focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-500 backdrop-blur-md transition-all duration-300 hover:border-gray-600 resize-none"
+										className="w-full px-4 py-3 bg-black/50 border border-gray-700/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500 text-white placeholder-gray-400 backdrop-blur-md transition-all duration-300 hover:border-gray-600 resize-none"
 										placeholder="Tell me about your project, timeline, and requirements..."
 									/>
 								</div>
 
 								{submitStatus && (
-									<div className="p-4 bg-cyan-900/20 border border-cyan-500/30 rounded-xl flex items-center gap-3 animate-in fade-in slide-in-from-bottom-2">
-										<div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></div>
-										<p className="text-cyan-400 text-sm font-medium">
+									<div
+										role={submitFailed ? "alert" : "status"}
+										className={`p-4 border rounded-xl flex items-center gap-3 ${
+											submitFailed ? "bg-red-900/20 border-red-500/30" : "bg-cyan-900/20 border-cyan-500/30"
+										}`}>
+										<div className={`w-2 h-2 rounded-full animate-pulse ${submitFailed ? "bg-red-400" : "bg-cyan-400"}`}></div>
+										<p className={`${submitFailed ? "text-red-300" : "text-cyan-400"} text-sm font-medium`}>
 											{submitStatus}
 										</p>
 									</div>
@@ -205,6 +236,7 @@ function Contact() {
 								<button
 									type="submit"
 									disabled={isSubmitting}
+									aria-busy={isSubmitting}
 									className="w-full group relative px-8 py-4 bg-transparent overflow-hidden rounded-xl border border-cyan-500/50 hover:border-cyan-400 transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed mt-2">
 									<div className="absolute inset-0 w-0 bg-cyan-500/10 transition-all duration-300 ease-out group-hover:w-full"></div>
 									<ShinyText
@@ -239,30 +271,31 @@ function Contact() {
 						</div>
 						<div className="hidden sm:block">
 							<div className="p-4 bg-cyan-500/10 rounded-full border border-cyan-500/20">
-								<span className="text-2xl">🚀</span>
+								<span className="text-2xl" aria-hidden="true">🚀</span>
 							</div>
 						</div>
 					</div>
 
 					{/* Contact Grid */}
 					<div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-						{contactInfo.map((info, index) => (
+						{contactInfo.map((info) => (
 							<a
+								key={info.label}
 								href={info.link}
 								target={info.link.startsWith("http") ? "_blank" : undefined}
 								rel={
 									info.link.startsWith("http") ? "noopener noreferrer" : undefined
 								}
-								className="flex flex-col gap-4 p-5 bg-white/10 border-white/10 rounded-2xl sm:p-6 w-full h-full bg-black-900/40 hover:bg-black-800/60 transition-all duration-300 group">
+								className="flex flex-col gap-4 p-5 surface-card sm:p-6 w-full h-full hover:bg-white/5 group">
 								<div className="flex items-center gap-3">
-									<div className="p-3 bg-black-800 rounded-lg group-hover:scale-110 transition-transform duration-300 shadow-inner">
-										<span className="text-xl">{info.icon}</span>
+									<div className="p-3 bg-black/60 rounded-lg text-cyan-400 group-hover:scale-110 transition-transform duration-300">
+										{info.icon}
 									</div>
 									<h4 className="text-sm uppercase tracking-wider font-semibold">
 										{info.label}
 									</h4>
 								</div>
-								<p className="text-gray-200 font-medium text-sm sm:text-base truncate group-hover:text-cyan-400 transition-colors">
+								<p className="text-gray-200 font-medium text-sm sm:text-base break-all group-hover:text-cyan-400 transition-colors">
 									{info.value}
 								</p>
 							</a>
@@ -272,7 +305,7 @@ function Contact() {
 					{/* Social Cards */}
 					<div className="grid grid-cols-1 gap-4">
 						<a
-							href="https://linkedin.com/in/mani-prakash-reddy"
+							href={linkedin}
 							target="_blank"
 							rel="noopener noreferrer"
 							className="w-full flex items-center gap-4 bg-[#0A66C2]/10 hover:bg-[#0A66C2]/20 border border-[#0A66C2]/30 rounded-2xl p-6 transition-all duration-300 group">
@@ -290,16 +323,16 @@ function Contact() {
 								<h4 className="text-white font-bold text-lg group-hover:text-blue-400 transition-colors">
 									Mani Prakash Reddy
 								</h4>
-								<p className="text-gray-400 text-sm">Connect on LinkedIn</p>
+								<p className="text-gray-400 text-sm">Connect on LinkedIn<NewTab /></p>
 							</div>
 						</a>
 
 						<a
-							href="https://github.com/mani-prakash-reddy"
+							href={github}
 							target="_blank"
 							rel="noopener noreferrer"
 							className="w-full flex items-center gap-4 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl p-6 transition-all duration-300 group">
-							<div className="p-4 bg-black-800 group-hover:bg-black-700 rounded-xl text-white group-hover:scale-110 transition-all duration-300">
+							<div className="p-4 bg-black/60 group-hover:bg-black/80 rounded-xl text-white group-hover:scale-110 transition-all duration-300">
 								<svg
 									xmlns="http://www.w3.org/2000/svg"
 									width="24"
@@ -313,16 +346,16 @@ function Contact() {
 								<h4 className="text-white font-bold text-lg group-hover:text-gray-300 transition-colors">
 									mani-prakash-reddy
 								</h4>
-								<p className="text-gray-400 text-sm">Follow on GitHub</p>
+								<p className="text-gray-400 text-sm">Follow on GitHub<NewTab /></p>
 							</div>
 						</a>
 					</div>
 
 					{/* Stats Grid */}
 					<div className="grid grid-cols-2 gap-4">
-						<div className="flex flex-col items-center justify-center p-6 bg-black-900/40 border border-gray-800 rounded-2xl backdrop-blur-md">
+						<div className="flex flex-col items-center justify-center p-6 surface-card">
 							<div className="flex items-center text-3xl sm:text-4xl font-bold text-cyan-400 mb-2 font-display">
-								<CountUp from={0} to={6} duration={3} className="count-up-text" />
+								{reduced ? 6 : <CountUp from={0} to={6} duration={3} className="count-up-text" />}
 								<span>h</span>
 							</div>
 							<span className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold text-center">
@@ -330,13 +363,13 @@ function Contact() {
 							</span>
 						</div>
 
-						<div className="flex flex-col items-center justify-center p-6 bg-black-900/40 border border-gray-800 rounded-2xl backdrop-blur-md">
+						<div className="flex flex-col items-center justify-center p-6 surface-card">
 							<div className="flex items-center text-3xl sm:text-4xl font-bold text-cyan-400 mb-2 font-display">
-								<CountUp from={0} to={6} duration={3} className="count-up-text" />
+								{reduced ? projectsDelivered : <CountUp from={0} to={projectsDelivered} duration={3} className="count-up-text" />}
 								<span className="ml-1">+</span>
 							</div>
 							<span className="text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold text-center">
-								Projects Delivered
+								Agentic Systems Shipped
 							</span>
 						</div>
 					</div>

@@ -19,6 +19,7 @@ const buildKeyframes = (from, steps) => {
 };
 
 const BlurText = ({
+  as: Tag = 'p',
   text = '',
   delay = 200,
   className = '',
@@ -82,7 +83,7 @@ const BlurText = ({
   );
 
   return (
-    <p
+    <Tag
       ref={ref}
       className={`blur-text ${className} flex flex-wrap`}
     >
@@ -112,7 +113,7 @@ const BlurText = ({
           </motion.span>
         );
       })}
-    </p>
+    </Tag>
   );
 };
 

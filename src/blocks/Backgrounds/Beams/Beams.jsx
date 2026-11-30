@@ -2,7 +2,6 @@
 	Installed from https://reactbits.dev/tailwind/
 */
 
-/* eslint-disable react/no-unknown-property */
 import {
   forwardRef,
   useImperativeHandle,
@@ -66,8 +65,9 @@ function extendMaterial(BaseMaterial, cfg) {
   return mat;
 }
 
-const CanvasWrapper = ({ children }) => (
-  <Canvas dpr={[1, 2]} frameloop="always" className="w-full h-full relative">
+const CanvasWrapper = ({ children, paused = false }) => (
+  // dpr capped at 1.5: the background is blurry noise anyway, so 2x only costs GPU time
+  <Canvas dpr={[1, 1.5]} frameloop={paused ? "never" : "always"} className="w-full h-full relative">
     {children}
   </Canvas>
 );
@@ -166,6 +166,7 @@ const Beams = ({
   noiseIntensity = 1.75,
   scale = 0.2,
   rotation = 0,
+  paused = false,
 }) => {
   const meshRef = useRef(null);
   const beamMaterial = useMemo(
@@ -226,7 +227,7 @@ const Beams = ({
   );
 
   return (
-    <CanvasWrapper>
+    <CanvasWrapper paused={paused}>
       <group rotation={[0, 0, degToRad(rotation)]}>
         <PlaneNoise
           ref={meshRef}

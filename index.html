@@ -3,11 +3,15 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- Google Search Console Verification -->
-  <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE_HERE" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link rel="alternate" type="application/rss+xml" title="Mani Prakash Reddy: Blog" href="/rss.xml" />
+  <link rel="canonical" href="https://mani.is-a.dev/" />
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1" />
+  <meta name="author" content="Mani Prakash Reddy" />
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D720YKD10P"></script>
@@ -19,7 +23,29 @@
     gtag('config', 'G-D720YKD10P');
   </script>
 
-  <title>Mani - AI/ML Engineer</title>
+  <script>
+    // Apply the motion preference (OS setting or the site's own toggle) before first paint
+    (function () {
+      var s = null;
+      try { s = localStorage.getItem('motion-preference'); } catch (e) {}
+      var reduced = s === 'reduced' || (s !== 'full' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      document.documentElement.dataset.motion = reduced ? 'reduced' : 'full';
+    })();
+  </script>
+  <title>Mani Prakash Reddy | AI/ML Engineer: agents, RAG &amp; voice AI</title>
+  <meta name="description" content="AI/ML Engineer building production agentic systems (LangGraph, MCP, RAG, voice agents) for government, healthcare, fintech and insurance. Currently at Xpin AI." />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Mani Prakash Reddy" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://mani.is-a.dev/images/og-default.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:title" content="Mani Prakash Reddy | AI/ML Engineer" />
+  <meta property="og:description" content="Production agentic systems: LangGraph, MCP, RAG, voice agents and document-forgery detection." />
+  <meta property="og:url" content="https://mani.is-a.dev" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://mani.is-a.dev/images/og-default.jpg" />
   <script type="text/javascript">
     // Single Page Apps for GitHub Pages
     // MIT License

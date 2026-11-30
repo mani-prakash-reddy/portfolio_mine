@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mani.is-a.dev/sitemap.xml
